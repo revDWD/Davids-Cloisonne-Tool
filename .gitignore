@@ -8,3 +8,9 @@ explore/**/*.png
 explore/**/*.jpg
 explore/**/*.jpeg
 explore/**/*.webp
+dist/
+.wrangler/
+# user projects and uploaded artwork never go in the repository
+projects/
+*.dct.json
+*.pcproj.json
