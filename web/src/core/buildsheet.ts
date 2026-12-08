@@ -2,7 +2,7 @@
 // cell, zoom pages where cells are tiny, jar table), wire map and wire table in placement order, build steps.
 // Every number says whether it is measured in software, calculated or ASSUMED; nothing is bench-tested.
 import { cellGroups, groupInfo, type Design, type EditState } from "./graph";
-import { jpegInfo, PdfDoc, PdfPage, textWidthMm, PT_PER_MM } from "./pdf";
+import { jpegInfo, PdfDoc, PdfPage, textWidthMm, wrapText, PT_PER_MM } from "./pdf";
 import { Occupancy, placeCellLabels, placeWireLabels, type CellLabel, type WireLabel } from "./labels";
 import type { Piece } from "./piece";
 import { WIRE_LIMITS, type WireGroup, type WiresResult } from "./wires";
@@ -95,7 +95,7 @@ export interface BuildSheetInput {
   name: string; title: string; date: string; design: Design; state: EditState; piece: Piece;
   wires: WiresResult; plan: ColourPlan; previewJpeg?: Uint8Array;
 }
-export interface BuildSheetResult { pdf: Uint8Array; pages: number; narrowest_cell_mm: number | null; zoom: [number, number, number, number] | null; min_text_pt: number }
+export interface BuildSheetResult { pdf: Uint8Array; pages: number; narrowest_cell_mm: number | null; zoom: [number, number, number, number] | null; min_text_pt: number; overflows: string[]; unlabelled_wires: number[] }
 
 const LW = 215.9, LH = 279.4, M = 15, CW = LW - 2 * M;
 const fmt = (v: number, n = 1) => v.toLocaleString("en-US", { minimumFractionDigits: n, maximumFractionDigits: n });
@@ -120,13 +120,16 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   };
 
   type Cell = string | { sw: string };
+  const overflows: string[] = [], unlabelled: number[] = [];          // any header or cell text wider than its column
   const table = (y0: number, cols: [number, "l" | "c" | "r"][], header: string[], rows: Cell[][], o: { rowh?: number; pt?: number; again: string; boldLast?: boolean }) => {
-    const rowh = o.rowh ?? 5.6, pt = o.pt ?? 8.5;
+    const rowh = o.rowh ?? 5.6, pt = o.pt ?? 8.5, LEAD = 3.8;
+    const nl = Math.max(...header.map((h) => h.split("\n").length)), hh = rowh + 0.6 + (nl - 1) * LEAD;
+    const fit = (txt: string, w: number, bold: boolean) => { if (textWidthMm(txt, pt, bold) > w - 2.4) overflows.push(txt); };
     const hdr = (y: number) => {
-      P.rect(M, y - 4.2, CW, rowh + 0.6, { stroke: "#999999", fill: "#e6e6e6", w: 0.2 });
+      P.rect(M, y - 4.2, CW, hh, { stroke: "#999999", fill: "#e6e6e6", w: 0.2 });
       let x = M;
-      cols.forEach(([w, al], i) => { t(x + (al === "l" ? 1.2 : al === "r" ? w - 1.2 : w / 2), y, header[i], { pt, bold: true, anchor: al }); x += w; });
-      return y + rowh + 0.6;
+      cols.forEach(([w, al], i) => { header[i].split("\n").forEach((ln, li) => { fit(ln, w, true); t(x + (al === "l" ? 1.2 : al === "r" ? w - 1.2 : w / 2), y + li * LEAD, ln, { pt, bold: true, anchor: al }); }); x += w; });
+      return y + hh;
     };
     let y = hdr(y0);
     rows.forEach((row, ri) => {
@@ -137,7 +140,7 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
       cols.forEach(([w, al], i) => {
         const cell = row[i];
         if (typeof cell === "object") P.rect(x + 1.2, y - 3.7, w - 2.4, rowh - 1.2, { stroke: "#444444", fill: cell.sw, w: 0.3 });
-        else t(x + (al === "l" ? 1.2 : al === "r" ? w - 1.2 : w / 2), y, cell, { pt, bold: last, anchor: al });
+        else { fit(cell, w, last); t(x + (al === "l" ? 1.2 : al === "r" ? w - 1.2 : w / 2), y, cell, { pt, bold: last, anchor: al }); }
         x += w;
       });
       P.line(M, y + rowh - 4.2, M + CW, y + rowh - 4.2, { w: 0.15, col: "#cccccc", cap: 0 });
@@ -149,6 +152,8 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   const tot = { len: T.measured_mm, cut: T.cut_mm, buy: T.buy_mm };
   const sand1 = plan.jars.reduce((s, j) => s + j.g_per_mm, 0), sandG = plan.jars.reduce((s, j) => s + j.grams, 0);
   const nShort = items.filter((w) => w.short).length;
+  const tiny = items.filter((w) => w.tiny_loop);
+  const groupsHere = (["frame", "horizon/water", "scenery", "subject", "detail"] as WireGroup[]).filter((g) => items.some((w) => w.group === g));
   const edge = (inp.piece.sheet_mm[0] - W) / 2;
 
   // ---- cover
@@ -165,7 +170,10 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   const facts: [string, string][] = [
     ["Size", `${W} x ${H} mm pattern frame, on a ${fmt(inp.piece.sheet_mm[0] / 25.4, 0)} in (${inp.piece.sheet_mm[0]} mm) copper sheet (the frame sits about ${fmt(edge, 1)} mm in from each edge, if centred)`],
     ["Cells / jars", `${plan.cells} cells, ${plan.jars.length} sand colours (jars)   [measured in software]`],
-    ["Wires", `${items.length} wires including the ${W} mm frame, ${nShort} of them short   [measured in software]`],
+    ["Wires", `${items.length} wires including the ${W} mm frame, ${nShort} of them under ${L.short_mm} mm (short)   [measured in software; the ${L.short_mm} mm limit is ASSUMED]`],
+    ...(tiny.length ? [["Too small to bend", `${tiny.length} closed loop${tiny.length > 1 ? "s" : ""} (wire${tiny.length > 1 ? "s" : ""} ${tiny.map((w) => w.n).join(", ")}) with a perimeter under ${L.tiny_loop_mm} mm [ASSUMED limit]: too small to bend. Leave ${tiny.length > 1 ? "them" : "it"} out and fill with the surrounding colour (SUGGESTION). See the Wire table.`] as [string, string]] : []),
+    ...(T.folded ? [["Joined by a fold", `${T.folded} piece${T.folded > 1 ? "s" : ""} under ${L.short_mm} mm [ASSUMED threshold] that touched another wire ${T.folded > 1 ? "were" : "was"} joined onto it through a fold instead of being left as separate pieces (sharp folds are easy: a bench finding in the sister card app, not tested on this build).`] as [string, string]] : []),
+    ["Wire height", `Not specified: use the wire you have. Sand amounts assume a fill depth of ${ASSUME.fill_depth_mm} mm [ASSUMED], so the wire should stand at least about that tall (SUGGESTION).`],
     ["Wire, measured", `${fmt(tot.len / 1000, 2)} m total centre-line length of the printed pattern lines   [measured in software]`],
     ["Wire, cut", `${fmt(tot.cut / 1000, 2)} m = each wire + ${L.cut_pct * 100}% + ${L.cut_add_mm} mm   [ASSUMED allowance]`],
     ["Wire to buy", `${fmt(tot.buy / 1000, 2)} m = cut total + ${L.buy_margin * 100}% margin   [ASSUMED margin]`],
@@ -177,7 +185,7 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   y += 5.5;
   const mats = [
     `Copper sheet, ${fmt(inp.piece.sheet_mm[0] / 25.4, 0)} in (${inp.piece.sheet_mm[0]} mm) square, flat and clean.`,
-    `Gold-colour wire, about ${fmt(tot.buy / 1000, 1)} m to buy. Wire height: use what you have (not specified); sand quantities scale with fill depth.`,
+    `Gold-colour wire, about ${fmt(tot.buy / 1000, 1)} m to buy. Wire height: use what you have (not specified, see above); sand quantities scale with fill depth.`,
     "Coloured sand, one jar per colour: " + plan.jars.map((j) => `${j.letter} ${j.name} ${fmt(j.grams, 0)} g`).join(", ") + ` (at the assumed ${ASSUME.fill_depth_mm} mm depth, see Colour plan).`,
     "Glue for the wire (suggestion: clear epoxy or gel-type superglue) and a thin clear glue for the sand (suggestion: diluted PVA).",
     "Graphite transfer paper (preferred over waxy carbon paper, which can weaken glue), painter's tape, a hard pencil or stylus, two straight strips for a corner fence, a square.",
@@ -271,7 +279,7 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   }
 
   y = head("Colour plan: jar table");
-  const cols: [number, "l" | "c" | "r"][] = [[9, "c"], [13, "c"], [19, "l"], [32, "l"], [12, "r"], [19, "r"], [38, "r"], [38, "r"]];
+  const cols: [number, "l" | "c" | "r"][] = [[9, "c"], [15, "c"], [19, "l"], [32, "l"], [12, "r"], [19, "r"], [37, "r"], [37, "r"]];
   const rows: Cell[][] = plan.jars.map((j) => [j.letter, { sw: j.hex }, j.hex, j.name, String(j.cells), fmt(j.area_cm2, 1), fmt(j.g_per_mm, 1), fmt(j.grams, 1)]);
   rows.push(["", "", "", "Total", String(plan.cells), fmt(plan.total_area_mm2 / 100, 1), fmt(sand1, 1), fmt(sandG, 1)]);
   y = table(y, cols, ["Jar", "Swatch", "Hex", "Colour name", "Cells", "Area cm\xb2", "g per 1 mm depth", `g at ${ASSUME.fill_depth_mm} mm (assumed)`], rows, { rowh: 7.5, pt: 9, again: "Colour plan: jar table (cont.)", boldLast: true }) + 5;
@@ -284,6 +292,7 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   ]) if (s) y = para(M, y, s, CW, { pt: 9 }) + 2;
 
   // wire map
+  const frameIdx = items.findIndex((w) => w.group === "frame");
   const wireMap = (y: number, region: [number, number, number, number], scale: number) => {
     const { x0, wpg, hpg, tf } = mapBox(y, region, scale);
     P.save(); P.clipRect(x0, y, wpg, hpg);
@@ -291,19 +300,21 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
     P.restore();
     P.rect(x0, y, wpg, hpg, { stroke: "#bbbbbb", w: 0.3 });
     const occ = new Occupancy(W, H, isFull(region) ? undefined : region);
-    const labels: (WireLabel | null)[] = placeWireLabels(items.map((w) => w.points), scale, occ, 8.5);
+    const st = frameIdx >= 0 ? items[frameIdx].points[0] : null, startHere = !!st && st[0] >= occ.bounds[0] && st[0] <= occ.bounds[2] && st[1] >= occ.bounds[1] && st[1] <= occ.bounds[3];
+    const labels: (WireLabel | null)[] = placeWireLabels(items.map((w) => w.points), scale, occ, 8.5, 1.4, { start: startHere ? new Set([frameIdx]) : undefined });
     items.forEach((w, i) => {
-      const lb = labels[i]; if (!lb) return;
+      const lb = labels[i]; if (!lb) { if (isFull(region)) unlabelled.push(w.n); return; }
       const [bx, by] = tf(lb.x, lb.y), [ax, ay] = tf(lb.anchor[0], lb.anchor[1]);
       P.line(bx, by, ax, ay, { w: 0.4, col: GROUP_COL[w.group], cap: 1 });
       P.rect(bx - (lb.w * scale) / 2, by - (lb.h * scale) / 2, lb.w * scale, lb.h * scale, { stroke: GROUP_COL[w.group], fill: "#ffffff", w: 0.5 });
       t(bx, by + (8.5 * 0.36) / PT_PER_MM + 0.1, lb.text, { pt: 8.5, bold: true, anchor: "c" });
     });
+    if (startHere && st) { const [sx, sy] = tf(st[0], st[1]); P.circle(sx, sy, 1.3, { fill: GROUP_COL.frame }); P.circle(sx, sy, 0.5, { fill: "#ffffff" }); }
     return y + hpg;
   };
   const legend = (y: number) => {
     let lx = M;
-    for (const g of ["frame", "horizon/water", "scenery", "subject", "detail"] as WireGroup[]) {
+    for (const g of groupsHere) {
       P.line(lx, y - 1, lx + 8, y - 1, { w: 2, col: GROUP_COL[g], cap: 0 });
       t(lx + 10, y, g, { pt: 9 });
       lx += 12 + textWidthMm(g, 9) + 6;
@@ -313,7 +324,7 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   y = head("Wire map: every wire numbered");
   y = wireMap(y, FULL, mainScale) + 14;
   legend(y); y += 7;
-  y = para(M, y, "Numbers are the placement order (the frame is wire 1). A number sits beside its wire; a short line points to the wire it names.", CW, { pt: 8.5, col: "#444444" });
+  y = para(M, y, "Numbers are the placement order (the frame is wire 1; it starts and ends at the dot at the middle of the bottom edge, labelled 1 start). A number sits beside its wire; a short line points to the wire it names.", CW, { pt: 8.5, col: "#444444" });
   para(M, y + 1, OVERLAP_NOTE, CW, { pt: 8.5, col: "#444444" });
   if (zoom) {
     y = head("Wire map: zoom on the crowded region");
@@ -323,17 +334,20 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
   }
 
   y = head("Wire table");
-  const wrows: Cell[][] = items.map((w) => [String(w.n), w.group, fmt(w.length_mm, 1), fmt(w.cut_mm, 0), w.closed ? "closed" : "open", w.bend, w.group === "frame" ? "start/end mid-bottom" : w.ends, w.short ? "short*" : ""]);
-  y = table(y, [[9, "c"], [21, "l"], [20, "r"], [26, "r"], [16, "c"], [40, "c"], [34, "l"], [14, "l"]], ["No.", "Group", "Length mm", "Cut mm (assumed)", "Open/closed", "Tightest bend", "Ends (open wires)", "Flag"], wrows, { rowh: 5.3, pt: 8.5, again: "Wire table (cont.)" }) + 4;
-  if (y > LH - 95) y = head("Wire table notes");
+  const flagOf = (w: (typeof items)[number]) => (w.tiny_loop ? "too small**" : w.short ? "short*" : "");
+  const wrows: Cell[][] = items.map((w) => [String(w.n), w.group, fmt(w.length_mm, 1), fmt(w.cut_mm, 0), w.closed ? "closed" : "open", w.bend, w.group === "frame" ? "start/end mid-bottom" : w.ends, flagOf(w)]);
+  y = table(y, [[9, "c"], [25, "l"], [15, "r"], [20, "r"], [16, "c"], [38, "c"], [34, "l"], [28, "l"]], ["No.", "Group", "Length\nmm", "Cut mm\n(assumed)", "Open or\nclosed", "Tightest bend", "Ends (open wires)", "Flag"], wrows, { rowh: 5.3, pt: 8.5, again: "Wire table (cont.)" }) + 4;
+  if (y > LH - 110) y = head("Wire table notes");
   P.line(M, y - 3, M + CW, y - 3, { w: 0.3, cap: 0 });
+  const nFree = items.filter((w) => w.group !== "frame" && !w.closed && /free/.test(w.ends)).length;
   for (const s of [
     `Totals: ${items.length} wires.  Measured length ${fmt(tot.len, 0)} mm (${fmt(tot.len / 1000, 2)} m).  Cut length ${fmt(tot.cut, 0)} mm (${fmt(tot.cut / 1000, 2)} m).`,
     `Wire to buy with a ${L.buy_margin * 100}% margin (ASSUMED): ${fmt(tot.buy, 0)} mm = ${fmt(tot.buy / 1000, 2)} m.`,
     `Cut length = measured length + ${L.cut_pct * 100}% + ${L.cut_add_mm} mm.  This allowance is ASSUMED (it is meant for trimming after bending); nothing here is bench-tested.`,
     `Length: centre-line of the pattern line as printed, measured in software. Tightest bend: smallest radius of the line, measured in software; "sharp tip" means a corner or a radius under ${L.sharp_mm} mm. Sharp folds are easy to make and are not a problem in this build method. A "ring" is a small closed circle: suggestion, wrap it around a rod of about the diameter shown.`,
-    `* short (under ${L.short_mm} mm): cut from a straight offcut, place with tweezers. ${nShort} of ${items.length} wires are short.`,
-    `Ends: "joined" = the wire end lies within ${L.ends_join_mm} mm of another wire or the frame; "free" = a dead end (a line that ends on its own), which needs no closing but is a place where sand can pass if the wire was meant to close a cell.`,
+    `* short (under ${L.short_mm} mm, ASSUMED limit): cut from a straight offcut, place with tweezers. ${nShort} of ${items.length} wires are short. A short piece that touched another wire is joined onto it through a fold instead (${T.folded} here), so a short piece left over touches no wire it can join, or is a loop (**).`,
+    ...(tiny.length ? [`** too small to bend: a closed loop with a perimeter under ${L.tiny_loop_mm} mm (ASSUMED limit)${tiny.length ? `; here wire${tiny.length > 1 ? "s" : ""} ${tiny.map((w) => w.n).join(", ")}` : ""}. Suggestion: leave it out and fill the cell with the surrounding colour. It stays in the numbering and in the length totals so the numbers match the pattern.`] : []),
+    `Ends: "joined" = the wire end lies within ${L.ends_join_mm} mm of another wire or the frame; "free" = a dead end, where the line simply stops. Free ends are fine to build (${nFree} wire${nFree === 1 ? " has" : "s have"} at least one); they need no closing, but check in step 7 that a free end is not meant to close a cell, because sand can pass there.`,
   ]) y = para(M, y, s, CW, { pt: 8.5, bold: s.startsWith("Totals") }) + 1.6;
 
   // ---- steps
@@ -344,19 +358,32 @@ export function buildSheetPdf(inp: BuildSheetInput): BuildSheetResult {
     ? `The narrowest cell on this pattern is about ${fmt(narrowest, 1)} mm between wire edges (measured in software on a ${1 / 4} mm grid). Fill narrow cells with a fine-tip applicator (suggestion).`
     : "Fill narrow cells with a fine-tip applicator (suggestion).";
   const sheetIn = fmt(inp.piece.sheet_mm[0] / 25.4, 0);
+  const orderNames: string[] = ["the frame (wire 1)"];
+  const hasWater = groupsHere.includes("horizon/water"), hasScenery = groupsHere.includes("scenery");
+  if (hasWater || hasScenery) orderNames.push(hasWater && hasScenery ? "the long scenery and water lines" : hasWater ? "the water and horizon lines" : "the scenery");
+  if (groupsHere.includes("subject")) orderNames.push("the subject outline");
+  if (groupsHere.includes("detail")) orderNames.push("the details");
+  const orderTxt = `The wire number is the placement order: ${orderNames.join(", then ")}. Within each group the longest wire comes first.`;
+  const tinyTxt = tiny.length ? ` Wire${tiny.length > 1 ? "s" : ""} ${tiny.map((w) => w.n).join(", ")} ${tiny.length > 1 ? "are" : "is"} flagged too small to bend (closed loop under ${L.tiny_loop_mm} mm, ASSUMED limit): leave ${tiny.length > 1 ? "them" : "it"} out and fill with the surrounding colour (suggestion).` : "";
   const steps: [string, "ASSUMED" | "SUGGESTION", string][] = [
-    ["1. Prepare the copper", "SUGGESTION", `Use a flat ${sheetIn} in (${inp.piece.sheet_mm[0]} mm) copper sheet. Wipe it with isopropyl alcohol or acetone to take off grease, then rub it lightly with fine steel wool or fine sandpaper so glue can grip. Wipe again. From here on handle the sheet by its edges and wear clean gloves (or wipe it again before you touch the middle), so fingerprints do not tarnish the copper.`],
-    ["2. Transfer the pattern against a corner fence", "SUGGESTION", `Prefer the full-size print for transfer; the tiles work too, but check the joins against a ruler. Tape two straight strips to the bench at 90 degrees (check with a square) and push the copper sheet hard into the corner. Lay graphite transfer paper on the copper, graphite side down (preferred over waxy carbon paper, which can weaken glue), then the paper pattern on top. Slide the paper until the frame sits about ${fmt(edge, 1)} mm in from every edge of the copper (sheet ${inp.piece.sheet_mm[0]} mm, frame ${W} mm) and tape it along its top edge only, like a hinge. Trace every line with a hard pencil or stylus. Lift a corner to check the lines came through. The line on the copper is your reference for placing every wire.`],
-    ["3. Bend each wire on the paper pattern and glue it down, in order", "ASSUMED", `The wire number is the placement order: frame, long scenery and water, subject outline, then small pieces and details. Use a second paper copy of the pattern. Cut each wire to the cut length in the Wire table (measured length + ${L.cut_pct * 100}% + ${L.cut_add_mm} mm, an assumed allowance; trim extra at the end). Press the wire onto its line on the paper copy and bend it with tweezers and pliers until it follows the line (sharp folds are fine). Lift it, run a thin line of glue on the copper along the transferred line, and press it into place. Frame (wire 1): bend the four corners square; start and end at the middle of the bottom edge, where the join shows least; butt the two ends and glue them (suggestion). Wires flagged short are cut from a straight offcut and placed with tweezers. A ring can be wrapped around a rod of about its diameter (suggestion).`],
-    ["4. Check that every cell is closed", "SUGGESTION", "Look along every wire with a magnifier and a low, raking light. There must be no gap between a wire and the copper, and none where two wires or a wire and the frame meet. Use the Colour plan to count the cells and check that each is fully enclosed. Fix any gap with a small dab of glue or a short piece of wire before any sand goes in. Free ends marked in the Wire table are dead-end lines and do not need to join."],
-    ["5. Fill one colour at a time", "ASSUMED", `Let the wire glue cure fully before any sand goes in (the time comes from the glue maker). Then take one jar at a time, with the jar table beside you. Brush a thin layer of clear glue into one cell, sprinkle that jar's sand on it, tap the sheet so the sand settles against the wires, and tip the extra onto paper to pour back into the jar. Fill to just below the top of the wire. The wire height is not known, so the jar table gives sand per 1 mm of depth, and a total at an assumed ${ASSUME.fill_depth_mm} mm: test on a small cell first. Finish all cells of one colour, let the glue go off, then do the next colour. Starting with the smallest cells is a suggestion: it keeps mistakes small and loose sand off finished areas. ${narrowTxt}`],
-    ["6. Seal", "SUGGESTION", "Let the glue dry fully (follow the glue maker's time, the time here is unknown). Brush loose sand off with a soft brush, then seal with a clear spray or brush-on sealer in several light coats, letting each dry. Do not soak the sand in one go: it can shift or darken. Let the sealer cure before handling."],
+    ["1. Before you start: safety and a small test piece", "SUGGESTION", "Copper sheet has sharp edges and corners: file or sand them smooth (deburr) before you handle the sheet, or wear cut-resistant gloves. Cut wire ends are sharp and can fly off when snipped: wear eye protection and hold the piece you cut. Sealer fumes: work outdoors or with good ventilation, and read the sealer's label. Before you work on the real sheet, make a small test piece on an offcut of the same copper: glue a short wire, fill one small cell, seal it, and watch how the glue, sand and sealer behave together. Nothing in this sheet has been tested, so the test piece is where you find out."],
+    ["2. Prepare the copper", "SUGGESTION", `Use a flat ${sheetIn} in (${inp.piece.sheet_mm[0]} mm) copper sheet. Wipe it with isopropyl alcohol or acetone to take off grease, then rub it lightly with fine steel wool or fine sandpaper so glue can grip. Wipe again. From here on handle the sheet by its edges and wear clean gloves (or wipe it again before you touch the middle), so fingerprints do not tarnish the copper.`],
+    ["3. Transfer the pattern against a corner fence", "SUGGESTION", `Prefer the full-size print for transfer; the tiles work too, but check the joins against a ruler. Tape two straight strips to the bench at 90 degrees (check with a square) and push the copper sheet hard into the corner. Lay graphite transfer paper on the copper, graphite side down (preferred over waxy carbon paper, which can weaken glue), then the paper pattern on top. Slide the paper until the frame sits about ${fmt(edge, 1)} mm in from every edge of the copper (sheet ${inp.piece.sheet_mm[0]} mm, frame ${W} mm) and tape it along its top edge only, like a hinge. Trace every line with a hard pencil or stylus. Lift a corner to check the lines came through. The line on the copper is your reference for placing every wire.`],
+    ["4. Bend each wire on the paper pattern", "ASSUMED", `${orderTxt} Use a second paper copy of the pattern. Cut each wire to the cut length in the Wire table (measured length + ${L.cut_pct * 100}% + ${L.cut_add_mm} mm, an assumed allowance; trim extra at the end). Press the wire onto its line on the paper copy and bend it with tweezers and pliers until it follows the line (sharp folds are fine). Frame (wire 1): bend the four corners square; it starts and ends at the middle of the bottom edge, marked on the wire map, where the join shows least; butt the two ends and glue them (suggestion). Wires flagged short are cut from a straight offcut and placed with tweezers. A ring can be wrapped around a rod of about its diameter (suggestion).${tinyTxt}`],
+    ["5. Glue each wire down, in order", "SUGGESTION", "A wire stands on its edge on the copper, so only the thin bottom edge touches the sheet: lift it from the paper copy, run a thin line of glue on the copper along the transferred line, set the wire upright on it and press it down along the line. Start the frame at its start dot (middle of the bottom edge). For every other wire start gluing at an end that touches a wire already placed (a joined end in the Wire table), and work towards the free end, so the wire is anchored before it can wander. Hold the wire in place while the glue sets: tape it down at both ends with painter's tape, or rest a light weight or a straight strip against it, or hold it with tweezers. The time to hold comes from the glue maker and is not known here. Do not bump the wire until it holds."],
+    ["6. Join wires at junctions", "SUGGESTION", "A junction is where wires meet. Butt the end of the wire you are placing against the side or end of the wire already glued: no gap, no overlap. A wire may run onto another through a sharp fold (a short piece that touched a neighbour is already joined to it on the pattern); sharp folds are easy, a bench finding in the sister card app that has not been tested on this build. Add a small dab of glue on the joint and hold it until it sets. Trim a wire end that sticks out past a junction."],
+    ["7. Check that every cell is closed", "SUGGESTION", "Look along every wire with a magnifier and a low, raking light. There must be no gap between a wire and the copper, and none where two wires or a wire and the frame meet. Use the Colour plan to count the cells and check that each is fully enclosed. Fix any gap with a small dab of glue or a short piece of wire before any sand goes in. Free ends marked in the Wire table are dead-end lines and do not need to join, unless one is meant to close a cell."],
+    ["8. Remove the graphite transfer marks", "SUGGESTION", "Graphite lines left on the copper inside the cells can dirty the glue and show through light sand. When the wire glue has set, lift the marks with a soft eraser or a clean, barely damp cotton swab, taking care not to knock the wires. Try it on the test piece first. Do this before any sand goes in."],
+    ["9. Fill one colour at a time", "ASSUMED", `Let the wire glue cure fully before any sand goes in (the time comes from the glue maker). Then take one jar at a time, with the jar table beside you. Brush a thin layer of clear glue into one cell, sprinkle that jar's sand on it, tap the sheet so the sand settles against the wires, and tip the extra onto paper to pour back into the jar. Fill to just below the top of the wire. The wire height is not known, so the jar table gives sand per 1 mm of depth, and a total at an assumed ${ASSUME.fill_depth_mm} mm: test on a small cell first. Finish all cells of one colour, let the glue go off, then do the next colour. Starting with the smallest cells is a suggestion: it keeps mistakes small and loose sand off finished areas. ${narrowTxt}`],
+    ["10. Seal", "SUGGESTION", "Let the glue dry fully (follow the glue maker's time, the time here is unknown). Brush loose sand off with a soft brush, then seal with a clear spray or brush-on sealer in several light coats, letting each dry. Use sealer outdoors or with good ventilation (spray fumes), away from flames. Do not soak the sand in one go: it can shift or darken. Let the sealer cure before handling."],
   ];
   for (const [ttl, tag, body] of steps) {
+    const need = 6 + wrapText(body, CW - 3, 8.5).length * ((8.5 * 1.28) / PT_PER_MM);
+    if (y + need > LH - 14) { y = head("Build steps (cont.)"); }
     t(M, y, ttl, { pt: 10.5, bold: true });
     t(LW - M, y, `[${tag}]`, { pt: 9, bold: true, col: tag === "ASSUMED" ? "#aa5500" : "#005599", anchor: "r" });
     y = para(M + 3, y + 4.5, body, CW - 3, { pt: 8.5 }) + 3.5;
   }
   foot();
-  return { pdf: doc.build(), pages: pageNo, narrowest_cell_mm: narrowest, zoom, min_text_pt: minPt };
+  return { pdf: doc.build(), pages: pageNo, narrowest_cell_mm: narrowest, zoom, min_text_pt: minPt, overflows, unlabelled_wires: unlabelled };
 }

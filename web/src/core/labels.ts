@@ -77,35 +77,45 @@ export function resamplePath(p: readonly Pt[], ds: number): Pt[] {
 
 export interface WireLabel { x: number; y: number; w: number; h: number; anchor: Pt; text: string }
 
-/** One number box per wire, beside the wire, near its middle, clear of every wire and earlier label. */
+export interface WireLabelOpts {
+  /** Wires whose label sits where the wire starts (and says "start"), on the outer side. */
+  start?: ReadonlySet<number>;
+}
+
+/** One number box per wire, beside the wire, near its middle, clear of every wire and earlier label.
+ *  No two boxes overlap: if the first search fails, the search widens, then it ignores other wires (never other labels);
+ *  a wire that still finds no room gets `null`. */
 /** `scale` is page mm per panel mm; all offsets below are page millimetres, so a zoom page behaves like the main one. */
-export function placeWireLabels(paths: readonly (readonly Pt[])[], scale: number, occ: Occupancy, pt = 8.5, thickPageMm = 1.4): (WireLabel | null)[] {
+export function placeWireLabels(paths: readonly (readonly Pt[])[], scale: number, occ: Occupancy, pt = 8.5, thickPageMm = 1.4, opts: WireLabelOpts = {}): (WireLabel | null)[] {
   for (const p of paths) occ.stamp(p, thickPageMm / scale);
   const out: (WireLabel | null)[] = [];
-  const b = occ.bounds, EXTRA = [0, 1.5, 3, 5, 7.5, 11, 16, 22].map((e) => e / scale), MAX_TRIES = 500;
+  const b = occ.bounds, EXTRA = [0, 1.5, 3, 5, 7.5, 11, 16, 22, 30, 40].map((e) => e / scale), MAX_TRIES = 6000;
   paths.forEach((p, n) => {
-    const txt = String(n + 1), [w, h] = textBoxMm(txt, pt, scale, true, 0.5);
+    const atStart = opts.start?.has(n) ?? false, txt = atStart ? `${n + 1} start` : String(n + 1), [w, h] = textBoxMm(txt, pt, scale, true, 0.5);
     const q = resamplePath(p, 3).filter((v) => v[0] >= b[0] && v[0] <= b[2] && v[1] >= b[1] && v[1] <= b[3]);
     if (!q.length) { out.push(null); return; }
-    const order = q.map((_, i) => i).sort((i, j) => Math.abs(i - q.length / 2) - Math.abs(j - q.length / 2) || i - j);
+    const order = atStart ? q.map((_, i) => i) : q.map((_, i) => i).sort((i, j) => Math.abs(i - q.length / 2) - Math.abs(j - q.length / 2) || i - j);
+    const sides = atStart ? [-1, 1] : [1, -1];
     let found: [Pt, Pt] | null = null, tries = 0;
-    search: for (const extra of EXTRA) {
-      for (const i of order) {
-        const a = q[Math.max(i - 1, 0)], c = q[Math.min(i + 1, q.length - 1)], tx = c[0] - a[0], ty = c[1] - a[1], tn = Math.hypot(tx, ty);
-        if (tn < 1e-6) continue;
-        const nx = -ty / tn, ny = tx / tn, d = 0.5 * (Math.abs(nx) * w + Math.abs(ny) * h) + 1 / scale + extra;
-        for (const s of [1, -1]) {
-          if (++tries > MAX_TRIES) break search;
-          const cx = q[i][0] + s * nx * d, cy = q[i][1] + s * ny * d;
-          if (occ.rectFree(cx, cy, w, h)) { found = [[cx, cy], q[i]]; break search; }
+    for (const layer of [occ.wires, occ.labels]) {                    // 2nd pass: may touch a wire, never a label
+      search: for (const extra of EXTRA) {
+        for (const i of order) {
+          const a = q[Math.max(i - 1, 0)], c = q[Math.min(i + 1, q.length - 1)], tx = c[0] - a[0], ty = c[1] - a[1], tn = Math.hypot(tx, ty);
+          if (tn < 1e-6) continue;
+          const nx = -ty / tn, ny = tx / tn, d = 0.5 * (Math.abs(nx) * w + Math.abs(ny) * h) + 1 / scale + extra;
+          for (const s of sides) {
+            if (++tries > MAX_TRIES) break search;
+            const cx = q[i][0] + s * nx * d, cy = q[i][1] + s * ny * d;
+            if (occ.rectFree(cx, cy, w, h, layer)) { found = [[cx, cy], q[i]]; break search; }
+          }
         }
       }
+      if (found) break;
+      tries = 0;
     }
-    const mid = q[q.length >> 1];
-    const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-    const [c, anchor] = found ?? [[clamp(mid[0] + 8 / scale, b[0] + w / 2, b[2] - w / 2), clamp(mid[1] + 8 / scale, b[1] + h / 2, b[3] - h / 2)] as Pt, mid];
-    out.push({ x: c[0], y: c[1], w, h, anchor, text: txt });
-    occ.reserve(c[0], c[1], w, h, 0.6);
+    if (!found) { out.push(null); return; }
+    out.push({ x: found[0][0], y: found[0][1], w, h, anchor: found[1], text: txt });
+    occ.reserve(found[0][0], found[0][1], w, h, 0.6);
   });
   return out;
 }

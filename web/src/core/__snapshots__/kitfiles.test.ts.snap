@@ -3,10 +3,10 @@
 exports[`the kit > golden: file list and a SHA-256 of each file 1`] = `
 {
   "README.txt": "1d86f9ade89f1cf92ff202042249ca5f178111f5e95ae9c8bbcaa2f91d5e6817",
-  "build_sheet.pdf": "5c5757d7e4a2c5889662b8c1ad2024e57f4de29cf891f6a96b28c7674d347043",
-  "package.json": "1f96185be7429875dd480d32e3b9203673269a0013605d543f4118937523d0df",
+  "build_sheet.pdf": "1784c40feec576e90477bc0644edc5b979cc95284b44815c411e033d22c96df0",
+  "package.json": "530e6512f2606ced24c14f3a4f2261833600121e4b8c928eb7f6be9b4c54d692",
   "pattern.svg": "45163fe329536a6af745b1a71b33b1c158d8166d231d2c43ad6a352b5cb141c2",
   "pattern_fullsize.pdf": "3e7047253356d1fd6193560f364cdd81f812f8ccefa4bfb63f51a8dbf9e64d3b",
-  "pattern_letter_tiles.pdf": "5b05dca5544803d881066dd01b3c9dfbf36284d111b8fbfca5533807db95832f",
+  "pattern_letter_tiles.pdf": "504edda29563703468f843bc73365cd72b38409eba4d35f6cca3a39247861634",
 }
 `;

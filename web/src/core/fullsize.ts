@@ -116,7 +116,7 @@ export function tilesPdf(info: PatternInfo): { pdf: Uint8Array; layout: TileLayo
   let P = doc.addPage(LW, LH);
   P.text(mg, mg + 6, `${info.name}  -  ${info.title}: assembly map`, { pt: 14, bold: true });
   P.text(mg, mg + 13, `${lay.tiles.length} Letter pages (${nc} across x ${nr} down), printed at actual size (100%). PRINT AT ACTUAL SIZE.`, { pt: 10 });
-  const ms = Math.min(120 / cover[0], 120 / cover[1]), mx = (LW - cover[0] * ms) / 2, my = mg + 20;
+  const ms = Math.min(92 / cover[0], 92 / cover[1]), mx = (LW - cover[0] * ms) / 2, my = mg + 20;
   const mtf = (p: Pt): Pt => [mx + (p[0] + TILE_PAD_MM) * ms, my + (p[1] + TILE_PAD_MM) * ms];
   const fills = ["#e8f0fb", "#fdf1dc", "#e9f6e6", "#f6e6f2"];
   for (const t of lay.tiles) { const [x, y] = mtf([t.x0, t.y0]); P.rect(x, y, tw * ms, th * ms, { stroke: "#555555", fill: fills[(t.r * nc + t.k) % 4], w: 0.3 }); }
@@ -130,20 +130,28 @@ export function tilesPdf(info: PatternInfo): { pdf: Uint8Array; layout: TileLayo
   let y = my + cover[1] * ms + 10;
   P.text(mg, y, "How to assemble", { pt: 11, bold: true });
   y += 6;
+  // stacking order: each page goes over its neighbours to the left and above, so row B lies over row A and column 2 over column 1
+  const id = (r: number, k: number) => String.fromCharCode(65 + r) + (k + 1);
+  const over = lay.tiles.filter((t) => t.k > 0 || t.r > 0).map((t) => `${t.id} over ${[t.k > 0 ? id(t.r, t.k - 1) : "", t.r > 0 ? id(t.r - 1, t.k) : "", t.r > 0 && t.k > 0 ? id(t.r - 1, t.k - 1) : ""].filter(Boolean).join(" and ")}`);
+  const stack = lay.tiles.length <= 9
+    ? `Stacking order: lay ${lay.tiles[0].id} first, then ${over.join("; ")}. In general each page goes on top of its neighbours to the left and above, so row ${String.fromCharCode(66)} lies over row A and column 2 over column 1.`
+    : "Stacking order: lay A1 first, then work in reading order along each row; each page goes on top of its neighbours to the left and above.";
   const steps = [
     "1. Print every page at actual size (100%): in the print dialog choose 'Actual size' or 'Scale 100%', never 'Fit'. Check the 100 mm and 4 in bars on each page with a ruler.",
     "2. Pages are lettered by row (A, B) and numbered by column (1, 2). Each page carries its label and a small page map.",
     "3. Short grey ticks outside each page's pattern area show where the printed area ends. On a page that has a neighbour to its left or above, trim the white paper along those ticks and lay it over its neighbour.",
+    stack,
+    "   Why: each page's label, page map, scale bars and 'joins' notes are printed outside its pattern area, which on the assembled sheet is inside the frame footprint. They are hidden only if the neighbours to the right and below go on top.",
     "4. Inside the frame, pages are aligned by laying the pattern lines on top of each other: the pink strips are the 15 mm overlaps, and the same lines are printed on both pages. There are no marks inside the frame, because carbon or graphite transfer would copy them.",
     "5. Outside the frame, small crosses mark where each seam meets the frame edge. Match them too, then tape the pages together on the back.",
     "6. The four crosses at the frame corners match those on the full-size sheet. 'joins' beside a page names the neighbour on that side.",
-    "7. Prefer the full-size print for transfer. The tiles work too, but the frame should measure 300 mm: check it against a ruler.",
+    `7. The frame drawn on the tiles is only valid once the pages are assembled: on a single page it is a partial line that runs off the edge. Measure the assembled frame against a ruler (it should be ${W} mm by ${H} mm, centre of line to centre of line) before you transfer anything. Prefer the full-size print for transfer.`,
   ];
-  for (const s of steps) y = P.paragraph(mg, y, s, LW - 2 * mg, { pt: 9 }) + 1.2;
-  y = Math.max(y + 4, LH - 60);
+  for (const s of steps) y = P.paragraph(mg, y, s, LW - 2 * mg, { pt: 8.5 }) + 1;
+  y = Math.max(y + 6, LH - 48);
   scaleBar(P, mg, y, 100, "100 mm scale-check bar");
-  scaleBar(P, mg, y + 16, 4 * IN, "4 in scale-check bar");
-  P.text(mg, y + 32, `Tile size ${tw.toFixed(1)} x ${th.toFixed(1)} mm. Overlap ${OVERLAP_MM} mm. Pages printed at 100%.`, { pt: 8.5, col: "#444444" });
+  scaleBar(P, mg, y + 14, 4 * IN, "4 in scale-check bar");
+  P.text(mg, y + 28, `Tile size ${tw.toFixed(1)} x ${th.toFixed(1)} mm. Overlap ${OVERLAP_MM} mm. Pages printed at 100%.`, { pt: 8.5, col: "#444444" });
 
   // ---- tile pages
   const log: { tile: string; x: number; y: number }[] = [];

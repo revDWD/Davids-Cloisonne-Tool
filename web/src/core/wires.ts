@@ -5,7 +5,8 @@ import { isWire, type Design, type EditState, type Pt } from "./graph";
 import { pathMetrics } from "../engine/smooth";
 
 export type WireGroup = "frame" | "horizon/water" | "scenery" | "subject" | "detail";
-export const GROUP_RANK: Record<WireGroup, number> = { frame: 0, "horizon/water": 1, scenery: 1, subject: 2, detail: 4 };
+/** Placement order of the groups: frame, then long scenery and water, then the subject, then details. Numbering follows this, longest first within a group. */
+export const GROUP_RANK: Record<WireGroup, number> = { frame: 0, "horizon/water": 1, scenery: 1, subject: 2, detail: 3 };
 
 /** Build-time limits. Every one is a software convention or ASSUMED (nothing is bench-tested). */
 export const WIRE_LIMITS = {
@@ -13,7 +14,9 @@ export const WIRE_LIMITS = {
   max_dev_deg: 45,       // chain through a junction only if the continuation turns by at most this
   stub_mm: 2,            // walls/wires shorter than this join a neighbour
   stub_reach_mm: 3,      // ... if a neighbour's end lies within this
-  short_mm: 10,          // shorter than this: flagged short (cut from an offcut, place with tweezers)
+  short_mm: 10,          // ASSUMED: shorter than this: flagged short; such a piece touching another wire is joined onto it through a fold
+  fold_reach_mm: 0.8,    // a short piece's end within this of a wire's end or vertex counts as touching it
+  tiny_loop_mm: 8,       // ASSUMED: a closed loop with a perimeter under this (about 2.5 mm across) is too small to bend; the heron eye (15 mm round) is bendable round a small rod
   sharp_mm: 1,           // tightest bend below this: "sharp tip"
   ring_max_len_mm: 40,   // a closed loop shorter than this and roundish is a ring
   cut_pct: 0.10, cut_add_mm: 10,   // ASSUMED cut allowance
@@ -30,6 +33,7 @@ export interface BuildWire {
   length_mm: number;
   cut_mm: number;
   short: boolean;
+  tiny_loop: boolean;             // a closed loop too small to bend (perimeter under tiny_loop_mm, ASSUMED): leave out, fill with the surrounding colour
   ring_mm: number | null;         // a small closed circle: about this many mm across
   min_radius_mm: number | null;   // tightest bend radius; null for a straight wire
   bend: string;                   // "straight", "r 3.4 mm", "sharp tip", "ring, about 4.1 mm across", "4 square corners"
@@ -44,7 +48,8 @@ export interface WiresResult {
   wire_total_mm: number;          // sum of the wires, without the frame
   frame_mm: number;
   absorbed: { length_mm: number; at: Pt; via: string }[];
-  totals: { wires: number; short: number; measured_mm: number; cut_mm: number; buy_mm: number };
+  folded: { length_mm: number; at: Pt; via: string }[];   // short pieces (under short_mm) joined onto a neighbour through a fold
+  totals: { wires: number; short: number; tiny_loops: number; folded: number; measured_mm: number; cut_mm: number; buy_mm: number };
 }
 
 const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -170,7 +175,7 @@ export function chainPolylines(walls: Pt[][], merge = WIRE_LIMITS.merge_mm, maxD
 const isClosed = (p: readonly Pt[]) => p.length > 3 && dist(p[0], p[p.length - 1]) < 0.3;
 
 /** Walls under `stub_mm` join a neighbouring wire. Returns the survivors; records what was absorbed. */
-function absorbStubs(chains: RawChain[], notes: string[], absorbed: WiresResult["absorbed"]): RawChain[] {
+function absorbStubs(chains: RawChain[], _notes: string[], absorbed: WiresResult["absorbed"]): RawChain[] {
   const L = WIRE_LIMITS;
   const alive = chains.map(() => true);
   const len = chains.map((c) => polyLen(c.pts));
@@ -219,9 +224,85 @@ function absorbStubs(chains: RawChain[], notes: string[], absorbed: WiresResult[
       }
       if (done) break;
     }
-    if (!done) notes.push(`A ${len[si].toFixed(1)} mm piece at (${stub[0][0].toFixed(0)}, ${stub[0][1].toFixed(0)}) mm touches no wire it can join; it is kept as its own short piece.`);
+    void done;       // a piece left over is reported by buildWires, once it has a wire number
   }
   return chains.filter((_, i) => alive[i]);
+}
+
+
+/** Angle in degrees between the way a path arrives at a joint (`into`, pointing at the joint) and the way it leaves (`out`). 0 = straight on. */
+const turn = (into: Pt, out: Pt) => (Math.acos(Math.max(-1, Math.min(1, into[0] * out[0] + into[1] * out[1]))) * 180) / Math.PI;
+
+/**
+ * A wire shorter than short_mm that touches another wire is joined onto it, through a fold of any sharpness
+ * (the owner's bench finding in the card app: sharp folds are easy). It joins a wire end, or a wire's interior at a junction
+ * (the wire is split there and the short piece rides on one half, only if the other half is itself long enough),
+ * or it opens a closed outline at the joint. Walls are only rearranged, never dropped or duplicated.
+ */
+function joinShortPieces(chains: RawChain[], folded: WiresResult["folded"]): RawChain[] {
+  const L = WIRE_LIMITS, reach = L.fold_reach_mm, SPLIT_PENALTY = 30;
+  const cs: (RawChain | null)[] = chains.slice();
+  const lens = () => cs.map((c) => (c ? polyLen(c.pts) : Infinity));
+  const closedChain = (c: RawChain) => isClosed(c.pts) && polyLen(c.pts) >= L.tiny_loop_mm;
+  for (let guard = 0; guard < 4000; guard++) {
+    const ln = lens();
+    const order = cs.map((_, i) => i).filter((i) => cs[i] && ln[i] < L.short_mm && ln[i] > 0 && !isClosed(cs[i]!.pts)).sort((a, b) => ln[a] - ln[b] || a - b);
+    let applied = false;
+    for (const si of order) {
+      const S = cs[si]!;
+      type Cand = { score: number; make: () => void };
+      let best: Cand | null = null;
+      const offer = (score: number, make: () => void) => { if (!best || score < best.score - 1e-9) best = { score, make }; };
+      for (const cend of [0, 1] as const) {
+        const cp = cend === 0 ? S.pts : rev(S.pts);                      // cp[0] is the joint end
+        const arrive: Pt = ((u) => [-u[0], -u[1]] as Pt)(tangent(cp, 2));  // heading of S as it arrives at the joint
+        const into = rev(cp);                                             // S ending at the joint
+        const glue = (tail: Pt[]) => (tail.length && dist(into[into.length - 1], tail[0]) < 0.01 ? [...into, ...tail.slice(1)] : [...into, ...tail]);
+        for (let ci = 0; ci < cs.length; ci++) {
+          const C = cs[ci];
+          if (!C || ci === si) continue;
+          const o = C.pts, n = o.length;
+          if (closedChain(C)) {
+            let k = -1, bd = Infinity;
+            for (let i = 0; i < n - 1; i++) { const d = dist(o[i], cp[0]); if (d < bd) { bd = d; k = i; } }
+            if (bd > reach) continue;
+            const fwd = [...o.slice(k), ...o.slice(1, k + 1)], bwd = [...rev(o).slice(n - 1 - k), ...rev(o).slice(1, n - k)];
+            for (const loop of [fwd, bwd]) {
+              const out = tangent(loop, 2);
+              offer(turn(arrive, out) + 5, () => { cs[ci] = { pts: glue(loop), walls: C.walls + S.walls }; cs[si] = null; folded.push({ length_mm: ln[si], at: cp[0], via: "opened a closed outline at the joint" }); });
+            }
+            continue;
+          }
+          if (isClosed(o)) continue;                                       // a tiny loop: never a carrier
+          for (const oend of [0, 1] as const) {
+            const op = oend === 0 ? o : rev(o);
+            if (dist(op[0], cp[0]) > reach) continue;
+            const out = tangent(op, 2);
+            offer(turn(arrive, out), () => { cs[ci] = { pts: glue(op), walls: C.walls + S.walls }; cs[si] = null; folded.push({ length_mm: ln[si], at: cp[0], via: "joined to a wire end through a fold" }); });
+          }
+          // the joint is an interior vertex of C: split C there; S rides on one half, the other half stays a wire of its own
+          let k = -1, bd = Infinity;
+          for (let i = 1; i < n - 1; i++) { const d = dist(o[i], cp[0]); if (d < bd) { bd = d; k = i; } }
+          if (k < 0 || bd > reach) continue;
+          const a = o.slice(0, k + 1), b = o.slice(k);
+          const la = polyLen(a), lb = polyLen(b);
+          for (const [carry, rest, lr] of [[rev(a), b, lb], [b, a, la]] as [Pt[], Pt[], number][]) {
+            if (lr < L.short_mm) continue;
+            const out = tangent(carry, 2);
+            offer(turn(arrive, out) + SPLIT_PENALTY, () => {
+              const w1 = Math.max(1, Math.round(C.walls / 2));            // walls cannot be split: the half-and-half count is for the table only
+              cs[ci] = { pts: glue(carry), walls: S.walls + w1 };
+              cs.push({ pts: rest, walls: Math.max(0, C.walls - w1) });
+              cs[si] = null; folded.push({ length_mm: ln[si], at: cp[0], via: "joined onto one half of a wire it touches" });
+            });
+          }
+        }
+      }
+      if (best) { (best as Cand).make(); applied = true; break; }
+    }
+    if (!applied) break;
+  }
+  return cs.filter((c): c is RawChain => c !== null);
 }
 
 const WALL_ON_BORDER_MM = 0.75;
@@ -230,7 +311,7 @@ export interface BuildWiresOpts { panel?: [number, number]; frame?: boolean }
 
 export function buildWires(design: Design, state: EditState, opts: BuildWiresOpts = {}): WiresResult {
   const L = WIRE_LIMITS, [W, H] = opts.panel ?? design.window_mm;
-  const notes: string[] = [], absorbed: WiresResult["absorbed"] = [];
+  const notes: string[] = [], absorbed: WiresResult["absorbed"] = [], folded: WiresResult["folded"] = [];
   const onBorder = (p: Pt) => p[0] < WALL_ON_BORDER_MM || p[1] < WALL_ON_BORDER_MM || p[0] > W - WALL_ON_BORDER_MM || p[1] > H - WALL_ON_BORDER_MM;
   const walls: Pt[][] = [];
   let dropped = 0, droppedMm = 0;
@@ -245,6 +326,7 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
   try { chains = chainPolylines(walls); }
   catch (e) { notes.push(`Chaining failed (${(e as Error).message}); each wall is its own wire.`); chains = walls.map((p) => ({ pts: p, walls: 1 })); }
   try { chains = absorbStubs(chains, notes, absorbed); } catch (e) { notes.push(`Short pieces were left as they are (${(e as Error).message}).`); }
+  try { chains = joinShortPieces(chains, folded); } catch (e) { notes.push(`Short pieces were not joined through folds (${(e as Error).message}).`); }
 
   // ---- classify
   const info = chains.map((c) => {
@@ -267,7 +349,7 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
     const inside = sbb && i.bb[0] >= sbb[0] && i.bb[1] >= sbb[1] && i.bb[2] <= sbb[2] && i.bb[3] <= sbb[3];
     const group: WireGroup = subj.has(k) ? "subject" : flat[k] ? "horizon/water" : inside || i.L < 40 * sc ? "detail" : "scenery";
     const short = i.L < L.short_mm;
-    return { i, group, short, rank: short && group !== "detail" ? 3 : GROUP_RANK[group] };
+    return { i, group, short, rank: GROUP_RANK[group] };
   });
   rows.sort((a, b) => a.rank - b.rank || b.i.L - a.i.L || a.i.bb[1] - b.i.bb[1] || a.i.bb[0] - b.i.bb[0]);
 
@@ -276,6 +358,7 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
   const mk = (n: number, id: string, group: WireGroup, pts: Pt[], closed: boolean, walls: number, short: boolean): BuildWire => {
     const length_mm = polyLen(pts);
     let ring: number | null = null, minR: number | null = null, bend = "straight";
+    const tiny = group !== "frame" && closed && length_mm < L.tiny_loop_mm;
     if (group === "frame") bend = "4 square corners";
     else {
       if (closed && length_mm < L.ring_max_len_mm) {
@@ -286,9 +369,9 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
       let m = null as ReturnType<typeof pathMetrics> | null;
       try { m = pathMetrics(pts, closed); } catch { m = null; }
       if (m) minR = m.corners > 0 ? Math.min(m.min_radius_mm, 0.5) : m.min_radius_mm >= 500 ? null : m.min_radius_mm;
-      bend = ring ? `ring, about ${ring.toFixed(1)} mm across` : minR === null ? "straight" : minR < L.sharp_mm ? "sharp tip" : `r ${minR.toFixed(1)} mm`;
+      bend = tiny ? "too small to bend" : ring ? `ring, about ${ring.toFixed(1)} mm across` : minR === null ? "straight" : minR < L.sharp_mm ? "sharp tip" : `r ${minR.toFixed(1)} mm`;
     }
-    return { n, id, group, points: pts, closed, length_mm, cut_mm: length_mm * (1 + L.cut_pct) + L.cut_add_mm, short, ring_mm: ring, min_radius_mm: minR, bend, ends: closed ? "closed" : "", walls };
+    return { n, id, group, points: pts, closed, length_mm, cut_mm: length_mm * (1 + L.cut_pct) + L.cut_add_mm, short, tiny_loop: tiny, ring_mm: ring, min_radius_mm: minR, bend, ends: closed ? "closed" : "", walls };
   };
   if (opts.frame !== false) {
     const fp: Pt[] = [[W / 2, H], [0, H], [0, 0], [W, 0], [W, H], [W / 2, H]];
@@ -309,13 +392,16 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
     w.ends = joined === 2 ? "2 joined" : joined === 1 ? "1 joined, 1 free" : "2 free";
   });
 
+  // pieces under stub_mm that found nothing to join: say so with the number and the ends the table shows, so notes and table agree
+  for (const w of wires) if (w.group !== "frame" && !w.closed && w.length_mm < L.stub_mm)
+    notes.push(`Wire ${w.n} (${w.length_mm.toFixed(1)} mm, at ${w.points[0][0].toFixed(0)}, ${w.points[0][1].toFixed(0)} mm) is under ${L.stub_mm} mm and could not be joined end to end to another wire; it stays its own short piece (ends: ${w.ends}).`);
   const frame_mm = opts.frame !== false ? 2 * (W + H) : 0;
   const wire_total_mm = wires.filter((w) => w.group !== "frame").reduce((s, w) => s + w.length_mm, 0);
   if (wall_total_mm > 0 && Math.abs(wire_total_mm - wall_total_mm) > 0.01 * wall_total_mm + 1) notes.push(`Wire length ${wire_total_mm.toFixed(1)} mm differs from the wall length ${wall_total_mm.toFixed(1)} mm by more than 1%.`);
   const measured = wires.reduce((s, w) => s + w.length_mm, 0), cut = wires.reduce((s, w) => s + w.cut_mm, 0);
   return {
     wires, notes, wall_total_mm, wire_total_mm, frame_mm,
-    absorbed,
-    totals: { wires: wires.length, short: wires.filter((w) => w.short).length, measured_mm: measured, cut_mm: cut, buy_mm: cut * (1 + L.buy_margin) },
+    absorbed, folded,
+    totals: { wires: wires.length, short: wires.filter((w) => w.short).length, tiny_loops: wires.filter((w) => w.tiny_loop).length, folded: folded.length, measured_mm: measured, cut_mm: cut, buy_mm: cut * (1 + L.buy_margin) },
   };
 }

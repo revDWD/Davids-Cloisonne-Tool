@@ -43,6 +43,8 @@ export function dctKit(inp: KitInput): Record<string, Uint8Array> {
     totals: {
       cells: ev(plan.cells, "measured in software"), jars: ev(plan.jars.length, "measured in software"), wires_including_frame: ev(T.wires, "measured in software"),
       short_wires_under_10_mm: ev(T.short, "measured in software"),
+      short_pieces_joined_by_a_fold: ev(T.folded, "measured in software"),
+      loops_too_small_to_bend: ev(T.tiny_loops, "measured in software"),
       wire_measured_mm: ev(r(T.measured_mm, 1), "measured in software", "mm"),
       wire_cut_mm: ev(r(T.cut_mm, 1), "ASSUMED", "mm"), wire_to_buy_mm: ev(r(T.buy_mm, 1), "ASSUMED", "mm"),
       sand_g_per_1mm_depth: ev(r(sand1, 1), "calculated", "g"), sand_g_at_assumed_depth: ev(r(sandG, 1), "ASSUMED", "g"),
@@ -52,13 +54,15 @@ export function dctKit(inp: KitInput): Record<string, Uint8Array> {
     assumptions: {
       fill_depth_mm: ev(ASSUME.fill_depth_mm, "ASSUMED", "mm"), bulk_density_g_cm3: ev(ASSUME.bulk_g_cm3, "ASSUMED", "g/cm3"),
       cut_allowance_pct: ev(L.cut_pct * 100, "ASSUMED", "%"), cut_allowance_add_mm: ev(L.cut_add_mm, "ASSUMED", "mm"), wire_buy_margin_pct: ev(L.buy_margin * 100, "ASSUMED", "%"),
-      wire_height: "not specified: sand scales with fill depth; fill to just below the top of the wire",
+      wire_height: "not specified: sand scales with fill depth; fill to just below the top of the wire; the sand table assumes a 1.5 mm fill depth, so the wire should stand at least about that tall (SUGGESTION)",
+      short_wire_mm: ev(L.short_mm, "ASSUMED", "mm"), tiny_loop_perimeter_mm: ev(L.tiny_loop_mm, "ASSUMED", "mm"),
       print_line_width_mm: ev(LINE_MM, "calculated", "mm"),
     },
     wire_building: {
       wall_total_mm: ev(r(wr.wall_total_mm, 1), "measured in software", "mm"), wire_total_mm_without_frame: ev(r(wr.wire_total_mm, 1), "measured in software", "mm"),
       chain_deviation_deg: ev(L.max_dev_deg, "calculated", "deg"), junction_merge_mm: ev(L.merge_mm, "calculated", "mm"),
       pieces_under_2_mm_joined: wr.absorbed.map((a) => ({ length_mm: r(a.length_mm, 2), at_mm: [r(a.at[0], 1), r(a.at[1], 1)], how: a.via })),
+      short_pieces_folded_onto_a_neighbour: wr.folded.map((a) => ({ length_mm: r(a.length_mm, 2), at_mm: [r(a.at[0], 1), r(a.at[1], 1)], how: a.via })),
       notes: wr.notes,
     },
     tiles: { page: "US Letter portrait", tiles: tiles.layout.tiles.map((t) => t.id), cols: tiles.layout.cols, rows: tiles.layout.rows, tile_mm: [r(tiles.layout.tw, 2), r(tiles.layout.th, 2)], overlap_mm: OVERLAP_MM, evidence: "calculated" },
@@ -67,7 +71,7 @@ export function dctKit(inp: KitInput): Record<string, Uint8Array> {
       number: w.n, id: w.id, group: w.group, closed: w.closed, walls: w.walls,
       length_mm: ev(r(w.length_mm, 2), "measured in software", "mm"), cut_mm: ev(r(w.cut_mm, 1), "ASSUMED", "mm"),
       tightest_bend: w.bend, min_radius_mm: w.min_radius_mm === null ? null : ev(r(w.min_radius_mm, 2), "measured in software", "mm"),
-      ring_mm_across: w.ring_mm === null ? null : r(w.ring_mm, 2), ends: w.ends, short: w.short,
+      ring_mm_across: w.ring_mm === null ? null : r(w.ring_mm, 2), ends: w.ends, short: w.short, too_small_to_bend: w.tiny_loop,
     })),
     files: [...KIT_FILES],
   };
