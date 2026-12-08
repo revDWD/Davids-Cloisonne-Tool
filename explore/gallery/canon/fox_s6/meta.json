@@ -1,0 +1,64 @@
+{
+ "id": "fox_s6",
+ "source_candidate": "fox_flat_s6",
+ "faces": "right",
+ "piece_mm": [
+  300,
+  300
+ ],
+ "image_px": [
+  512,
+  512
+ ],
+ "mm_per_px_long_side_300mm": 0.5859,
+ "maker_inputs": {
+  "model": "nielsr/slimsam-77-uniform",
+  "subject_box_px": [
+   75,
+   235,
+   312,
+   475
+  ],
+  "positive_points_px": [
+   [
+    100,
+    430
+   ],
+   [
+    225,
+    265
+   ],
+   [
+    270,
+    252
+   ]
+  ],
+  "negative_points_px": [],
+  "multimask_index_chosen": 1,
+  "iou_scores": [
+   0.9818565845489502,
+   0.9865902662277222,
+   0.9634215831756592
+  ],
+  "cleanup": "close r1, fill holes, drop specks < 40 px",
+  "scene_layers": "colour/row rules (HSV) + nearest-label fill, no SAM"
+ },
+ "lines": {
+  "detectors": "PiDiNet(table5)+TEED max-fused, skeletonised; _all: response>0.30, inside silhouette eroded 3px; strong: hysteresis 0.5/0.85 on fused response, components >=8 mm long (17 px) with mean response>=0.6"
+ },
+ "layers": [
+  "_sam0.png",
+  "_sam1.png",
+  "_sam2.png",
+  "ground.png",
+  "hills.png",
+  "horizon.json",
+  "sky.png",
+  "subject.png",
+  "subject_lines.png",
+  "subject_lines_all.png",
+  "supporting.json",
+  "thin_parts.png",
+  "vegetation.png"
+ ]
+}

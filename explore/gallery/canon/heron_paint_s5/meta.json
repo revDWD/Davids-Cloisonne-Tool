@@ -1,0 +1,64 @@
+{
+ "id": "heron_paint_s5",
+ "source_candidate": "heron_paint_s5",
+ "faces": "left",
+ "piece_mm": [
+  300,
+  300
+ ],
+ "image_px": [
+  512,
+  640
+ ],
+ "mm_per_px_long_side_300mm": 0.4688,
+ "maker_inputs": {
+  "model": "nielsr/slimsam-77-uniform",
+  "subject_box_px": [
+   85,
+   25,
+   485,
+   590
+  ],
+  "positive_points_px": [
+   [
+    130,
+    110
+   ],
+   [
+    262,
+    480
+   ],
+   [
+    420,
+    420
+   ]
+  ],
+  "negative_points_px": [],
+  "multimask_index_chosen": 1,
+  "iou_scores": [
+   0.974235475063324,
+   0.8997200131416321,
+   0.8504892587661743
+  ],
+  "cleanup": "close r1, fill holes, drop specks < 40 px",
+  "scene_layers": "colour/row rules (HSV) + nearest-label fill, no SAM"
+ },
+ "lines": {
+  "detectors": "PiDiNet(table5)+TEED max-fused, skeletonised; _all: response>0.30, inside silhouette eroded 3px; strong: hysteresis 0.5/0.85 on fused response, components >=8 mm long (17 px) with mean response>=0.6"
+ },
+ "layers": [
+  "_sam0.png",
+  "_sam1.png",
+  "_sam2.png",
+  "ground.png",
+  "horizon.json",
+  "legs.png",
+  "sky.png",
+  "subject.png",
+  "subject_lines.png",
+  "subject_lines_all.png",
+  "supporting.json",
+  "thin_parts.png",
+  "vegetation.png"
+ ]
+}

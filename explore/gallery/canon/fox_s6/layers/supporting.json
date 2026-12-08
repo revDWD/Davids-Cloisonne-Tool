@@ -1,0 +1,42 @@
+[
+ {
+  "name": "tree trunk",
+  "layer": "vegetation",
+  "box_px": [
+   53,
+   0,
+   114,
+   400
+  ]
+ },
+ {
+  "name": "tree trunk",
+  "layer": "vegetation",
+  "box_px": [
+   333,
+   0,
+   511,
+   408
+  ]
+ },
+ {
+  "name": "clouds",
+  "layer": "sky",
+  "box_px": [
+   60,
+   55,
+   512,
+   215
+  ]
+ },
+ {
+  "name": "ochre hills",
+  "layer": "hills",
+  "box_px": [
+   0,
+   215,
+   512,
+   400
+  ]
+ }
+]

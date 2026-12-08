@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+# No generated or third-party images in this public repository (AGENTS.md rule 3)
+explore/**/*.png
+explore/**/*.jpg
+explore/**/*.jpeg
+explore/**/*.webp

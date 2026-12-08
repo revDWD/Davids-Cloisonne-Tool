@@ -1,0 +1,1061 @@
+// ../../../../../../../home/user/pokecloisonne_v2/web/src/engine/raster.ts
+function label4(mask, w, h) {
+  const labels = new Int32Array(w * h), areas = [0], stack = new Int32Array(w * h);
+  for (let s = 0; s < mask.length; s++) {
+    if (!mask[s] || labels[s]) continue;
+    const id = areas.length;
+    let top = 0, area = 0;
+    stack[top++] = s;
+    labels[s] = id;
+    while (top) {
+      const p = stack[--top], x = p % w;
+      area++;
+      if (x > 0 && mask[p - 1] && !labels[p - 1]) {
+        labels[p - 1] = id;
+        stack[top++] = p - 1;
+      }
+      if (x < w - 1 && mask[p + 1] && !labels[p + 1]) {
+        labels[p + 1] = id;
+        stack[top++] = p + 1;
+      }
+      if (p >= w && mask[p - w] && !labels[p - w]) {
+        labels[p - w] = id;
+        stack[top++] = p - w;
+      }
+      if (p < w * (h - 1) && mask[p + w] && !labels[p + w]) {
+        labels[p + w] = id;
+        stack[top++] = p + w;
+      }
+    }
+    areas.push(area);
+  }
+  return { labels, areas };
+}
+function nearestFill(labels, w, h) {
+  const q = new Int32Array(w * h);
+  let head = 0, tail = 0;
+  for (let i = 0; i < labels.length; i++) if (labels[i]) q[tail++] = i;
+  while (head < tail) {
+    const p = q[head++], x = p % w, l = labels[p];
+    if (x > 0 && !labels[p - 1]) {
+      labels[p - 1] = l;
+      q[tail++] = p - 1;
+    }
+    if (x < w - 1 && !labels[p + 1]) {
+      labels[p + 1] = l;
+      q[tail++] = p + 1;
+    }
+    if (p >= w && !labels[p - w]) {
+      labels[p - w] = l;
+      q[tail++] = p - w;
+    }
+    if (p < w * (h - 1) && !labels[p + w]) {
+      labels[p + w] = l;
+      q[tail++] = p + w;
+    }
+  }
+}
+function chamfer(feature, w, h) {
+  const d = new Float32Array(w * h).fill(1e9);
+  for (let i = 0; i < d.length; i++) if (feature[i]) d[i] = 0;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      let v = d[i];
+      if (x > 0) v = Math.min(v, d[i - 1] + 3);
+      if (y > 0) {
+        v = Math.min(v, d[i - w] + 3);
+        if (x > 0) v = Math.min(v, d[i - w - 1] + 4);
+        if (x < w - 1) v = Math.min(v, d[i - w + 1] + 4);
+      }
+      d[i] = v;
+    }
+  for (let y = h - 1; y >= 0; y--)
+    for (let x = w - 1; x >= 0; x--) {
+      const i = y * w + x;
+      let v = d[i];
+      if (x < w - 1) v = Math.min(v, d[i + 1] + 3);
+      if (y < h - 1) {
+        v = Math.min(v, d[i + w] + 3);
+        if (x < w - 1) v = Math.min(v, d[i + w + 1] + 4);
+        if (x > 0) v = Math.min(v, d[i + w - 1] + 4);
+      }
+      d[i] = v;
+    }
+  for (let i = 0; i < d.length; i++) d[i] /= 3;
+  return d;
+}
+function thin(mask, w, h) {
+  const m = Uint8Array.from(mask);
+  const at = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? 0 : m[y * w + x];
+  let changed = true;
+  const kill = [];
+  while (changed) {
+    changed = false;
+    for (let pass = 0; pass < 2; pass++) {
+      kill.length = 0;
+      for (let y = 0; y < h; y++)
+        for (let x = 0; x < w; x++) {
+          if (!m[y * w + x]) continue;
+          const p2 = at(x, y - 1), p3 = at(x + 1, y - 1), p4 = at(x + 1, y), p5 = at(x + 1, y + 1), p6 = at(x, y + 1), p7 = at(x - 1, y + 1), p8 = at(x - 1, y), p9 = at(x - 1, y - 1);
+          const b = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
+          if (b < 2 || b > 6) continue;
+          const a2 = (!p2 && p3 ? 1 : 0) + (!p3 && p4 ? 1 : 0) + (!p4 && p5 ? 1 : 0) + (!p5 && p6 ? 1 : 0) + (!p6 && p7 ? 1 : 0) + (!p7 && p8 ? 1 : 0) + (!p8 && p9 ? 1 : 0) + (!p9 && p2 ? 1 : 0);
+          if (a2 !== 1) continue;
+          if (pass === 0 ? p2 * p4 * p6 === 0 && p4 * p6 * p8 === 0 : p2 * p4 * p8 === 0 && p2 * p6 * p8 === 0)
+            kill.push(y * w + x);
+        }
+      for (const i of kill) m[i] = 0;
+      if (kill.length) changed = true;
+    }
+  }
+  return m;
+}
+function paintLine(mask, w, h, pts, radius, value = 1) {
+  const r = Math.max(0.5, radius), r2 = r * r;
+  const disc = (cx, cy) => {
+    for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(h - 1, Math.ceil(cy + r)); y++)
+      for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(w - 1, Math.ceil(cx + r)); x++)
+        if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 <= r2) mask[y * w + x] = value;
+  };
+  if (pts.length === 1) disc(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.5));
+    for (let k = 0; k <= n; k++) disc(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n);
+  }
+}
+
+// gen.ts
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = s + 1831565813 >>> 0;
+    let t = s;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function drawing(Wmm, Hmm, seed = 1, density = 1) {
+  const R = rng(seed), lines = [];
+  const area = Wmm * Hmm, nb = Math.max(2, Math.round(area / 1e3 * density)), nf = Math.round(area / 2500 * density);
+  let leaves = 0;
+  const leaf = (bx, by, ang, L) => {
+    const w = L * (0.32 + 0.12 * R()), n = 14, up = [], dn = [], rib = [];
+    const c = Math.cos(ang), s = Math.sin(ang), bend = (R() - 0.5) * 0.25 * L;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, off = Math.sin(Math.PI * t) ** 0.8 * w / 2, bd = Math.sin(Math.PI * t) * bend;
+      const ax = t * L, ay = bd;
+      const pt = (o) => [bx + c * ax - s * (ay + o), by + s * ax + c * (ay + o)];
+      up.push(pt(off));
+      dn.push(pt(-off));
+      rib.push(pt(0));
+    }
+    lines.push([...up, ...dn.reverse(), up[0]]);
+    if (R() < 0.85) lines.push(R() < 0.7 ? rib : rib.slice(0, Math.round(n * 0.75)));
+    leaves++;
+  };
+  for (let b = 0; b < nb; b++) {
+    let x = R() * Wmm, y = R() * Hmm, a2 = R() * 2 * Math.PI;
+    const len = 50 + 40 * R(), br = [[x, y]];
+    let da = 0, side = 1, next = 4 + 4 * R();
+    for (let d = 0; d < len; d += 1) {
+      da = 0.9 * da + (R() - 0.5) * 0.06;
+      a2 += da;
+      x += Math.cos(a2);
+      y += Math.sin(a2);
+      br.push([x, y]);
+      if (d >= next) {
+        leaf(x, y, a2 + side * (0.6 + 0.4 * R()), 9 + 7 * R());
+        side = -side;
+        next += 6 + 6 * R();
+      }
+    }
+    leaf(x, y, a2, 11 + 5 * R());
+    lines.push(br);
+  }
+  for (let f = 0; f < nf; f++) {
+    const cx = R() * Wmm, cy = R() * Hmm, r0 = 2 + R(), pr = 5 + 3 * R(), a0 = R() * 6.28;
+    const ring = [];
+    for (let i = 0; i <= 24; i++) ring.push([cx + r0 * Math.cos(i * Math.PI / 12), cy + r0 * Math.sin(i * Math.PI / 12)]);
+    lines.push(ring);
+    for (let k = 0; k < 5; k++) {
+      const a2 = a0 + k * 2 * Math.PI / 5, p = [];
+      for (let i = 0; i <= 20; i++) {
+        const t = i / 20 * 2 * Math.PI, u = Math.cos(t) * pr / 2 + pr / 2 + r0 * 0.6, v = Math.sin(t) * pr * 0.32;
+        p.push([cx + Math.cos(a2) * u - Math.sin(a2) * v, cy + Math.sin(a2) * u + Math.cos(a2) * v]);
+      }
+      lines.push(p);
+    }
+  }
+  return { lines, leaves, branches: nb, flowers: nf };
+}
+function rasterise(d, Wmm, Hmm, ppm2, lineMm = 0.3) {
+  const w = Math.round(Wmm * ppm2), h = Math.round(Hmm * ppm2), data = new Uint8Array(w * h);
+  for (const l of d.lines) paintLine(data, w, h, l.map(([x, y]) => [x * ppm2, y * ppm2]), Math.max(0.75, lineMm * ppm2 / 2));
+  return { data, width: w, height: h, mm_per_px: 1 / ppm2 };
+}
+
+// ../../../../../../../home/user/pokecloisonne_v2/web/src/engine/arcs.ts
+function traceArcs(labels, w, h) {
+  const W2 = w + 2, H = h + 2;
+  const lab = new Int32Array(W2 * H);
+  for (let y = 0; y < h; y++) lab.set(labels.subarray(y * w, y * w + w), (y + 1) * W2 + 1);
+  const VW = W2 + 1, nV = VW * (H + 1);
+  const nbr = new Int32Array(nV * 4).fill(-1), pa = new Int32Array(nV * 4), pb = new Int32Array(nV * 4);
+  const deg = new Uint8Array(nV), used = new Uint8Array(nV * 4);
+  const link = (u, v, a2, b) => {
+    if (a2 > b) {
+      const t = a2;
+      a2 = b;
+      b = t;
+    }
+    for (const [s, t] of [[u, v], [v, u]]) {
+      const k = s * 4 + deg[s]++;
+      nbr[k] = t;
+      pa[k] = a2;
+      pb[k] = b;
+    }
+  };
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W2; x++) {
+      const l = lab[y * W2 + x];
+      if (x + 1 < W2 && lab[y * W2 + x + 1] !== l) link(y * VW + x + 1, (y + 1) * VW + x + 1, l, lab[y * W2 + x + 1]);
+      if (y + 1 < H && lab[(y + 1) * W2 + x] !== l) link((y + 1) * VW + x, (y + 1) * VW + x + 1, l, lab[(y + 1) * W2 + x]);
+    }
+  const isNode = (v) => deg[v] !== 2 || pa[v * 4] !== pa[v * 4 + 1] || pb[v * 4] !== pb[v * 4 + 1];
+  const mark = (u, v) => {
+    for (let k = 0; k < deg[u]; k++) if (nbr[u * 4 + k] === v) used[u * 4 + k] = 1;
+    for (let k = 0; k < deg[v]; k++) if (nbr[v * 4 + k] === u) used[v * 4 + k] = 1;
+  };
+  const xy = (v) => [v % VW - 1, Math.floor(v / VW) - 1];
+  const arcs = [];
+  const walk = (start, slot, island) => {
+    const a2 = pa[slot], b = pb[slot];
+    const pts = [xy(start)];
+    let prev = start, cur = nbr[slot];
+    mark(prev, cur);
+    pts.push(xy(cur));
+    while (!isNode(cur) && cur !== start) {
+      const nx = nbr[cur * 4] !== prev ? nbr[cur * 4] : nbr[cur * 4 + 1];
+      mark(cur, nx);
+      prev = cur;
+      cur = nx;
+      pts.push(xy(cur));
+    }
+    arcs.push({ a: a2, b, pts, island });
+  };
+  for (let v = 0; v < nV; v++)
+    if (deg[v] && isNode(v)) {
+      for (let k = 0; k < deg[v]; k++) if (!used[v * 4 + k]) walk(v, v * 4 + k, false);
+    }
+  for (let v = 0; v < nV; v++)
+    for (let k = 0; k < deg[v]; k++) if (!used[v * 4 + k]) walk(v, v * 4 + k, true);
+  return arcs;
+}
+var same = (p, q) => p[0] === q[0] && p[1] === q[1];
+function simplify(pts, tol) {
+  if (pts.length < 3) return pts;
+  if (same(pts[0], pts[pts.length - 1])) {
+    let far = 0, best = -1;
+    pts.forEach((p, i) => {
+      const d = (p[0] - pts[0][0]) ** 2 + (p[1] - pts[0][1]) ** 2;
+      if (d > best) {
+        best = d;
+        far = i;
+      }
+    });
+    if (far === 0 || far === pts.length - 1) return pts;
+    const out = [...simplify(pts.slice(0, far + 1), tol).slice(0, -1), ...simplify(pts.slice(far), tol)];
+    return out.length >= 4 ? out : pts;
+  }
+  const keep = new Uint8Array(pts.length);
+  keep[0] = keep[pts.length - 1] = 1;
+  const stack = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop();
+    if (j <= i + 1) continue;
+    const dx = pts[j][0] - pts[i][0], dy = pts[j][1] - pts[i][1], n = Math.hypot(dx, dy);
+    let k = -1, dmax = tol;
+    for (let m = i + 1; m < j; m++) {
+      const ex = pts[m][0] - pts[i][0], ey = pts[m][1] - pts[i][1];
+      const d = n > 0 ? Math.abs(ex * dy - ey * dx) / n : Math.hypot(ex, ey);
+      if (d > dmax) {
+        dmax = d;
+        k = m;
+      }
+    }
+    if (k >= 0) {
+      keep[k] = 1;
+      stack.push([i, k], [k, j]);
+    }
+  }
+  return pts.filter((_, i) => keep[i]);
+}
+function chaikin(pts, rounds = 2, island = false) {
+  const closed = island && pts.length > 3;
+  for (let r = 0; r < rounds && pts.length >= 3; r++) {
+    const mid = [];
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+      mid.push([0.75 * ax + 0.25 * bx, 0.75 * ay + 0.25 * by], [0.25 * ax + 0.75 * bx, 0.25 * ay + 0.75 * by]);
+    }
+    pts = closed ? [...mid, mid[0]] : [pts[0], ...mid, pts[pts.length - 1]];
+  }
+  return pts;
+}
+var length = (pts) => pts.reduce((t, p, i) => i ? t + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0);
+
+// ../../../../../../../home/user/pokecloisonne_v2/web/src/engine/smooth.ts
+var STEP = 0.1;
+var CORNER_SPAN = 1;
+var SIMPLIFY_TOL = 5e-3;
+var EPS = 1e-9;
+function clean(pts, closed) {
+  const c = [];
+  for (const p of pts) {
+    if (!Number.isFinite(p[0]) || !Number.isFinite(p[1])) continue;
+    const q = c[c.length - 1];
+    if (!q || Math.hypot(p[0] - q[0], p[1] - q[1]) > EPS) c.push([p[0], p[1]]);
+  }
+  if (closed && c.length > 1) {
+    const a2 = c[0], b = c[c.length - 1];
+    if (Math.hypot(a2[0] - b[0], a2[1] - b[1]) > EPS) c.push([a2[0], a2[1]]);
+    else c[c.length - 1] = [a2[0], a2[1]];
+  }
+  return c;
+}
+function polyLength(c) {
+  let t = 0;
+  for (let i = 1; i < c.length; i++) t += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+  return t;
+}
+function resample(c, closed, h) {
+  const m = c.length;
+  const cum = new Float64Array(m);
+  for (let i = 1; i < m; i++) cum[i] = cum[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+  const L = cum[m - 1];
+  const n = Math.max(closed ? 4 : 2, Math.round(L / h));
+  const step = L / n;
+  const N = closed ? n : n + 1;
+  const x = new Float64Array(N), y = new Float64Array(N);
+  let j = 0;
+  for (let i = 0; i < N; i++) {
+    if (!closed && i === N - 1) {
+      x[i] = c[m - 1][0];
+      y[i] = c[m - 1][1];
+      break;
+    }
+    const s = i * step;
+    while (j < m - 2 && cum[j + 1] < s) j++;
+    const sl = cum[j + 1] - cum[j];
+    const t = sl > 0 ? Math.min(1, Math.max(0, (s - cum[j]) / sl)) : 0;
+    x[i] = c[j][0] + t * (c[j + 1][0] - c[j][0]);
+    y[i] = c[j][1] + t * (c[j + 1][1] - c[j][1]);
+  }
+  return { x, y, N, step, L };
+}
+function detectCorners(x, y, N, closed, step, cornerDeg) {
+  const flagged = new Uint8Array(N);
+  const k = Math.max(1, Math.round(CORNER_SPAN / step));
+  if (closed ? N <= 2 * k + 1 : N < 2 * Math.ceil(k / 2) + 3) return { peaks: [], flagged };
+  const thr = cornerDeg * Math.PI / 180;
+  const turn = new Float64Array(N);
+  const kmin = Math.ceil(k / 2);
+  for (let i = 0; i < N; i++) {
+    let a2, b;
+    if (closed) {
+      a2 = (i - k + N * 4) % N;
+      b = (i + k) % N;
+    } else {
+      const ke = Math.min(k, i, N - 1 - i);
+      if (ke < kmin) continue;
+      a2 = i - ke;
+      b = i + ke;
+    }
+    const ax = x[i] - x[a2], ay = y[i] - y[a2], bx = x[b] - x[i], by = y[b] - y[i];
+    const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
+    if (la < EPS || lb < EPS) continue;
+    const cs = Math.max(-1, Math.min(1, (ax * bx + ay * by) / (la * lb)));
+    turn[i] = Math.acos(cs);
+    if (turn[i] > thr) flagged[i] = 1;
+  }
+  const peaks = [];
+  let s0 = 0;
+  if (closed) {
+    s0 = -1;
+    for (let i = 0; i < N; i++) if (!flagged[i]) {
+      s0 = i;
+      break;
+    }
+    if (s0 < 0) {
+      let bi = 0;
+      for (let i = 1; i < N; i++) if (turn[i] > turn[bi]) bi = i;
+      return { peaks: [bi], flagged };
+    }
+  }
+  let cluster = [];
+  const flush = () => {
+    if (!cluster.length) return;
+    let mx = -1;
+    for (const i of cluster) mx = Math.max(mx, turn[i]);
+    const ties = cluster.filter((i) => turn[i] >= mx - 1e-9);
+    peaks.push(ties[Math.floor(ties.length / 2)]);
+    cluster = [];
+  };
+  for (let t = 0; t < N; t++) {
+    const i = closed ? (s0 + t) % N : t;
+    if (flagged[i]) cluster.push(i);
+    else flush();
+  }
+  flush();
+  peaks.sort((a2, b) => a2 - b);
+  return { peaks, flagged };
+}
+function radiusAt(px, py, i, k, m, cyc) {
+  let a2, b;
+  if (cyc) {
+    a2 = ((i - k) % m + m) % m;
+    b = (i + k) % m;
+  } else {
+    const ke = Math.min(k, i, m - 1 - i);
+    if (ke < 2) return Infinity;
+    a2 = i - ke;
+    b = i + ke;
+  }
+  const x0 = px[a2], y0 = py[a2], x1 = px[i], y1 = py[i], x2 = px[b], y2 = py[b];
+  const area2 = Math.abs((x1 - x0) * (y2 - y0) - (y1 - y0) * (x2 - x0));
+  if (area2 < 1e-12) return Infinity;
+  const r = Math.hypot(x1 - x0, y1 - y0) * Math.hypot(x2 - x1, y2 - y1) * Math.hypot(x2 - x0, y2 - y0) / (2 * area2);
+  return Number.isFinite(r) ? r : Infinity;
+}
+function gaussPiece(px, py, m, cyc, sig) {
+  let R = Math.ceil(3 * sig);
+  R = cyc ? Math.min(R, Math.floor((m - 1) / 2)) : Math.min(R, m - 1);
+  if (R < 1 || !cyc && m < 3) return;
+  const w = new Float64Array(R + 1);
+  let tot = 0;
+  for (let j = 0; j <= R; j++) {
+    w[j] = Math.exp(-j * j / (2 * sig * sig));
+    tot += j ? 2 * w[j] : w[j];
+  }
+  for (let j = 0; j <= R; j++) w[j] /= tot;
+  const nx = new Float64Array(m), ny = new Float64Array(m);
+  const last = m - 1;
+  for (let i = 0; i < m; i++) {
+    if (!cyc && (i === 0 || i === last)) {
+      nx[i] = px[i];
+      ny[i] = py[i];
+      continue;
+    }
+    let sx = 0, sy = 0;
+    for (let j = -R; j <= R; j++) {
+      const idx = i + j;
+      let vx, vy;
+      if (cyc) {
+        const q = (idx % m + m) % m;
+        vx = px[q];
+        vy = py[q];
+      } else if (idx < 0) {
+        vx = 2 * px[0] - px[-idx];
+        vy = 2 * py[0] - py[-idx];
+      } else if (idx > last) {
+        const q = 2 * last - idx;
+        vx = 2 * px[last] - px[q];
+        vy = 2 * py[last] - py[q];
+      } else {
+        vx = px[idx];
+        vy = py[idx];
+      }
+      const ww = w[Math.abs(j)];
+      sx += ww * vx;
+      sy += ww * vy;
+    }
+    nx[i] = sx;
+    ny[i] = sy;
+  }
+  px.set(nx);
+  py.set(ny);
+}
+function relaxPiece(px, py, m, cyc, k, minR) {
+  if (m < 5) return;
+  for (let pass = 0; pass < 80; pass++) {
+    const mask = new Uint8Array(m);
+    let any = false;
+    for (let i = 0; i < m; i++) {
+      if (!cyc && (i === 0 || i === m - 1)) continue;
+      if (radiusAt(px, py, i, k, m, cyc) < minR) {
+        any = true;
+        for (let d = -k; d <= k; d++) {
+          const q = cyc ? ((i + d) % m + m) % m : i + d;
+          if (q >= (cyc ? 0 : 1) && q <= (cyc ? m - 1 : m - 2)) mask[q] = 1;
+        }
+      }
+    }
+    if (!any) return;
+    const nx = Float64Array.from(px), ny = Float64Array.from(py);
+    for (let i = 0; i < m; i++) {
+      if (!mask[i]) continue;
+      let a2 = i - k, b = i + k;
+      if (cyc) {
+        a2 = (a2 % m + m) % m;
+        b %= m;
+      } else {
+        a2 = Math.max(0, a2);
+        b = Math.min(m - 1, b);
+      }
+      nx[i] = (px[a2] + 2 * px[i] + px[b]) / 4;
+      ny[i] = (py[a2] + 2 * py[i] + py[b]) / 4;
+    }
+    px.set(nx);
+    py.set(ny);
+  }
+}
+function smoothPath(pts, closed, opts = {}) {
+  const sigma = opts.sigma_mm ?? 0.35;
+  const minR = opts.min_radius_mm ?? 0.8;
+  const maxShift = opts.max_shift_mm ?? 0.3;
+  const cornerDeg = opts.corner_deg ?? 55;
+  const unchanged = () => pts.map((p) => [p[0], p[1]]);
+  if (pts.length < 3) return unchanged();
+  const c = clean(pts, closed);
+  if (c.length < (closed ? 4 : 3) || polyLength(c) < 0.5) return unchanged();
+  const m = c.length;
+  const cum = new Float64Array(m);
+  for (let i = 1; i < m; i++) cum[i] = cum[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+  const S = resample(c, closed, STEP);
+  const { N, step } = S;
+  const x = S.x, y = S.y;
+  const det = detectCorners(x, y, N, closed, step, cornerDeg);
+  const corners = det.peaks.filter((i) => closed || i > 0 && i < N - 1);
+  for (const i of corners) {
+    let bd = Infinity, bv = -1;
+    for (let v = 0; v < m; v++) {
+      const d = Math.hypot(c[v][0] - x[i], c[v][1] - y[i]);
+      if (d < bd) {
+        bd = d;
+        bv = v;
+      }
+    }
+    if (bv >= 0 && bd <= step) {
+      x[i] = c[bv][0];
+      y[i] = c[bv][1];
+    }
+  }
+  const ox = Float64Array.from(x), oy = Float64Array.from(y);
+  const sig = Math.max(0.01, sigma / step);
+  const kr = 3;
+  const pieces = [];
+  const smoothSub = (start, len, cyc) => {
+    const px = new Float64Array(len), py = new Float64Array(len);
+    for (let t = 0; t < len; t++) {
+      const q = (start + t) % N;
+      px[t] = x[q];
+      py[t] = y[q];
+    }
+    if (sigma > 0) gaussPiece(px, py, len, cyc, sig);
+    if (minR > 0) relaxPiece(px, py, len, cyc, kr, minR);
+    const lo = cyc ? 0 : 1, hi = cyc ? len : len - 1;
+    for (let t = lo; t < hi; t++) {
+      const q = (start + t) % N;
+      ox[q] = px[t];
+      oy[q] = py[t];
+    }
+  };
+  const wholeRing = closed && corners.length === 0;
+  if (wholeRing) smoothSub(0, N, true);
+  else if (!closed) {
+    const fx = [0, ...corners, N - 1];
+    for (let j = 0; j + 1 < fx.length; j++) {
+      pieces.push([fx[j], fx[j + 1] - fx[j] + 1, 0]);
+      smoothSub(fx[j], fx[j + 1] - fx[j] + 1, false);
+    }
+  } else {
+    for (let j = 0; j < corners.length; j++) {
+      const a2 = corners[j], b = corners[(j + 1) % corners.length];
+      const len = ((b - a2 + N) % N || N) + 1;
+      pieces.push([a2, len, 0]);
+      smoothSub(a2, len, false);
+    }
+  }
+  const nseg = m - 1;
+  const segLen = (j) => cum[j + 1] - cum[j];
+  const segDist = (px, py, j) => {
+    const ax = c[j][0], ay = c[j][1], dx = c[j + 1][0] - ax, dy = c[j + 1][1] - ay;
+    const l2 = dx * dx + dy * dy;
+    const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  const devAt = (px, py, s) => {
+    let lo = 0, hi = nseg - 1;
+    while (lo < hi) {
+      const mid = lo + hi + 1 >> 1;
+      if (cum[mid] <= s) lo = mid;
+      else hi = mid - 1;
+    }
+    const jc = lo, W2 = 1 + maxShift;
+    let best = segDist(px, py, jc);
+    let cnt = 1, acc = s - cum[jc], j = jc;
+    while (cnt < nseg) {
+      j--;
+      if (j < 0) {
+        if (!closed) break;
+        j = nseg - 1;
+      }
+      if (acc > W2) break;
+      best = Math.min(best, segDist(px, py, j));
+      acc += segLen(j);
+      cnt++;
+    }
+    acc = cum[jc + 1] - s;
+    j = jc;
+    while (cnt < nseg) {
+      j++;
+      if (j >= nseg) {
+        if (!closed) break;
+        j = 0;
+      }
+      if (acc > W2) break;
+      best = Math.min(best, segDist(px, py, j));
+      acc += segLen(j);
+      cnt++;
+    }
+    return best;
+  };
+  const lim = maxShift * 0.999;
+  for (let i = 0; i < N; i++) {
+    if (ox[i] === x[i] && oy[i] === y[i]) continue;
+    const s = Math.min(S.L, i * step);
+    if (devAt(ox[i], oy[i], s) <= lim) continue;
+    const dx = ox[i] - x[i], dy = oy[i] - y[i];
+    let t = 1, ok = false;
+    for (let it = 0; it < 8; it++) {
+      t *= 0.6;
+      if (devAt(x[i] + t * dx, y[i] + t * dy, s) <= lim) {
+        ok = true;
+        break;
+      }
+    }
+    if (!ok) t = 0;
+    ox[i] = x[i] + t * dx;
+    oy[i] = y[i] + t * dy;
+  }
+  const take = (start, len) => {
+    const a2 = [];
+    for (let t = 0; t < len; t++) {
+      const q = (start + t) % N;
+      a2.push([ox[q], oy[q]]);
+    }
+    return a2;
+  };
+  let out;
+  if (wholeRing) {
+    out = simplify(take(0, N + 1), SIMPLIFY_TOL);
+  } else {
+    out = [];
+    pieces.forEach(([start, len], j) => {
+      const sp = simplify(take(start, len), SIMPLIFY_TOL);
+      out.push(...j ? sp.slice(1) : sp);
+    });
+    if (closed) {
+      const f = out[0];
+      out[out.length - 1] = [f[0], f[1]];
+    }
+  }
+  if (out.length < (closed ? 4 : 2)) out = take(0, closed ? N : N).concat(closed ? [[ox[0], oy[0]]] : []);
+  if (!closed) {
+    out[0] = [c[0][0], c[0][1]];
+    out[out.length - 1] = [c[m - 1][0], c[m - 1][1]];
+  } else {
+    out[0] = [out[0][0], out[0][1]];
+    out[out.length - 1] = [out[0][0], out[0][1]];
+  }
+  return out;
+}
+
+// ../../../../../../../home/user/pokecloisonne_v2/web/src/core/checks.ts
+var TOUCH_TOL = 1e-6;
+function cmpId(a2, b) {
+  return a2 < b ? -1 : a2 > b ? 1 : 0;
+}
+function buildScene(lines, cellHint) {
+  const sorted = lines.slice().sort((p, q) => cmpId(p.id, q.id));
+  const pts = sorted.map((l) => {
+    const out = [];
+    for (const p of l.points) {
+      if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) continue;
+      const last = out[out.length - 1];
+      if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 1e-9) continue;
+      out.push([p[0], p[1]]);
+    }
+    return out;
+  });
+  let nSeg = 0;
+  for (const p of pts) nSeg += Math.max(0, p.length - 1);
+  const x0 = new Float64Array(nSeg), y0 = new Float64Array(nSeg);
+  const x1 = new Float64Array(nSeg), y1 = new Float64Array(nSeg);
+  const len = new Float64Array(nSeg), arc0 = new Float64Array(nSeg);
+  const line = new Int32Array(nSeg), idx = new Int32Array(nSeg);
+  const lineFirst = new Int32Array(sorted.length), lineCount = new Int32Array(sorted.length);
+  let minx = Infinity, miny = Infinity, maxx = -Infinity, maxy = -Infinity;
+  let s = 0;
+  for (let li = 0; li < pts.length; li++) {
+    const p = pts[li];
+    lineFirst[li] = s;
+    lineCount[li] = Math.max(0, p.length - 1);
+    let arc = 0;
+    for (let k = 0; k + 1 < p.length; k++, s++) {
+      x0[s] = p[k][0];
+      y0[s] = p[k][1];
+      x1[s] = p[k + 1][0];
+      y1[s] = p[k + 1][1];
+      len[s] = Math.hypot(x1[s] - x0[s], y1[s] - y0[s]);
+      arc0[s] = arc;
+      arc += len[s];
+      line[s] = li;
+      idx[s] = k;
+      minx = Math.min(minx, x0[s], x1[s]);
+      maxx = Math.max(maxx, x0[s], x1[s]);
+      miny = Math.min(miny, y0[s], y1[s]);
+      maxy = Math.max(maxy, y0[s], y1[s]);
+    }
+  }
+  if (nSeg === 0) {
+    minx = miny = 0;
+    maxx = maxy = 1;
+  }
+  const c = Math.max(cellHint, (Math.max(maxx - minx, maxy - miny) + 1) / 1e3, 1e-3);
+  const gx0 = minx - 1e-9, gy0 = miny - 1e-9;
+  const nx = Math.floor((maxx - gx0) / c) + 1, ny = Math.floor((maxy - gy0) / c) + 1;
+  const grid = { c, gx0, gy0, nx, ny, cells: /* @__PURE__ */ new Map() };
+  const eps = 1e-9;
+  for (let i = 0; i < nSeg; i++) {
+    const sxmin = Math.min(x0[i], x1[i]), sxmax = Math.max(x0[i], x1[i]);
+    const cx0 = Math.max(0, Math.floor((sxmin - gx0) / c)), cx1 = Math.min(nx - 1, Math.floor((sxmax - gx0) / c));
+    const dx = x1[i] - x0[i];
+    for (let cx = cx0; cx <= cx1; cx++) {
+      const xa = Math.max(sxmin, gx0 + cx * c), xb = Math.min(sxmax, gx0 + (cx + 1) * c);
+      let ya, yb;
+      if (Math.abs(dx) < 1e-12) {
+        ya = y0[i];
+        yb = y1[i];
+      } else {
+        const sl = (y1[i] - y0[i]) / dx;
+        ya = y0[i] + (xa - x0[i]) * sl;
+        yb = y0[i] + (xb - x0[i]) * sl;
+      }
+      const cy0 = Math.max(0, Math.floor((Math.min(ya, yb) - eps - gy0) / c));
+      const cy1 = Math.min(ny - 1, Math.floor((Math.max(ya, yb) + eps - gy0) / c));
+      for (let cy = cy0; cy <= cy1; cy++) {
+        const key = cx * ny + cy;
+        const arr = grid.cells.get(key);
+        if (arr) arr.push(i);
+        else grid.cells.set(key, [i]);
+      }
+    }
+  }
+  return { ids: sorted.map((l) => l.id), nSeg, x0, y0, x1, y1, len, arc0, line, idx, lineFirst, lineCount, pts, grid };
+}
+function cmpPt(p, q) {
+  return p[0] - q[0] || p[1] - q[1];
+}
+function findCrossings(lines) {
+  const sc = buildScene(lines, 2);
+  const { x0, y0, x1, y1, len, line, idx } = sc;
+  const seen = /* @__PURE__ */ new Set();
+  const found = [];
+  for (const cell of sc.grid.cells.values()) {
+    for (let i = 0; i < cell.length; i++) {
+      const s = cell[i];
+      for (let j = i + 1; j < cell.length; j++) {
+        const u = cell[j];
+        if (line[s] === line[u] && Math.abs(idx[s] - idx[u]) <= 1) continue;
+        if (Math.max(x0[s], x1[s]) < Math.min(x0[u], x1[u]) || Math.max(x0[u], x1[u]) < Math.min(x0[s], x1[s])) continue;
+        if (Math.max(y0[s], y1[s]) < Math.min(y0[u], y1[u]) || Math.max(y0[u], y1[u]) < Math.min(y0[s], y1[s])) continue;
+        const rx = x1[s] - x0[s], ry = y1[s] - y0[s], sx = x1[u] - x0[u], sy = y1[u] - y0[u];
+        const d = rx * sy - ry * sx;
+        if (Math.abs(d) <= 1e-12 * len[s] * len[u]) continue;
+        const qx = x0[u] - x0[s], qy = y0[u] - y0[s];
+        const t = (qx * sy - qy * sx) / d, w = (qx * ry - qy * rx) / d;
+        if (!(t > 0 && t < 1 && w > 0 && w < 1)) continue;
+        const px = x0[s] + t * rx, py = y0[s] + t * ry;
+        if (Math.hypot(px - x0[s], py - y0[s]) < TOUCH_TOL || Math.hypot(px - x1[s], py - y1[s]) < TOUCH_TOL || Math.hypot(px - x0[u], py - y0[u]) < TOUCH_TOL || Math.hypot(px - x1[u], py - y1[u]) < TOUCH_TOL) continue;
+        const key = Math.min(s, u) * sc.nSeg + Math.max(s, u);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        found.push({ la: Math.min(line[s], line[u]), lb: Math.max(line[s], line[u]), at: [px, py] });
+      }
+    }
+  }
+  found.sort((p, q) => p.la - q.la || p.lb - q.lb || cmpPt(p.at, q.at));
+  return found.map((f) => ({ a: sc.ids[f.la], b: sc.ids[f.lb], at: f.at }));
+}
+
+// ../../../../../../../home/user/pokecloisonne_v2/web/src/engine/outline.ts
+var DEFAULT_CELL_MM2 = 0.4;
+var STAND_SAGITTA_MM = 0.5;
+function sagitta(p) {
+  const [ax, ay] = p[0], [bx, by] = p[p.length - 1], dx = bx - ax, dy = by - ay, n = Math.hypot(dx, dy);
+  let m = 0;
+  for (const [x, y] of p) m = Math.max(m, n > 0 ? Math.abs((x - ax) * dy - (y - ay) * dx) / n : Math.hypot(x - ax, y - ay));
+  return m;
+}
+function strokeWidth(ink2) {
+  const { data, width: w, height: h } = ink2;
+  const inv = new Uint8Array(data.length);
+  for (let i = 0; i < inv.length; i++) inv[i] = data[i] ? 0 : 1;
+  const d = chamfer(inv, w, h), v = [];
+  for (let i = 0; i < data.length; i++) if (data[i]) v.push(d[i]);
+  if (!v.length) return 2;
+  v.sort((a2, b) => a2 - b);
+  return Math.max(2, 2 * v[v.length >> 1]);
+}
+var STYLE_SMOOTH = { sigma_mm: 0.9, min_radius_mm: 1.6, max_shift_mm: 0.8, corner_deg: 100 };
+function interpretOutline(ink2, opts = {}) {
+  const { width: w, height: h, mm_per_px: mm } = ink2;
+  const tol = (opts.simplify_mm ?? 0.12) / mm;
+  const sw = strokeWidth(ink2), solid = new Uint8Array(w * h);
+  const white = new Uint8Array(w * h);
+  for (let i = 0; i < white.length; i++) white[i] = ink2.data[i] ? 0 : 1;
+  const depth = chamfer(white, w, h), core = new Uint8Array(w * h);
+  let anyCore = false;
+  for (let i = 0; i < core.length; i++) if (depth[i] > 2 * sw) {
+    core[i] = 1;
+    anyCore = true;
+  }
+  let data = ink2.data;
+  if (anyCore) {
+    const toCore = chamfer(core, w, h);
+    data = Uint8Array.from(ink2.data);
+    for (let i = 0; i < data.length; i++) if (data[i] && toCore[i] <= 1.5 * sw) {
+      data[i] = 0;
+      white[i] = 1;
+      solid[i] = 1;
+    }
+  }
+  const cc = label4(white, w, h);
+  const minPx = 0.2 / (mm * mm), remap = new Int32Array(cc.areas.length);
+  let n = 0;
+  for (let i = 1; i < cc.areas.length; i++) if (cc.areas[i] >= minPx) remap[i] = ++n;
+  if (!n) throw new Error("no enclosed areas found in the drawing");
+  const labels = cc.labels;
+  for (let i = 0; i < labels.length; i++) labels[i] = remap[labels[i]];
+  nearestFill(labels, w, h);
+  const area = new Float64Array(n + 1), sx = new Float64Array(n + 1), sy = new Float64Array(n + 1);
+  const dark = new Float64Array(n + 1);
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
+    const l = labels[i];
+    area[l]++;
+    sx[l] += x;
+    sy[l] += y;
+    dark[l] += solid[i];
+  }
+  const cells = [];
+  for (let id = 1; id <= n; id++)
+    cells.push({ id, color: dark[id] > area[id] / 2 ? "#2b2b2b" : tint(id), area_mm2: area[id] * mm * mm, centroid: [sx[id] / area[id] * mm, sy[id] / area[id] * mm] });
+  const arcs = traceArcs(labels, w, h);
+  const walls = [], rough = [];
+  const wallPx = new Uint8Array(w * h);
+  const border = Array.from({ length: n + 1 }, () => /* @__PURE__ */ new Map());
+  for (const arc of arcs) {
+    for (const [x, y] of arc.pts) wallPx[Math.min(h - 1, y) * w + Math.min(w - 1, x)] = 1;
+    if (arc.a === 0) continue;
+    const len = length(arc.pts);
+    border[arc.a].set(arc.b, (border[arc.a].get(arc.b) ?? 0) + len);
+    border[arc.b].set(arc.a, (border[arc.b].get(arc.a) ?? 0) + len);
+    const style = opts.styled && !(arc.island && length(arc.pts) * mm < 20) ? STYLE_SMOOTH : void 0;
+    const p = smoothPath(arc.pts.map(([x, y]) => [x * mm, y * mm]), arc.island, style);
+    walls.push({ id: `w${walls.length + 1}`, a: arc.a, b: arc.b, level: 0, closed: arc.island, free: false, length_mm: length(p), points: p });
+    rough.push(arc);
+  }
+  for (let pass = 0; pass < 3; pass++) {
+    const bad = new Set(findCrossings(walls).flatMap((c) => [c.a, c.b]));
+    if (!bad.size) break;
+    walls.forEach((wl, i) => {
+      if (!bad.has(wl.id)) return;
+      wl.points = pass === 0 && opts.styled ? smoothPath(rough[i].pts.map(([x, y]) => [x * mm, y * mm]), rough[i].island) : chaikin(simplify(rough[i].pts, tol), 2, rough[i].island).map(([x, y]) => [x * mm, y * mm]);
+      wl.length_mm = length(wl.points);
+    });
+  }
+  const dist = chamfer(wallPx, w, h), width = new Float64Array(n + 1);
+  for (let i = 0; i < dist.length; i++) if (dist[i] > width[labels[i]]) width[labels[i]] = dist[i];
+  for (let id = 1; id <= n; id++) width[id] *= 2 * mm;
+  assignLevels(walls, sizeTree(n, area, width, border, mm), n);
+  const default_level = Math.sqrt(DEFAULT_CELL_MM2);
+  const r = Math.round(sw * 1.5) + 1;
+  const loose = new Uint8Array(w * h);
+  for (let i = 0; i < loose.length; i++) loose[i] = data[i] && dist[i] > r ? 1 : 0;
+  for (const path of strokes(thin(loose, w, h), w, h)) {
+    const p = smoothPath(path.map(([x, y]) => [x * mm, y * mm]), false, opts.styled ? STYLE_SMOOTH : void 0);
+    const reach = (r + 4) * mm;
+    for (const end of [0, p.length - 1]) {
+      let best = null, bd = reach;
+      for (const wl of walls) {
+        if (wl.free) continue;
+        for (let i = 1; i < wl.points.length; i++) {
+          const [ax, ay] = wl.points[i - 1], [bx, by] = wl.points[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+          const t = l2 ? Math.max(0, Math.min(1, ((p[end][0] - ax) * dx + (p[end][1] - ay) * dy) / l2)) : 0;
+          const q = [ax + t * dx, ay + t * dy], d = Math.hypot(p[end][0] - q[0], p[end][1] - q[1]);
+          if (d < bd) {
+            bd = d;
+            best = q;
+          }
+        }
+      }
+      if (best) {
+        if (end === 0) p.unshift(best);
+        else p.push(best);
+      }
+    }
+    const len = length(p);
+    if (len < 1) continue;
+    const [mx, my] = path[path.length >> 1];
+    const cell = labels[Math.min(h - 1, Math.floor(my)) * w + Math.min(w - 1, Math.floor(mx))];
+    const stands = sagitta(p) >= STAND_SAGITTA_MM && len >= 4;
+    const level = stands ? len / 3 : Math.min(len / 3, default_level * 0.99);
+    walls.push({ id: `w${walls.length + 1}`, a: cell, b: cell, level, closed: false, free: true, length_mm: len, points: p });
+  }
+  return {
+    schema: "design-graph/0.3",
+    kind: "outline",
+    window_mm: [w * mm, h * mm],
+    cells,
+    walls,
+    default_level,
+    max_level: Math.max(default_level, ...walls.map((x) => x.level)),
+    label_map: { width: w, height: h, mm_per_px: mm, labels },
+    stroke_px: sw,
+    warnings: []
+  };
+}
+function tint(id) {
+  const hue = id * 0.618034 % 1 * 360;
+  return `hsl(${hue.toFixed(0)} 55% 86%)`;
+}
+function sizeTree(n, areaPx, widthMm, border, mm) {
+  const K = Math.sqrt(Math.PI) / 2;
+  const area = /* @__PURE__ */ new Map(), wid = /* @__PURE__ */ new Map(), nb = /* @__PURE__ */ new Map();
+  for (let i = 1; i <= n; i++) {
+    area.set(i, areaPx[i] * mm * mm);
+    wid.set(i, widthMm[i]);
+    nb.set(i, new Map(border[i]));
+  }
+  const size = (i) => Math.min(Math.sqrt(area.get(i)), K * wid.get(i));
+  const merges = [];
+  let next = n + 1, level = 0;
+  while (area.size > 1) {
+    let s = -1;
+    for (const i of area.keys()) if (nb.get(i).size && (s < 0 || size(i) < size(s))) s = i;
+    if (s < 0) break;
+    let t = -1, best = -1;
+    for (const [m, len] of nb.get(s)) if (len > best) {
+      best = len;
+      t = m;
+    }
+    level = Math.max(level, size(s));
+    const id = next++, joined = /* @__PURE__ */ new Map();
+    for (const k of [s, t]) {
+      for (const [m, len] of nb.get(k)) if (m !== s && m !== t) {
+        joined.set(m, (joined.get(m) ?? 0) + len);
+        nb.get(m).delete(k);
+      }
+      nb.delete(k);
+    }
+    area.set(id, area.get(s) + area.get(t));
+    wid.set(id, Math.max(wid.get(s), wid.get(t)));
+    area.delete(s);
+    area.delete(t);
+    wid.delete(s);
+    wid.delete(t);
+    nb.set(id, joined);
+    for (const [m, len] of joined) nb.get(m).set(id, len);
+    merges.push([s, t, id, level]);
+  }
+  return merges;
+}
+function assignLevels(walls, merges, n) {
+  const rep = Array.from({ length: n + 1 }, (_, i) => i), leaf = /* @__PURE__ */ new Map();
+  const find = (i) => {
+    while (rep[i] !== i) i = rep[i] = rep[rep[i]];
+    return i;
+  };
+  let pending = walls;
+  for (const [a2, b, id, level] of merges) {
+    const la = leaf.get(a2) ?? a2, lb = leaf.get(b) ?? b;
+    leaf.set(id, la);
+    rep[find(lb)] = find(la);
+    pending = pending.filter((wl) => find(wl.a) === find(wl.b) ? (wl.level = level, false) : true);
+  }
+  const top = merges.length ? merges[merges.length - 1][3] : 0;
+  for (const wl of pending) wl.level = top + 1;
+}
+function strokes(skel, w, h) {
+  const todo = /* @__PURE__ */ new Set();
+  for (let i = 0; i < skel.length; i++) if (skel[i]) todo.add(i);
+  const nbrs = (p) => {
+    const x = p % w, y = (p - x) / w, out2 = [];
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++) {
+        if (!dx && !dy) continue;
+        const X = x + dx, Y = y + dy;
+        if (X >= 0 && Y >= 0 && X < w && Y < h && todo.has(Y * w + X)) out2.push(Y * w + X);
+      }
+    return out2;
+  };
+  const out = [];
+  while (todo.size) {
+    let start = -1;
+    for (const p of todo) {
+      if (start < 0) start = p;
+      if (nbrs(p).length === 1) {
+        start = p;
+        break;
+      }
+    }
+    const path = [start];
+    todo.delete(start);
+    for (; ; ) {
+      const cur = path[path.length - 1], nb = nbrs(cur);
+      if (!nb.length) break;
+      const nx = nb.find((p) => Math.abs(p % w - cur % w) + Math.abs(Math.floor(p / w) - Math.floor(cur / w)) === 1) ?? nb[0];
+      path.push(nx);
+      todo.delete(nx);
+    }
+    if (path.length >= 4) out.push(path.map((p) => [p % w + 0.5, Math.floor(p / w) + 0.5]));
+  }
+  return out;
+}
+
+// local.ts
+var ppm = 10;
+var W = 305;
+var ink = rasterise(drawing(W, W, 1, 0.25), W, W, ppm);
+var a = performance.now();
+var g = interpretOutline(ink);
+var tg = performance.now() - a;
+var gl = g.label_map.labels;
+function crop(x0, y0, w, h) {
+  const data = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) data.set(ink.data.subarray((y0 + y) * ink.width + x0, (y0 + y) * ink.width + x0 + w), y * w);
+  return { data, width: w, height: h, mm_per_px: ink.mm_per_px };
+}
+for (const [cx, cy, size, margin] of [[150, 150, 40, 10], [150, 150, 40, 5], [150, 150, 40, 2], [60, 200, 40, 10]]) {
+  const x0 = Math.round((cx - size / 2 - margin) * ppm), y0 = Math.round((cy - size / 2 - margin) * ppm), n = Math.round((size + 2 * margin) * ppm);
+  a = performance.now();
+  const l = interpretOutline(crop(x0, y0, n, n));
+  const tl = performance.now() - a;
+  const ll = l.label_map.labels, border = /* @__PURE__ */ new Set();
+  for (let i = 0; i < n; i++) for (const p of [i, (n - 1) * n + i, i * n, i * n + n - 1]) border.add(ll[p]);
+  const lo = margin, hi = margin + size;
+  let tot = 0, ok = 0, areaOk = 0;
+  for (const c of l.cells) {
+    const [x, y] = c.centroid;
+    if (x < lo || x > hi || y < lo || y > hi || border.has(c.id) || c.area_mm2 < 3) continue;
+    tot++;
+    const gx = Math.floor((x + x0 / ppm) * ppm), gy = Math.floor((y + y0 / ppm) * ppm), gid = gl[gy * ink.width + gx], gc = g.cells[gid - 1];
+    if (gc && Math.abs(gc.area_mm2 - c.area_mm2) / c.area_mm2 < 0.02) areaOk++;
+    if (gc && Math.abs(gc.area_mm2 - c.area_mm2) / c.area_mm2 < 0.15) ok++;
+  }
+  console.log(JSON.stringify({ window_mm: size, margin_mm: margin, crop_px: `${n}x${n}`, local_ms: Math.round(tl), global_ms: Math.round(tg), interior_cells_ge3: tot, same_cell_area_within_2pct: areaOk, within_15pct: ok }));
+}

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "kingfisher",
+  "prompt": "a blue kingfisher bird perched, illustration, isolated on a plain white background",
+  "seed": 8,
+  "seconds": 35.5
+ },
+ {
+  "id": "hedgehog",
+  "prompt": "photo of a hedgehog, full body, studio photograph, isolated on a plain white background",
+  "seed": 9,
+  "seconds": 21.1
+ },
+ {
+  "id": "squirrel",
+  "prompt": "photo of a red squirrel sitting, studio photograph, isolated on a plain white background",
+  "seed": 10,
+  "seconds": 23.0
+ },
+ {
+  "id": "frog",
+  "prompt": "photo of a green tree frog, studio photograph, isolated on a plain white background",
+  "seed": 11,
+  "seconds": 20.1
+ },
+ {
+  "id": "stag_photo",
+  "prompt": "photo of a deer stag standing, full body, studio photograph, isolated on a plain white background",
+  "seed": 12,
+  "seconds": 20.1
+ },
+ {
+  "id": "bg_forest_ill",
+  "prompt": "a dense forest with tall trees, flat colour landscape illustration, simple shapes",
+  "seed": 21,
+  "seconds": 19.9
+ },
+ {
+  "id": "bg_reeds_ill",
+  "prompt": "reeds and a pond, painterly illustration, watercolour, soft colours",
+  "seed": 22,
+  "seconds": 21.3
+ },
+ {
+  "id": "bg_meadow_ill",
+  "prompt": "a wildflower meadow with hills, flat colour illustration, stylised",
+  "seed": 23,
+  "seconds": 19.5
+ },
+ {
+  "id": "bg_lake_ill",
+  "prompt": "a lake with pine trees, storybook illustration, gouache",
+  "seed": 24,
+  "seconds": 18.9
+ },
+ {
+  "id": "bg_forest_photo",
+  "prompt": "photo of a forest floor with ferns and trees, natural light, photograph",
+  "seed": 31,
+  "seconds": 19.8
+ },
+ {
+  "id": "bg_reeds_photo",
+  "prompt": "photo of reeds by a pond, natural light, photograph",
+  "seed": 32,
+  "seconds": 22.9
+ },
+ {
+  "id": "bg_meadow_photo",
+  "prompt": "photo of a wildflower meadow, natural light, photograph",
+  "seed": 33,
+  "seconds": 18.4
+ }
+]

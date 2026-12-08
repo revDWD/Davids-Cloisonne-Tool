@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCT Style Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: an exhibition of one subject in three hands
+   IDEA a museum catalogue plate sheet: numbered plates framed in thin brass wire
+   PICTURE the source and one chosen plate per style, side by side, full width
+   COLOUR white ground (deep umber at night), near-black ink, brass #9b7b23 as the wire accent; the artworks carry all other colour
+   TYPE Marcellus display + Inter text
+   LAYOUT laptop: title band, then four plates in one row; phone: title, then plates two by two */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#171512,#ece6dc);--mute:light-dark(#5d574e,#b3aa9c);--brass:light-dark(#8a6c17,#d2ad4b);--rule:light-dark(#e3ddd2,#38322b);--panel:light-dark(#f6f3ee,#1d1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:10px}
+h3{font-size:21px}
+p{max-width:68ch;margin:0 0 12px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute);margin-top:14px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px}
+.nav a{color:var(--brass);text-decoration:none;font-weight:500;padding:6px 0}
+.nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin-top:28px}
+.plate{margin:0}
+.plate .frame{border:2px solid var(--brass);padding:4px;background:var(--panel);aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.plate .frame img{width:100%;height:100%;object-fit:contain}
+.plate figcaption{font-size:14px;margin-top:8px;color:var(--mute)}
+.plate figcaption b{color:var(--ink);font-weight:600}
+.style{border-top:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:22px}
+.card button{all:unset;cursor:pointer;display:block;width:100%}
+.card button:focus-visible .frame{outline:3px solid var(--brass);outline-offset:3px}
+.card .frame{position:relative}
+.tag{position:absolute;right:8px;bottom:8px;background:var(--bg);color:var(--ink);font-size:13px;padding:3px 8px;border:1px solid var(--rule)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;font-size:13px;margin-top:8px;color:var(--mute)}
+.stats span b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card h3{margin-top:12px}
+.card p{font-size:15px;margin-top:6px}
+.pick{display:inline-block;font-size:13px;font-weight:600;color:var(--brass);margin-left:6px;font-family:Inter,sans-serif;letter-spacing:0}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 26px}
+.rel .plate figcaption{font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+ul{padding-left:20px;margin:0 0 12px;max-width:68ch}
+li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>One heron, three styles</h1>
+<p class="lede">One source image interpreted as Minimalist, Japanese-inspired and Art Nouveau cloisonné. Each plate is a simulated 300 × 300 mm panel: gold wire on coloured sand. The three styles are easy to tell apart. The main weakness is the subject outline, not the composition.</p>
+<nav class="nav scroll" aria-label="Sections"><a href="#minimalist">Minimalist</a><a href="#japanese">Japanese-inspired</a><a href="#nouveau">Art Nouveau</a><a href="#reliability">Other images</a><a href="#review">Review</a><a href="#build">Build effort</a></nav>
+<div class="hero" id="hero"></div>
+<p class="note" style="margin-top:14px">Source images are original test art generated for this exploration. Wire counts, lengths and cell sizes are measured in software. Nothing here has been built on the bench.</p>
+</div></header>
+
+<section class="band style" id="minimalist"><div class="wrap">
+<h2>Minimalist</h2>
+<p>One to three subject cells, at most one horizon or water band, and large empty fields. No ornament. 2 to 7 wires.</p>
+<div class="grid" data-style="M"></div>
+</div></section>
+
+<section class="band style" id="japanese"><div class="wrap">
+<h2>Japanese-inspired</h2>
+<p>Asymmetry and empty space: a smaller subject off centre, with a moon, mist, reeds, flowing water lines or a bounded wave band. The crest ring is plain, with no rays or segments. 23 to 128 wires.</p>
+<div class="grid" data-style="J"></div>
+</div></section>
+
+<section class="band style" id="nouveau"><div class="wrap">
+<h2>Art Nouveau</h2>
+<p>A large central subject with a banded outline inside a designed frame: halo, poster arch, organic vine frame or leaf veins. Jewel palette. 99 to 286 wires.</p>
+<div class="grid" data-style="N"></div>
+</div></section>
+
+<section class="band style" id="reliability"><div class="wrap">
+<h2>The same programmes on other images</h2>
+<p>The programmes ran unchanged on a painterly heron and on a fox. The painted heron works in all three styles. The fox fails in every style for the same reason: its outline has lost the muzzle and one ear, and its tail and legs merge. That is a subject-outline problem, not a style problem. The Japanese style also puts water under a fox standing on grass.</p>
+<div id="rel"></div>
+</div></section>
+
+<section class="band style" id="review"><div class="wrap two">
+<div>
+<h2>Independent review</h2>
+<p>A reviewer who had not seen the work judged the sheets.</p>
+<ul>
+<li><b>Differentiation:</b> yes. With the labels hidden, the plates sort into three styles. The closest pair is Japanese J3b and Minimalist M4: both place a small dark heron above a horizontal band. The Japanese crest ring and the Nouveau halo share "bird in a circle with a sun"; their colour keeps them apart.</li>
+<li><b>Strongest:</b> Japanese J2w for restraint. Nouveau organic frame for impact.</li>
+<li><b>Weakest:</b> Minimalist M2. Its pale wedge between the legs reads as a mistake.</li>
+<li><b>Picks differ.</b> The style makers chose M1, J3a and halo. The reviewer ranked halo last, because a cream bird on a yellow sun has too little contrast.</li>
+</ul>
+</div>
+<div>
+<h2>Defects to fix first</h2>
+<ul>
+<li>The tail and wing tips are ragged, like a torn edge, in nearly every plate (lower right of the bird). This comes from the subject outline.</li>
+<li>Interior wing wires wander. In the Japanese plates they look like cracks; in the Nouveau plates they look like random patches.</li>
+<li>The subject can vanish into its field (halo). A contrast rule between subject and ground is needed.</li>
+<li>The organic frame leaves 26 loose wire ends from tendril curls.</li>
+<li>The Nouveau purple contour around the bird can read as a drop shadow.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band style" id="build"><div class="wrap">
+<h2>Build effort</h2>
+<p>Bench hours are the reviewer's rough estimate, not measured. Every other figure is measured in software on the heron at 300 × 300 mm.</p>
+<div class="scroll"><table>
+<thead><tr><th>Style, best plate</th><th style="text-align:right">Wires</th><th style="text-align:right">Wire</th><th style="text-align:right">Smallest cell</th><th style="text-align:right">Loose ends</th><th>Bench time (estimate)</th></tr></thead>
+<tbody id="buildrows"></tbody>
+</table></div>
+<p class="note" style="margin-top:12px">No plate has a cell under 3 mm², the smallest a sand fill is assumed to manage. The large-cell check would fire on every Minimalist plate (cells of 500 to 800 cm²); that is intended for this style.</p>
+</div></section>
+
+<footer class="band style"><div class="wrap note">David's Cloisonne Tool, style exploration round 3, 7 December 2026. Click any plate in a style section to switch between the finished look and wire-only.</div></footer>
+
+<script>window.__S={"fox_s6_J3a":{"w":35,"m":4.34,"c":30,"s":20.7,"f":3,"j":6},"fox_s6_J4a":{"w":98,"m":5.48,"c":96,"s":7.7,"f":3,"j":5},"fox_s6_M1":{"w":2,"m":0.86,"c":3,"s":22.4,"f":0,"j":2},"fox_s6_M3":{"w":5,"m":1.28,"c":6,"s":22.4,"f":0,"j":4},"fox_s6_M4":{"w":4,"m":0.86,"c":4,"s":22.4,"f":0,"j":3},"fox_s6_halo":{"w":76,"m":5.97,"c":78,"s":6.5,"f":4,"j":6},"fox_s6_organic_frame":{"w":251,"m":8.81,"c":248,"s":3.8,"f":22,"j":5},"fox_s6_poster":{"w":100,"m":7.72,"c":101,"s":4.5,"f":3,"j":5},"fox_s6_vein_leaf":{"w":58,"m":7.28,"c":63,"s":9.0,"f":0,"j":7},"heron_paint_s5_J3a":{"w":34,"m":4.51,"c":30,"s":20.7,"f":3,"j":6},"heron_paint_s5_J4a":{"w":100,"m":5.56,"c":97,"s":7.7,"f":3,"j":5},"heron_paint_s5_M1":{"w":1,"m":1.05,"c":3,"s":22.1,"f":0,"j":2},"heron_paint_s5_M3":{"w":6,"m":1.45,"c":7,"s":21.2,"f":0,"j":4},"heron_paint_s5_M4":{"w":5,"m":0.97,"c":5,"s":21.1,"f":1,"j":3},"heron_paint_s5_halo":{"w":104,"m":6.85,"c":95,"s":6.5,"f":15,"j":7},"heron_paint_s5_organic_frame":{"w":267,"m":9.4,"c":255,"s":3.8,"f":31,"j":6},"heron_paint_s5_poster":{"w":121,"m":8.45,"c":115,"s":4.5,"f":10,"j":5},"heron_paint_s5_vein_leaf":{"w":82,"m":7.94,"c":81,"s":4.9,"f":7,"j":7},"heron_s7_J2w":{"w":128,"m":6.21,"c":125,"s":9.6,"f":3,"j":5},"heron_s7_J3a":{"w":36,"m":4.57,"c":32,"s":17.9,"f":2,"j":6},"heron_s7_J3b":{"w":23,"m":3.8,"c":21,"s":17.9,"f":2,"j":5},"heron_s7_J4a":{"w":103,"m":5.61,"c":102,"s":6.0,"f":2,"j":5},"heron_s7_M1":{"w":2,"m":1.14,"c":3,"s":22.4,"f":0,"j":2},"heron_s7_M2":{"w":5,"m":1.34,"c":5,"s":22.4,"f":0,"j":3},"heron_s7_M3":{"w":7,"m":1.5,"c":7,"s":22.4,"f":0,"j":4},"heron_s7_M4":{"w":5,"m":0.99,"c":5,"s":22.4,"f":0,"j":3},"heron_s7_halo":{"w":110,"m":7.53,"c":110,"s":6.5,"f":7,"j":7},"heron_s7_organic_frame":{"w":286,"m":10.06,"c":281,"s":3.8,"f":26,"j":6},"heron_s7_poster":{"w":143,"m":9.13,"c":141,"s":4.5,"f":5,"j":5},"heron_s7_vein_leaf":{"w":99,"m":8.59,"c":105,"s":6.7,"f":2,"j":8}};</script>
+<script>
+{
+const S=window.__S||{};
+const V={
+ M1:['M1 Silhouette with eye','One closed outline and an eye ring. The clearest negative space and the fewest wires.','M'],
+ M2:['M2 Legs as wires on a horizon','The legs are two straight wires down to one horizon. The pale wedge between them reads as a mistake.','M'],
+ M3:['M3 Low horizon, water band','A water band and shore under the silhouette. Calm, and still very few wires.','M'],
+ M4:['M4 Small subject, high horizon','A small bird on the right third against a high horizon. The bird floats on a flat field.','M'],
+ J3a:['J3a Off-centre, moon, reeds','A black heron with a red moon, a mist lens, a reed fan and four flowing water bands.','J'],
+ J3b:['J3b Small subject, mist','More empty space, two mist lenses. The sparsest plate and the least resolved.','J'],
+ J4a:['J4a Crest ring, wave band','A plain crest ring with a seigaiha chord band. Pretty, but the bird is cramped.','J'],
+ J2w:['J2w Contour, seigaiha band','A large bird, reed tufts and a full-width wave band. The reviewer’s strongest plate.','J'],
+ halo:['Halo','A rayed halo with a segmented ring. Strong radial design, but the cream bird is lost on the yellow sun.','N'],
+ poster:['Poster arch','An arch frame, a sun disc, climbing vines and a rippled base. The best-composed frame.','N'],
+ organic_frame:['Organic frame','Stems, leaves and blooms grown from the border. The most charming plate and the most work: 26 loose ends.','N'],
+ vein_leaf:['Vein leaf','The bird set on a great leaf with chevron veins. Bold, but the stripes fight the bird.','N']
+};
+const ORDER={M:['M1','M3','M4','M2'],J:['J3a','J2w','J4a','J3b'],N:['poster','organic_frame','vein_leaf','halo']};
+const PICK={M1:'chosen',J3a:'chosen',poster:'chosen'};
+const IMGS=[['heron_s7','The heron'],['heron_paint_s5','Painted heron'],['fox_s6','Fox']];
+const st=k=>S[k]||{};
+const statLine=s=>`<div class="stats"><span><b>${s.w}</b> wires</span><span><b>${s.m} m</b> wire</span><span><b>${s.j}</b> jars</span><span><b>${s.c}</b> cells</span><span><b>${s.s} mm²</b> min</span><span><b>${s.f}</b> loose</span></div>`;
+const hero=[['heron_s7_source','Source','original test art'],['heron_s7_M1','Minimalist','M1'],['heron_s7_J3a','Japanese-inspired','J3a'],['heron_s7_poster','Art Nouveau','poster arch']];
+document.getElementById('hero').innerHTML=hero.map(([k,a,b])=>`<figure class="plate"><div class="frame"><img src="img/${k}.jpg" alt="${a}: ${b}"></div><figcaption><b>${a}</b> · ${b}</figcaption></figure>`).join('');
+for(const g of document.querySelectorAll('.grid')){
+ const st0=g.dataset.style;
+ g.innerHTML=ORDER[st0].map(v=>{const k='heron_s7_'+v,d=V[v];return `<article class="card"><button type="button" data-k="${k}" aria-pressed="false" aria-label="${d[0]}: show wire only"><div class="frame plate"><img src="img/${k}.jpg" alt="${d[0]}" loading="lazy"><span class="tag">Finished</span></div></button><h3>${d[0]}${PICK[v]?'<span class="pick">chosen for the top row</span>':''}</h3>${statLine(st(k))}<p>${d[1]}</p></article>`}).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('img').src=`img/${b.dataset.k}${on?'_wire':''}.jpg`;b.querySelector('.tag').textContent=on?'Wire only':'Finished'});
+const REL={heron_paint_s5:['M1','M3','M4','J3a','J4a','halo','poster','organic_frame','vein_leaf'],fox_s6:['M1','M3','M4','J3a','J4a','halo','poster','organic_frame','vein_leaf']};
+document.getElementById('rel').innerHTML=IMGS.slice(1).map(([img,name])=>`<h3>${name}</h3><div class="rel"><figure class="plate"><div class="frame"><img src="img/${img}_source.jpg" alt="${name} source" loading="lazy"></div><figcaption><b>Source</b></figcaption></figure>${REL[img].map(v=>{const k=img+'_'+v,s=st(k);return `<figure class="plate"><div class="frame"><img src="img/${k}.jpg" alt="${V[v][0]}" loading="lazy"></div><figcaption><b>${V[v][0].split(' ')[0]==='Organic'?'Organic frame':V[v][0].split(' ').slice(0,2).join(' ')}</b> · ${s.w} wires</figcaption></figure>`}).join('')}</div>`).join('');
+const B=[['Minimalist M1','heron_s7_M1','2 to 4 h'],['Minimalist M3','heron_s7_M3','2 to 4 h'],['Japanese J3a','heron_s7_J3a','8 to 14 h'],['Japanese J2w','heron_s7_J2w','not estimated; more than J3a'],['Art Nouveau halo','heron_s7_halo','15 to 25 h'],['Art Nouveau poster','heron_s7_poster','15 to 25 h'],['Art Nouveau organic frame','heron_s7_organic_frame','30 h or more']];
+document.getElementById('buildrows').innerHTML=B.map(([n,k,h])=>{const s=st(k);return `<tr><td>${n}</td><td class="n">${s.w}</td><td class="n">${s.m} m</td><td class="n">${s.s} mm²</td><td class="n">${s.f}</td><td>${h}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+[
+ {
+  "id": "heron_flat_s3",
+  "file": "heron_flat_s3.png",
+  "prompt": "a single tall grey heron standing in shallow marsh water, long neck, long beak, long thin legs, reeds, pale moon, distant shore, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 3,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 63.5,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "heron_flat_s7",
+  "file": "heron_flat_s7.png",
+  "prompt": "a single tall grey heron standing in shallow marsh water, long neck, long beak, long thin legs, reeds, pale moon, distant shore, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 7,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 69.1,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "heron_flat_s12",
+  "file": "heron_flat_s12.png",
+  "prompt": "a single tall grey heron standing in shallow marsh water, long neck, long beak, long thin legs, reeds, pale moon, distant shore, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 12,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 73.3,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "heron_paint_s5",
+  "file": "heron_paint_s5.png",
+  "prompt": "a single tall grey heron standing in shallow marsh water, long neck, long beak, reeds, low sun, misty distant shore, refined painterly illustration, gouache, soft gradients, elegant composition, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 5,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 83.6,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "heron_paint_s9",
+  "file": "heron_paint_s9.png",
+  "prompt": "a single tall grey heron standing in shallow marsh water, long neck, long beak, reeds, low sun, misty distant shore, refined painterly illustration, gouache, soft gradients, elegant composition, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 9,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 64.3,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "heron_paint_s21",
+  "file": "heron_paint_s21.png",
+  "prompt": "a single tall grey heron standing in shallow marsh water, long neck, long beak, reeds, low sun, misty distant shore, refined painterly illustration, gouache, soft gradients, elegant composition, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 21,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 63.1,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "crane_flat_s4",
+  "file": "crane_flat_s4.png",
+  "prompt": "a white crane standing in a marsh, long neck, long legs, cattails, large circle moon, water line, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 4,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 62.8,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "crane_flat_s8",
+  "file": "crane_flat_s8.png",
+  "prompt": "a white crane standing in a marsh, long neck, long legs, cattails, large circle moon, water line, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 8,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   640
+  ],
+  "seconds": 64.1,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "fox_flat_s2",
+  "file": "fox_flat_s2.png",
+  "prompt": "a red fox standing in woodland, bushy tail, side view, a few tree trunks, fallen leaves, low sun, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 2,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   512
+  ],
+  "seconds": 52.6,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "fox_flat_s6",
+  "file": "fox_flat_s6.png",
+  "prompt": "a red fox standing in woodland, bushy tail, side view, a few tree trunks, fallen leaves, low sun, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 6,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   512
+  ],
+  "seconds": 49.4,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "fox_paint_s3",
+  "file": "fox_paint_s3.png",
+  "prompt": "a red fox walking in woodland, side view, birch trunks, ferns, soft light, refined painterly illustration, gouache, soft gradients, elegant composition, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 3,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   512
+  ],
+  "seconds": 51.3,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "fox_paint_s11",
+  "file": "fox_paint_s11.png",
+  "prompt": "a red fox walking in woodland, side view, birch trunks, ferns, soft light, refined painterly illustration, gouache, soft gradients, elegant composition, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 11,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   512,
+   512
+  ],
+  "seconds": 51.0,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "marsh_flat_s1",
+  "file": "marsh_flat_s1.png",
+  "prompt": "a marshland landscape with reeds, still water, distant shore and a big moon, no animals, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 1,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   640,
+   512
+  ],
+  "seconds": 65.0,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "marsh_flat_s5",
+  "file": "marsh_flat_s5.png",
+  "prompt": "a marshland landscape with reeds, still water, distant shore and a big moon, no animals, flat colour poster illustration, bold simple shapes, clean vector style, limited palette, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 5,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   640,
+   512
+  ],
+  "seconds": 63.9,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "marsh_paint_s2",
+  "file": "marsh_paint_s2.png",
+  "prompt": "a marshland at dawn with reeds, still water, low hills, a flying bird silhouette, refined painterly illustration, gouache, soft gradients, elegant composition, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 2,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   640,
+   512
+  ],
+  "seconds": 62.8,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ },
+ {
+  "id": "marsh_paint_s6",
+  "file": "marsh_paint_s6.png",
+  "prompt": "a marshland at dawn with reeds, still water, low hills, a flying bird silhouette, refined painterly illustration, gouache, soft gradients, elegant composition, negative space",
+  "negative_prompt": "text, watermark, signature, frame, border, deformed, extra legs, extra limbs, blurry, cropped, multiple animals, photo",
+  "seed": 6,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   640,
+   512
+  ],
+  "seconds": 63.1,
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5 + latent-consistency/lcm-lora-sdv1-5",
+  "licence": "CreativeML OpenRAIL-M (commercial use permitted); LCM-LoRA OpenRAIL++-M"
+ }
+]

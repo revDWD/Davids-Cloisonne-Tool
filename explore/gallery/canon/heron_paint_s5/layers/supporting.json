@@ -1,0 +1,22 @@
+[
+ {
+  "name": "marsh grass band",
+  "layer": "vegetation",
+  "box_px": [
+   0,
+   495,
+   512,
+   640
+  ]
+ },
+ {
+  "name": "warm sky glow",
+  "layer": "sky",
+  "box_px": [
+   0,
+   0,
+   512,
+   192
+  ]
+ }
+]

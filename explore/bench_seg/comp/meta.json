@@ -1,0 +1,122 @@
+[
+ {
+  "id": "c_fox_forest_ill",
+  "subject": "fox",
+  "bg": "bg_forest_ill",
+  "area_frac": 0.189,
+  "bbox": [
+   149,
+   141,
+   466,
+   444
+  ]
+ },
+ {
+  "id": "c_heron_reeds_ill",
+  "subject": "heron",
+  "bg": "bg_reeds_ill",
+  "area_frac": 0.076,
+  "bbox": [
+   113,
+   95,
+   363,
+   412
+  ]
+ },
+ {
+  "id": "c_stag_meadow_ill",
+  "subject": "stag",
+  "bg": "bg_meadow_ill",
+  "area_frac": 0.103,
+  "bbox": [
+   148,
+   116,
+   393,
+   433
+  ]
+ },
+ {
+  "id": "c_owl_forest_ill",
+  "subject": "owl",
+  "bg": "bg_forest_ill",
+  "area_frac": 0.184,
+  "bbox": [
+   96,
+   150,
+   413,
+   459
+  ]
+ },
+ {
+  "id": "c_butterfly_lake_ill",
+  "subject": "butterfly",
+  "bg": "bg_lake_ill",
+  "area_frac": 0.273,
+  "bbox": [
+   55,
+   200,
+   372,
+   490
+  ]
+ },
+ {
+  "id": "c_rabbit_meadow_ill",
+  "subject": "rabbit",
+  "bg": "bg_meadow_ill",
+  "area_frac": 0.158,
+  "bbox": [
+   60,
+   90,
+   316,
+   407
+  ]
+ },
+ {
+  "id": "c_kingfisher_reeds_ill",
+  "subject": "kingfisher",
+  "bg": "bg_reeds_ill",
+  "area_frac": 0.15,
+  "bbox": [
+   100,
+   123,
+   417,
+   413
+  ]
+ },
+ {
+  "id": "c_squirrel_forest_photo",
+  "subject": "squirrel",
+  "bg": "bg_forest_photo",
+  "area_frac": 0.185,
+  "bbox": [
+   45,
+   218,
+   362,
+   476
+  ]
+ },
+ {
+  "id": "c_frog_forest_photo",
+  "subject": "frog",
+  "bg": "bg_forest_photo",
+  "area_frac": 0.208,
+  "bbox": [
+   93,
+   102,
+   410,
+   349
+  ]
+ },
+ {
+  "id": "c_parrot_reeds_photo",
+  "subject": "parrot",
+  "bg": "bg_reeds_photo",
+  "area_frac": 0.158,
+  "bbox": [
+   94,
+   99,
+   361,
+   416
+  ]
+ }
+]
