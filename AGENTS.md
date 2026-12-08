@@ -27,6 +27,17 @@ coloured sand or other modern fills. Enamel comes later and must stay possible.
 | Raw research behind the proposal | [docs/research/](docs/research/) |
 | The first build: two heron plates, outline cleanup, build packages | [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) |
 | Exploration code (Python and node scripts, not the product) | [explore/README.md](explore/README.md) |
+| Deployment (static Cloudflare Worker, owner steps) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| What came from the card app, and what changed | [UPSTREAM.md](UPSTREAM.md) |
+
+| Code (`web/`, TypeScript, Vite) | Where |
+|---|---|
+| The piece profile (300 x 300 mm panel, 10 px/mm) | `web/src/core/piece.ts` |
+| Outline engine, no DOM (picture -> ink -> design graph) | `web/src/engine/`: `ingest.ts`, `outline.ts`, `arcs.ts`, `raster.ts`, `gaps.ts`, `smooth.ts`, `spatial.ts` (segment grid) |
+| Engine off the main thread | `web/src/core/derive.worker.ts`, `deriver.ts` |
+| Editor model, review, checks, project file | `web/src/core/graph.ts`, `review.ts`, `checks.ts`, `crop.ts`, `session.ts` |
+| Build package: wires from walls, labels, PDF writer, full-size pattern and tiles, build sheet, zip contents | `web/src/core/wires.ts`, `labels.ts`, `pdf.ts`, `fullsize.ts`, `buildsheet.ts`, `kitfiles.ts` |
+| Editor UI | `web/src/main.ts`, `web/index.html`, `web/src/style.css` |
 
 ## 3. Rules that matter
 
@@ -65,4 +76,12 @@ only.
   packages made for M3 and J3a (`docs/FIRST_BUILD.md`; code in `explore/gallery/build/` and
   `explore/gallery/kit/`). Independently reviewed twice; delivered to the owner. Waiting on the
   owner's build.
-- Not built: the browser app (roadmap phase 1 in `docs/DCT_PROPOSAL.md` section 8).
+- 2026-12-08: roadmap phase 1 (`docs/DCT_PROPOSAL.md` section 8). The card app's `web/` was copied
+  (`UPSTREAM.md`) and turned into DCT: a 300 mm piece profile at 10 px/mm, the engine in a Web
+  Worker, zoom and pan, a 40 Mpx project cap, and a build package made in the browser (full-size
+  pattern on 13 x 19 in and on Letter tiles, build sheet, pattern SVG, project file) in place of the
+  card's fixtures. The package's PDFs were independently reviewed. Software-checked only; not yet
+  deployed (owner steps in `docs/DEPLOYMENT.md`).
+- Not built: regional re-derivation (the whole ink is derived again after each edit), a
+  piece-scaled default for the detail slider (still the card's), styles and the subject layer in
+  the app (phase 3), fill media other than sand.
