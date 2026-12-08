@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PokeCloisonne: Outline to 3D-Printable Cloisonné Manufacturing Kit</title>
+  <title>David's Cloisonne Tool: line art to a full-size cloisonné pattern</title>
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
   <header>
-    <h1>PokeCloisonne</h1>
-    <span class="tag">Outline to 3D-Printable Cloisonné Manufacturing Kit</span>
+    <h1>David's Cloisonne Tool</h1>
+    <span class="tag">Line art to a full-size cloisonné pattern: gold wire on copper, filled with sand</span>
   </header>
   <main>
+    <div id="working" role="status" hidden><i class="spin" aria-hidden="true"></i><span></span></div>
     <section id="start">
-      <p>Turn an outline into a wire pattern, a cut list, build guides and printable fixtures for a real cloisonné card. Your files stay in your browser. Start from a clean outline drawing: an SVG, or a PNG at least 600 pixels wide across the part you want. Mark the illustration, then refine the wire pattern.</p>
+      <p>Turn line art into a wire pattern for a 300 × 300 mm panel, then refine it by hand and prepare the build package. Your files stay in your browser. Start from a clean line drawing: an SVG, or a PNG at least 1500 pixels wide across the part you want. Mark the part you want, then refine the wire pattern.</p>
       <div class="row">
         <label class="btn primary">Choose outline<input id="file" type="file" accept="image/*,.svg" hidden /></label>
         <button id="demo" class="btn">Try the demo drawing</button>
@@ -24,12 +25,12 @@
     </section>
 
     <section id="crop" hidden>
-      <p>Drag a box around the part you want, any shape. Drag the round handle in its middle to move it. The preview shows how it will sit in the card's art window: scaled evenly, centred, never stretched.</p>
+      <p>Drag a box around the part you want, any shape. Drag the round handle in its middle to move it. The preview shows how it will sit on the panel: scaled evenly, centred, never stretched.</p>
       <div class="croprow">
         <div id="cropstage"><canvas id="cropcanvas"></canvas></div>
-        <figure id="cropfig"><canvas id="croppreview" width="254" height="356"></canvas><figcaption>How it will sit on the card</figcaption></figure>
+        <figure id="cropfig"><canvas id="croppreview" width="300" height="300"></canvas><figcaption>How it will sit on the panel</figcaption></figure>
       </div>
-      <label class="check"><input id="lockshape" type="checkbox" /> Lock the box to the card window's shape (47 × 36), so the picture fills the window edge to edge</label>
+      <label class="check"><input id="lockshape" type="checkbox" checked /> Lock the box to the panel's shape (square), so the picture fills the panel edge to edge</label>
       <p id="quality" role="status"></p>
       <div class="row">
         <button id="analyse" class="btn primary">Make the pattern</button>
@@ -39,18 +40,27 @@
 
     <section id="editor" hidden>
       <div id="left">
-        <div id="stage">
-          <canvas id="fill"></canvas>
-          <svg id="walls" xmlns="http://www.w3.org/2000/svg"></svg>
-          <svg id="card" xmlns="http://www.w3.org/2000/svg" hidden></svg>
+        <div id="zoombar" role="toolbar" aria-label="Zoom and move">
+          <button id="zoomout" class="btn" type="button" aria-label="Zoom out" title="Zoom out (or scroll the wheel)">−</button>
+          <span id="zoomlbl" aria-live="off">100 %</span>
+          <button id="zoomin" class="btn" type="button" aria-label="Zoom in" title="Zoom in (or scroll the wheel, or pinch)">+</button>
+          <button id="zoomfit" class="btn" type="button" title="Show the whole pattern">Fit</button>
+          <button class="btn" type="button" data-tool="hand" aria-pressed="false" title="Drag to move the pattern (or hold the space bar and drag)">Hand</button>
+        </div>
+        <div id="stage" style="aspect-ratio: 1 / 1">
+          <div id="zoomer">
+            <canvas id="fill"></canvas>
+            <svg id="walls" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <canvas id="panelview" width="1400" height="1400" hidden></canvas>
         </div>
         <p id="hint" class="note"></p>
       </div>
       <aside>
         <div id="pvrow">
-          <button id="cardprevbtn" type="button" aria-pressed="false" aria-label="The whole card as it stands. Press to see it large in the main window, press again to go back." title="The whole card as it stands. Click to see it large; click again to go back.">
-            <canvas id="cardpreview" width="330" height="462"></canvas>
-            <span class="cap">Whole card</span>
+          <button id="panelprevbtn" type="button" aria-pressed="false" aria-label="The whole panel as it stands. Press to see it large in the main window, press again to go back." title="The whole panel as it stands. Click to see it large; click again to go back.">
+            <canvas id="panelpreview" width="330" height="330"></canvas>
+            <span class="cap">Whole panel</span>
           </button>
           <div id="detailrow">
             <div class="seg" id="tools-tap" role="toolbar" aria-label="Tap lines tool">
@@ -66,11 +76,11 @@
         <div id="rest">
           <section class="panel" aria-label="Pattern numbers">
             <dl id="stats"></dl>
-            <button id="reviewbtn" class="btn" aria-pressed="false">Manufacturability review</button>
+            <button id="reviewbtn" class="btn" aria-pressed="false">Review the pattern</button>
             <div id="reviewpanel" hidden>
               <p class="note">Shown on the pattern: <b>S</b> cell too small to fill · <b>N</b> cell very narrow · <b>B</b> curve too tight · <b>X</b> wires cross · <b>F</b> free wire · <b>L</b> loop too small to bend freehand (information only) · red = wire to look at. Click an item to find it.</p>
               <ul id="issues"></ul>
-              <p class="note">The limits (3 mm² cell, 1.1 mm between wires, 5 mm wire, 0.8 mm bend radius) are assumptions from V1, not bench-tested.</p>
+              <p class="note">The limits used (3 mm² cell, 1.1 mm between wires, 5 mm wire, 0.8 mm bend radius) are assumptions carried over from an earlier project. They have not been tested at this size.</p>
             </div>
             <ul id="warnings"></ul>
           </section>
@@ -94,19 +104,17 @@
             <div class="seg" id="views" role="radiogroup" aria-label="View">
               <button data-view="pattern" aria-pressed="true">Pattern</button>
               <button data-view="wires">Wires</button>
-              <button data-view="card">Whole card</button>
+              <button data-view="panel">Whole panel</button>
               <button data-view="original">Original</button>
             </div>
             <label class="check"><input id="ghosts" type="checkbox" checked /> Show removed lines (dashed)</label>
             <label class="check"><input id="style" type="checkbox" /> Cloisonné styling (experimental): rounder, more flowing wires</label>
           </section>
           <div class="group col panel">
-            <button id="kit" class="btn primary">Export manufacturing kit (.zip)</button>
-            <label class="check"><input id="withstl" type="checkbox" checked /> Include 3D-printable tools: transfer stamp, registration tray, frame mandrels and more</label>
-            <button id="kitcancel" class="btn" hidden>Cancel</button>
-            <span id="kitnote" class="note">The transfer stamp, registration tray, frame mandrels, tolerance coupon, an optional frame jig and an optional pin jig as STL files, with the pattern, cut list, build sheet and build guides. Stamping and placing wires onto the stamped pattern is bench-tested; glue, curing and filling are not yet.</span>
+            <button id="kit" class="btn primary">Download build package (.zip)</button>
+            <span id="kitnote" class="note">A full-size pattern to print (13 x 19 in, and Letter tiles), the pattern as SVG, and a build sheet with the colour plan, wire list and steps. No 3D printing: the line on the piece is the construction reference. Nothing is bench-tested yet; the sheets say what is assumed.</span>
             <button id="save" class="btn">Save editable project</button>
-            <span class="note">A small file you can open here later to keep editing. It is also inside the kit.</span>
+            <span class="note">A small file you can open here later to keep editing. It is also inside the package.</span>
           </div>
         </div>
       </aside>

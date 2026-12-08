@@ -4,7 +4,7 @@ import { chamfer, paintLine } from "../engine/raster";
 import { sagitta, STAND_SAGITTA_MM } from "../engine/outline";
 import { pathMetrics, type PathMetrics } from "../engine/smooth";
 import { findCrossings } from "./checks";
-import { stitch } from "./scad";
+import { stitch } from "./stitch";
 import { cellGroups, chainWires, groupInfo, isWire, midpoint, type Design, type EditState, type Pt } from "./graph";
 
 export const LIMITS = {

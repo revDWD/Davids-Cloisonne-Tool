@@ -4,10 +4,10 @@
 import { chaikin, length, simplify, traceArcs, type Pt } from "./arcs";
 import { chamfer, label4, nearestFill, thin } from "./raster";
 import { smoothPath } from "./smooth";
+import { SegGrid } from "./spatial";
 import { findCrossings } from "../core/checks";
 import type { Cell, Design, Wall } from "../core/graph";
 
-export const WINDOW_MM: [number, number] = [47.0, 36.0];      // V1 art window (centre-line of the window frame)
 export const MIN_CELL_MM2 = 3.0;                               // ASSUMED (V1): smaller cells cannot be filled (a review warning)
 export const DEFAULT_CELL_MM2 = 0.4;                           // where the detail slider starts (owner, 2026-12: start rich, dial down)
 export const MIN_WIDTH_MM = 1.1;                               // ASSUMED (V1 min gap): narrower cells cannot be filled
@@ -116,24 +116,16 @@ export function interpretOutline(ink: Ink, opts: { simplify_mm?: number; styled?
   const r = Math.round(sw * 1.5) + 1;
   const loose = new Uint8Array(w * h);
   for (let i = 0; i < loose.length; i++) loose[i] = data[i] && dist[i] > r ? 1 : 0;
+  // a grid over the wall segments, so each free end finds its wall without scanning them all
+  const reach = (r + 4) * mm, snapGrid = new SegGrid(Math.max(reach, 1));
+  for (const wl of walls) snapGrid.addPath(wl.points);
   for (const path of strokes(thin(loose, w, h), w, h)) {
     const p = smoothPath(path.map(([x, y]): Pt => [x * mm, y * mm]), false, opts.styled ? STYLE_SMOOTH : undefined);
     // A line that branches off an outline was cut back from it when the loose ink was
     // separated. Carry each such end on to the wall so it butts against it, as drawn.
-    const reach = (r + 4) * mm;
-    for (const end of [0, p.length - 1]) {
-      let best: Pt | null = null, bd = reach;
-      for (const wl of walls) {
-        if (wl.free) continue;
-        for (let i = 1; i < wl.points.length; i++) {
-          const [ax, ay] = wl.points[i - 1], [bx, by] = wl.points[i], dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
-          const t = l2 ? Math.max(0, Math.min(1, ((p[end][0] - ax) * dx + (p[end][1] - ay) * dy) / l2)) : 0;
-          const q: Pt = [ax + t * dx, ay + t * dy], d = Math.hypot(p[end][0] - q[0], p[end][1] - q[1]);
-          if (d < bd) { bd = d; best = q; }
-        }
-      }
-      if (best) { if (end === 0) p.unshift(best); else p.push(best); }
-    }
+    const head = snapGrid.nearest(p[0], reach), tail = snapGrid.nearest(p[p.length - 1], reach);
+    if (head) p.unshift(head);
+    if (tail) p.push(tail);
     const len = length(p);
     if (len < 1) continue;
     const [mx, my] = path[path.length >> 1];

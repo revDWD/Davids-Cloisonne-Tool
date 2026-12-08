@@ -1,9 +1,12 @@
 // Picture -> ink mask. The source must be a clean, high-resolution outline; this does not
 // try to rescue poor input, it says so.
 import { blur, gray, otsu } from "./raster";
-import { WINDOW_MM, type Ink } from "./outline";
+import { DEFAULT_PIECE, type Piece } from "../core/piece";
+import type { Ink } from "./outline";
 
-export const QUALITY = { good_px: 600, min_px: 300 };     // width of the selection in source pixels
+// Width of the selection in source pixels. ASSUMED, scaled from the card app's 600 / 300 px for a 47 mm window
+// (about 13 px/mm) to a 300 mm panel: 1500 px is 5 px/mm; the stability test held 99.6 % of cells down to 5 px/mm for 0.3 mm lines (measured, dct_scale.md).
+export const QUALITY = { good_px: 1500, min_px: 800 };
 
 export interface Warning { code: string; message: string }
 
@@ -11,12 +14,12 @@ export function quality(sourcePx: number, vector: boolean): { level: "ok" | "war
   if (vector) return { level: "ok", message: "Vector outline: resolution is not a concern." };
   const px = Math.round(sourcePx);
   if (px >= QUALITY.good_px) return { level: "ok", message: `Selection is ${px} px wide. Good.` };
-  if (px >= QUALITY.min_px) return { level: "warn", message: `Selection is only ${px} px wide. 600 px or more is needed for reliable results: expect wobbly lines and gaps.` };
-  return { level: "block", message: `Selection is only ${px} px wide. That is too small to work from: lines run together and do not close. Find a larger version of the outline (600 px or more across this area) or an SVG.` };
+  if (px >= QUALITY.min_px) return { level: "warn", message: `Selection is only ${px} px wide. ${QUALITY.good_px} px or more is needed for reliable results: expect wobbly lines and gaps.` };
+  return { level: "block", message: `Selection is only ${px} px wide. That is too small to work from: lines run together and do not close. Find a larger version of the outline (${QUALITY.good_px} px or more across this area) or an SVG.` };
 }
 
-/** rgba: the selection resampled to width x height (the working size). */
-export function inkFromRGBA(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number): { ink: Ink; warnings: Warning[] } {
+/** rgba: the selection resampled to width x height (the working size), which maps onto the piece's panel. */
+export function inkFromRGBA(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number, piece: Piece = DEFAULT_PIECE): { ink: Ink; warnings: Warning[] } {
   const n = width * height, raw = gray(rgba, n), g = blur(raw, width, height), thr = otsu(g);
   const data = new Uint8Array(n);
   let dark = 0;
@@ -39,5 +42,5 @@ export function inkFromRGBA(rgba: Uint8ClampedArray | Uint8Array, width: number,
     warnings.push({ code: "not_an_outline", message: "This looks like colour or shaded artwork, not a line drawing. Use a black-and-white outline." });
   else if (dark / n < 0.005 || dark / n > 0.45)
     warnings.push({ code: "not_an_outline", message: `This does not look like a line drawing (${((100 * dark) / n).toFixed(0)} % of it is line).` });
-  return { ink: { data, width, height, mm_per_px: WINDOW_MM[0] / width }, warnings };
+  return { ink: { data, width, height, mm_per_px: piece.panel_mm[0] / width }, warnings };
 }

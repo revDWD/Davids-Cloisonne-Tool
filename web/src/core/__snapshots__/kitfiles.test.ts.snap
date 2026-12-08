@@ -1,0 +1,12 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the kit > golden: file list and a SHA-256 of each file 1`] = `
+{
+  "README.txt": "1d86f9ade89f1cf92ff202042249ca5f178111f5e95ae9c8bbcaa2f91d5e6817",
+  "build_sheet.pdf": "5c5757d7e4a2c5889662b8c1ad2024e57f4de29cf891f6a96b28c7674d347043",
+  "package.json": "1f96185be7429875dd480d32e3b9203673269a0013605d543f4118937523d0df",
+  "pattern.svg": "45163fe329536a6af745b1a71b33b1c158d8166d231d2c43ad6a352b5cb141c2",
+  "pattern_fullsize.pdf": "3e7047253356d1fd6193560f364cdd81f812f8ccefa4bfb63f51a8dbf9e64d3b",
+  "pattern_letter_tiles.pdf": "5b05dca5544803d881066dd01b3c9dfbf36284d111b8fbfca5533807db95832f",
+}
+`;
