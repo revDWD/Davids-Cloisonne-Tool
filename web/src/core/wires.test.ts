@@ -113,4 +113,12 @@ describe("short pieces, tiny loops, order", () => {
     const note = r.notes.find((n) => n.includes(`Wire ${w.n} `))!;
     expect(note).toContain(`ends: ${w.ends}`);
   });
+  it("an end that butts against its own wire further along counts as joined, not free", () => {
+    const lasso: Pt[] = [[20, 75], [50, 75], [50, 50], [100, 50], [100, 100], [50, 100], [50, 76.2]];
+    const r = buildWires(...Object.values(designFromWalls([lasso])) as [never, never]);
+    const w = body(r).find((x) => x.length_mm > 100)!;
+    expect(w.ends).toBe("1 joined, 1 free");
+    expect(w.free_ends).toHaveLength(1);
+    expect(w.free_ends[0][0]).toBeCloseTo(20, 0);
+  });
 });

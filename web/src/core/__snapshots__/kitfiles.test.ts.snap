@@ -3,7 +3,7 @@
 exports[`the kit > golden: file list and a SHA-256 of each file 1`] = `
 {
   "README.txt": "1d86f9ade89f1cf92ff202042249ca5f178111f5e95ae9c8bbcaa2f91d5e6817",
-  "build_sheet.pdf": "1784c40feec576e90477bc0644edc5b979cc95284b44815c411e033d22c96df0",
+  "build_sheet.pdf": "6624a8cd300595a738f25a6dcfed588b6a32114a68cd086c390b986add2c73b5",
   "package.json": "530e6512f2606ced24c14f3a4f2261833600121e4b8c928eb7f6be9b4c54d692",
   "pattern.svg": "45163fe329536a6af745b1a71b33b1c158d8166d231d2c43ad6a352b5cb141c2",
   "pattern_fullsize.pdf": "3e7047253356d1fd6193560f364cdd81f812f8ccefa4bfb63f51a8dbf9e64d3b",

@@ -39,6 +39,8 @@ export interface BuildWire {
   bend: string;                   // "straight", "r 3.4 mm", "sharp tip", "ring, about 4.1 mm across", "4 square corners"
   ends: string;                   // "closed", "2 joined", "1 joined, 1 free", "2 free"
   walls: number;                  // how many walls it was built from
+  free_ends: Pt[];                // open wire: ends that touch nothing (dead ends)
+  seam: Pt | null;                // closed wire other than the frame: a point where it touches another wire or the frame (suggested butt joint), else null
 }
 
 export interface WiresResult {
@@ -320,7 +322,7 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
     if (opts.frame !== false && w.points.every((q, i) => onBorder(q) && (i === 0 || onBorder([(q[0] + w.points[i - 1][0]) / 2, (q[1] + w.points[i - 1][1]) / 2])))) { dropped++; droppedMm += w.length_mm; continue; }   // the frame wire replaces it
     walls.push(w.points);
   }
-  if (dropped) notes.push(`${dropped} wall${dropped > 1 ? "s" : ""} (${droppedMm.toFixed(0)} mm) lay on the panel edge; the frame wire replaces them.`);
+  if (dropped && droppedMm >= 0.5) notes.push(`${dropped} wall${dropped > 1 ? "s" : ""} (${droppedMm.toFixed(0)} mm) of the outline ran along the panel edge and ${dropped > 1 ? "were" : "was"} left out, because the frame wire already covers that edge.`);
   const wall_total_mm = walls.reduce((s, p) => s + polyLen(p), 0);
   let chains: RawChain[] = [];
   try { chains = chainPolylines(walls); }
@@ -371,7 +373,7 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
       if (m) minR = m.corners > 0 ? Math.min(m.min_radius_mm, 0.5) : m.min_radius_mm >= 500 ? null : m.min_radius_mm;
       bend = tiny ? "too small to bend" : ring ? `ring, about ${ring.toFixed(1)} mm across` : minR === null ? "straight" : minR < L.sharp_mm ? "sharp tip" : `r ${minR.toFixed(1)} mm`;
     }
-    return { n, id, group, points: pts, closed, length_mm, cut_mm: length_mm * (1 + L.cut_pct) + L.cut_add_mm, short, tiny_loop: tiny, ring_mm: ring, min_radius_mm: minR, bend, ends: closed ? "closed" : "", walls };
+    return { n, id, group, points: pts, closed, length_mm, cut_mm: length_mm * (1 + L.cut_pct) + L.cut_add_mm, short, tiny_loop: tiny, ring_mm: ring, min_radius_mm: minR, bend, ends: closed ? "closed" : "", walls, free_ends: [], seam: null };
   };
   if (opts.frame !== false) {
     const fp: Pt[] = [[W / 2, H], [0, H], [0, 0], [W, 0], [W, H], [W / 2, H]];
@@ -383,11 +385,22 @@ export function buildWires(design: Design, state: EditState, opts: BuildWiresOpt
   const sample = new PointGrid<number>(2);
   wires.forEach((w, wi) => { if (w.group !== "frame") for (const p of resample(w.points, 0.5)) sample.add(p, wi); });
   wires.forEach((w, wi) => {
-    if (w.closed) { w.ends = "closed"; return; }
+    const touches = (e: Pt) => Math.min(e[0], W - e[0], e[1], H - e[1]) <= L.ends_join_mm || sample.nearest(e, L.ends_join_mm, (v) => v === wi) < Infinity;
+    if (w.closed) {
+      w.ends = "closed";
+      if (w.group !== "frame") { const hit = resample(w.points, 0.5).find(touches); if (hit) w.seam = [hit[0], hit[1]]; }
+      return;
+    }
+    // An end may also butt against its own wire further along (a closed outline opened where a short
+    // piece was folded onto it): that end is joined too. Samples near the end itself do not count.
+    const own = resample(w.points, 0.5), away = Math.ceil((3 * L.ends_join_mm) / 0.5);
+    const touchesSelf = (e: Pt, fromStart: boolean) => {
+      const pts = fromStart ? own.slice(away) : own.slice(0, Math.max(0, own.length - away));
+      return pts.some((q) => Math.hypot(q[0] - e[0], q[1] - e[1]) <= L.ends_join_mm);
+    };
     let joined = 0;
-    for (const e of [w.points[0], w.points[w.points.length - 1]]) {
-      const toFrame = Math.min(e[0], W - e[0], e[1], H - e[1]) <= L.ends_join_mm;
-      if (toFrame || sample.nearest(e, L.ends_join_mm, (v) => v === wi) < Infinity) joined++;
+    for (const [e, fromStart] of [[w.points[0], true], [w.points[w.points.length - 1], false]] as [Pt, boolean][]) {
+      if (touches(e) || touchesSelf(e, fromStart)) joined++; else w.free_ends.push([e[0], e[1]]);
     }
     w.ends = joined === 2 ? "2 joined" : joined === 1 ? "1 joined, 1 free" : "2 free";
   });
