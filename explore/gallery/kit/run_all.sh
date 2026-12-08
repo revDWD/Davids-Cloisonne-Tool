@@ -1,0 +1,4 @@
+G=/tmp/claude-0/s/847422254891/scratchpad/dct/gallery; PY="$G/../venv/bin/python -I"; cd $G/kit
+$PY make_kit.py --wires $G/minimalist/heron_s7_clean/h_M3/M3_wires.json --labels $G/minimalist/heron_s7_clean/h_M3/M3_labels.png --plan $G/minimalist/heron_s7_clean/M3_plan.json --render $G/minimalist/heron_s7_clean/M3_render.png --name M3 --title "Heron, Minimalist" --out $G/kit/out/M3
+$PY make_kit.py --wires $G/japanese/heron_s7_clean/h/J3a_wires.json --labels $G/japanese/heron_s7_clean/h/J3a_labels.png --plan $G/japanese/heron_s7_clean/J3a_plan.json --render $G/japanese/heron_s7_clean/J3a_render.png --name J3a --title "Heron, Japanese-inspired" --out $G/kit/out/J3a
+rm -f scratch/png/*; for n in M3 J3a; do pdftoppm -r 90 -png out/$n/${n}_build_sheet.pdf scratch/png/${n}_bs; pdfinfo out/$n/${n}_build_sheet.pdf | grep Pages; done

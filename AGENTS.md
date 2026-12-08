@@ -25,6 +25,7 @@ coloured sand or other modern fills. Enamel comes later and must stay possible.
 | Proposal: models, styles, the 12 in piece, scale, architecture, roadmap | [docs/DCT_PROPOSAL.md](docs/DCT_PROPOSAL.md) |
 | The style gallery (one heron, three styles) and the owner's verdict | [docs/DCT_GALLERY.md](docs/DCT_GALLERY.md) |
 | Raw research behind the proposal | [docs/research/](docs/research/) |
+| The first build: two heron plates, outline cleanup, build packages | [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) |
 | Exploration code (Python and node scripts, not the product) | [explore/README.md](explore/README.md) |
 
 ## 3. Rules that matter
@@ -59,6 +60,9 @@ only.
   the shared subject outline (`docs/DCT_GALLERY.md`).
 - 2026-12-08: owner's verdict (DCT14, DCT15). The direction is right. The owner will build
   **Minimalist M3** and **Japanese-inspired J3a** first. This repository was seeded with the
-  exploration code (`explore/`). In progress: subject-outline cleanup for the heron and full-size
-  build packages for the two plates.
+  exploration code (`explore/`).
+- 2026-12-08: heron outline cleaned (smooth tail, deliberate J3a wing wires) and full-size build
+  packages made for M3 and J3a (`docs/FIRST_BUILD.md`; code in `explore/gallery/build/` and
+  `explore/gallery/kit/`). Independently reviewed twice; delivered to the owner. Waiting on the
+  owner's build.
 - Not built: the browser app (roadmap phase 1 in `docs/DCT_PROPOSAL.md` section 8).
