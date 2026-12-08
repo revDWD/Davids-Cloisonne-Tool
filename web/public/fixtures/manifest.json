@@ -1,0 +1,136 @@
+{
+  "generated_by": "cad/build/build.mjs",
+  "backend": "cgal",
+  "wasm": {
+    "package": "openscad-playground",
+    "version": "2.4.0",
+    "openscad_wasm_sha256": "f72ce246c02c0e501990837102be383326b153fd761774ebfacce5c80c5ecf26"
+  },
+  "files": [
+    {
+      "part": "registration_tray",
+      "file": "registration_tray.stl",
+      "what": "datum-corner tray for fill / cure",
+      "bytes": 106884,
+      "triangles": 2136,
+      "bbox_min": [
+        -7.4,
+        -7.4,
+        0
+      ],
+      "bbox_max": [
+        71,
+        96,
+        4.4
+      ],
+      "bbox_size": [
+        78.4,
+        103.4,
+        4.4
+      ],
+      "sha256": "65a63803b05965f32cdd3c608d0e4a801782669f7768f54cf03d5500d9bd12fc",
+      "wasm_version": "2.4.0",
+      "bench_validated": true
+    },
+    {
+      "part": "tolerance_coupon",
+      "file": "tolerance_coupon.stl",
+      "what": "slot-clearance test print",
+      "bytes": 120684,
+      "triangles": 2412,
+      "bbox_min": [
+        -14.4,
+        -5.4,
+        0
+      ],
+      "bbox_max": [
+        60.6,
+        40.6,
+        4.65
+      ],
+      "bbox_size": [
+        75,
+        46,
+        4.65
+      ],
+      "sha256": "12499f3d8cd064a31188a930e799784684970af0a9459a5ff20f8f90aa28b068",
+      "wasm_version": "2.4.0",
+      "bench_validated": false
+    },
+    {
+      "part": "press_block",
+      "file": "press_block.stl",
+      "what": "61.5 x 86.9 x 10 block (foam face) pressed on the blank's back; the stack is banded to it and turned over",
+      "bytes": 25884,
+      "triangles": 516,
+      "bbox_min": [
+        1,
+        1,
+        0
+      ],
+      "bbox_max": [
+        62.5,
+        87.9,
+        10
+      ],
+      "bbox_size": [
+        61.5,
+        86.9,
+        10
+      ],
+      "sha256": "cfb38b91136c2c42031317d4a75cc86f7f168e5b6812d0554c58ef2b6ca2c19f",
+      "wasm_version": "2.4.0",
+      "bench_validated": false
+    },
+    {
+      "part": "glue_spreader",
+      "file": "glue_spreader.stl",
+      "what": "notched spreader: meters a 0.17 mm glue film (other edge 0.11 mm)",
+      "bytes": 191884,
+      "triangles": 3836,
+      "bbox_min": [
+        0,
+        0,
+        0
+      ],
+      "bbox_max": [
+        60,
+        36,
+        3
+      ],
+      "bbox_size": [
+        60,
+        36,
+        3
+      ],
+      "sha256": "4ffc0c5ac47f7a97da7916d526af003543b0780a60d454cee4145d4011c8c321",
+      "wasm_version": "2.4.0",
+      "bench_validated": false
+    },
+    {
+      "part": "transfer_coupon",
+      "file": "transfer_coupon.stl",
+      "what": "glue-transfer experiment: flat-floor field A, relieved-floor field B, mini mandrel (print two)",
+      "bytes": 226684,
+      "triangles": 4532,
+      "bbox_min": [
+        -0.6,
+        -5.4,
+        0
+      ],
+      "bbox_max": [
+        111.62,
+        89.5,
+        4.65
+      ],
+      "bbox_size": [
+        112.22,
+        94.9,
+        4.65
+      ],
+      "sha256": "1bbf8d0c4523ffca7f4a62b25bda4f9c0897182d4754fb739bb464177ec2c7d5",
+      "wasm_version": "2.4.0",
+      "bench_validated": false
+    }
+  ]
+}

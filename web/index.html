@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PokeCloisonne: Outline to 3D-Printable Cloisonné Manufacturing Kit</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <h1>PokeCloisonne</h1>
+    <span class="tag">Outline to 3D-Printable Cloisonné Manufacturing Kit</span>
+  </header>
+  <main>
+    <section id="start">
+      <p>Turn an outline into a wire pattern, a cut list, build guides and printable fixtures for a real cloisonné card. Your files stay in your browser. Start from a clean outline drawing: an SVG, or a PNG at least 600 pixels wide across the part you want. Mark the illustration, then refine the wire pattern.</p>
+      <div class="row">
+        <label class="btn primary">Choose outline<input id="file" type="file" accept="image/*,.svg" hidden /></label>
+        <button id="demo" class="btn">Try the demo drawing</button>
+        <label class="btn">Open project<input id="open" type="file" accept=".json" hidden /></label>
+        <button id="resume" class="btn" hidden>Resume last project</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="crop" hidden>
+      <p>Drag a box around the part you want, any shape. Drag the round handle in its middle to move it. The preview shows how it will sit in the card's art window: scaled evenly, centred, never stretched.</p>
+      <div class="croprow">
+        <div id="cropstage"><canvas id="cropcanvas"></canvas></div>
+        <figure id="cropfig"><canvas id="croppreview" width="254" height="356"></canvas><figcaption>How it will sit on the card</figcaption></figure>
+      </div>
+      <label class="check"><input id="lockshape" type="checkbox" /> Lock the box to the card window's shape (47 × 36), so the picture fills the window edge to edge</label>
+      <p id="quality" role="status"></p>
+      <div class="row">
+        <button id="analyse" class="btn primary">Make the pattern</button>
+        <button id="recentre" class="btn">Reset the box</button>
+      </div>
+    </section>
+
+    <section id="editor" hidden>
+      <div id="left">
+        <div id="stage">
+          <canvas id="fill"></canvas>
+          <svg id="walls" xmlns="http://www.w3.org/2000/svg"></svg>
+          <svg id="card" xmlns="http://www.w3.org/2000/svg" hidden></svg>
+        </div>
+        <p id="hint" class="note"></p>
+      </div>
+      <aside>
+        <div id="pvrow">
+          <button id="cardprevbtn" type="button" aria-pressed="false" aria-label="The whole card as it stands. Press to see it large in the main window, press again to go back." title="The whole card as it stands. Click to see it large; click again to go back.">
+            <canvas id="cardpreview" width="330" height="462"></canvas>
+            <span class="cap">Whole card</span>
+          </button>
+          <div id="detailrow">
+            <div class="seg" id="tools-tap" role="toolbar" aria-label="Tap lines tool">
+              <button data-tool="tap" aria-pressed="true" title="Tap a line to switch it between wire and no wire">Tap lines</button>
+            </div>
+            <div class="group" id="detailgroup">
+              <label for="detail">Fewer wires <span class="grow"></span> More detail</label>
+              <input id="detail" type="range" min="0" max="1" step="1" aria-describedby="detailnote" />
+            </div>
+            <span id="detailnote" class="note"></span>
+          </div>
+        </div>
+        <div id="rest">
+          <section class="panel" aria-label="Pattern numbers">
+            <dl id="stats"></dl>
+            <button id="reviewbtn" class="btn" aria-pressed="false">Manufacturability review</button>
+            <div id="reviewpanel" hidden>
+              <p class="note">Shown on the pattern: <b>S</b> cell too small to fill · <b>N</b> cell very narrow · <b>B</b> curve too tight · <b>X</b> wires cross · <b>F</b> free wire · <b>L</b> loop too small to bend freehand (information only) · red = wire to look at. Click an item to find it.</p>
+              <ul id="issues"></ul>
+              <p class="note">The limits (3 mm² cell, 1.1 mm between wires, 5 mm wire, 0.8 mm bend radius) are assumptions from V1, not bench-tested.</p>
+            </div>
+            <ul id="warnings"></ul>
+          </section>
+          <section class="panel" aria-label="Edit the wires">
+            <div class="row">
+              <div class="seg grow" id="tools" role="toolbar" aria-label="Tools">
+                <button data-tool="draw" title="Draw a new wire: closes a gap, splits a cell, or stands on its own">Draw wire</button>
+                <button data-tool="merge" title="Tap two cells to remove the wires between them">Merge cells</button>
+                <button data-tool="paint" title="Tap a cell to colour it">Colour</button>
+              </div>
+              <input id="color" type="color" value="#d9482b" aria-label="Colour for the Colour tool" />
+            </div>
+            <div id="gapbox" class="group" hidden>
+              <span id="gapcount"></span>
+              <button id="closegaps" class="btn">Close them all</button>
+            </div>
+            <div class="row">
+              <button id="undo" class="btn">Undo</button>
+              <button id="redo" class="btn">Redo</button>
+            </div>
+            <div class="seg" id="views" role="radiogroup" aria-label="View">
+              <button data-view="pattern" aria-pressed="true">Pattern</button>
+              <button data-view="wires">Wires</button>
+              <button data-view="card">Whole card</button>
+              <button data-view="original">Original</button>
+            </div>
+            <label class="check"><input id="ghosts" type="checkbox" checked /> Show removed lines (dashed)</label>
+            <label class="check"><input id="style" type="checkbox" /> Cloisonné styling (experimental): rounder, more flowing wires</label>
+          </section>
+          <div class="group col panel">
+            <button id="kit" class="btn primary">Export manufacturing kit (.zip)</button>
+            <label class="check"><input id="withstl" type="checkbox" checked /> Include 3D-printable tools: transfer stamp, registration tray, frame mandrels and more</label>
+            <button id="kitcancel" class="btn" hidden>Cancel</button>
+            <span id="kitnote" class="note">The transfer stamp, registration tray, frame mandrels, tolerance coupon, an optional frame jig and an optional pin jig as STL files, with the pattern, cut list, build sheet and build guides. Stamping and placing wires onto the stamped pattern is bench-tested; glue, curing and filling are not yet.</span>
+            <button id="save" class="btn">Save editable project</button>
+            <span class="note">A small file you can open here later to keep editing. It is also inside the kit.</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

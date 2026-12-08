@@ -1,0 +1,9 @@
+// David's Cloisonne Tool: static site, no server code (DCT9).
+// Deliberately NOT the card app's Worker name or route: a deploy from this repository must never
+// touch pokecloisonne.abbydavid.com. Add the DCT subdomain route once the owner has chosen it
+// (docs/DEPLOYMENT.md).
+{
+  "name": "davids-cloisonne-tool",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
+}

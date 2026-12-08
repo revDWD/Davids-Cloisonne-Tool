@@ -1,0 +1,28 @@
+OpenSCAD in this folder (openscad.wasm, openscad.js)
+=====================================================
+openscad.wasm and openscad.js are OpenSCAD compiled to WebAssembly.
+  OpenSCAD            GPL-2.0-or-later (with the OpenSCAD CGAL/Manifold linking exceptions as
+                      stated upstream), snapshot 2025.03.25 (git ce5039f8a)
+  Built by            the openscad-playground / openscad-wasm project
+  Obtained from       npm package "openscad-playground" version 2.4.0
+                      https://www.npmjs.com/package/openscad-playground  (dist/wasm/)
+  Playground project  https://github.com/openscad/openscad-playground
+  WASM build recipe   https://github.com/openscad/openscad-wasm
+  OpenSCAD source     https://github.com/openscad/openscad  (https://openscad.org)
+  Statically linked   CGAL, Manifold, Boost, GMP/MPFR, Eigen, FreeType, HarfBuzz, fontconfig,
+                      and other libraries, each under its own licence; see the source above.
+
+The files are unmodified copies of the npm package's dist/wasm/ files (the npm package.json
+carries no repository URL, so the URLs above are the upstream projects, not read from it).
+
+Corresponding source: the complete corresponding source of this binary is the OpenSCAD source
+tree at the snapshot above (https://github.com/openscad/openscad) plus the build scripts of
+https://github.com/openscad/openscad-wasm / https://github.com/openscad/openscad-playground.
+If those become unavailable, write to the maintainers of this site and the source will be
+provided. The fixture designs (cad/*.scad) are separate files sent to this program as input.
+
+NotoSans-Regular.ttf
+====================
+Noto Sans, Copyright The Noto Project Authors, SIL Open Font License 1.1
+(https://openfontlicense.org, https://github.com/notofonts/latin-greek-cyrillic). Used only so
+text() labels in the fixtures render; fonts.conf is a minimal fontconfig file written for this site.
