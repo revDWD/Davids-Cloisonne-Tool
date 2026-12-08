@@ -71,6 +71,24 @@ Per plate, the package holds:
   cross, wires meet at junctions, leaving seven short pieces (3 to 8 mm) to cut from offcuts and
   place with tweezers.
 
+## Second generation: packages made by the app (2026-12-08)
+
+The same two plates were run through the browser app's build package (phase 1, `web/src/core/`),
+at the app's 10 px/mm. These supersede the prototype packages above. Measured in software:
+
+| Plate | Wires (frame included) | Under 10 mm | Total wire | Notes |
+|---|---|---|---|---|
+| M3 | 7 | 0 | 2.70 m (cut 3.04 m, buy 3.49 m) | the 7 mm water piece between the legs is folded onto the heron outline |
+| J3a | 37 | 3 | 4.62 m (cut 5.45 m, buy 6.26 m) | the 3 under 10 mm are reed-tip loops about 1.4 mm across, flagged too small to bend (leave out) |
+
+What changed from the prototype rules (all thresholds ASSUMED): a piece under 10 mm that touches
+another wire is joined onto it through a fold (the card app's bench finding that sharp folds are
+easy; not tested at this scale); closed loops under 8 mm round are flagged too small to bend;
+numbering follows the build steps (frame, scenery and water, subject, detail); the wire map marks
+free ends and suggested butt-joint places. Two independent print reviews: no must-fix items left.
+J3a remains a hard first build (33 cells, bends down to r 1.0 mm, a narrowest cell of about
+1.3 mm between pattern lines).
+
 ## Open for the owner
 
 - **Wire height.** The gold wire's height is not known. Sand quantities scale with fill depth; the
