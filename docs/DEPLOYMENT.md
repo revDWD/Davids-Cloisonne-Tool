@@ -34,8 +34,17 @@ DCT and the card app must never share a Worker name or a route.
    - With `custom_domain: true` it also creates the DNS record and certificate. The zone must be
      on the same account.
 
-3. **Access.** In Zero Trust, add an Access application for the hostname and allow your email
-   while the tool is owner-only, as for the card app.
+3. **Optional: keep the site private (Cloudflare Access).** Without this, anyone who knows the
+   address can open the tool. Nothing private is stored on the site (projects stay in your
+   browser), so this only keeps an unfinished tool out of view. Access is part of Cloudflare's
+   "Zero Trust" section, which is free for a few users.
+   - First time only: in the Cloudflare dashboard open **Zero Trust** and complete its setup (a
+     team name and the Free plan).
+   - Then **Workers & Pages** > `davids-cloisonne-tool` > **Access** tab > **Protect this Worker
+     behind Access** > **All traffic**, allow your own email, **Apply Access**.
+   - This covers every address the Worker answers on (the custom domain, `workers.dev` and
+     previews). Test in a private window: you should get a sign-in page.
+   - Dashboard names checked against Cloudflare's documentation on 2026-12-09; they change.
 
 4. **Optional: Git-connected builds.**
    - Workers Builds settings: root directory `web`, build `npm ci && npm run build`, deploy
