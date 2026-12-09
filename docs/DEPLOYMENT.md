@@ -1,13 +1,13 @@
 # Deployment on Cloudflare
 
-**Nothing is deployed yet.** DCT is one static site. There is no Worker code, API, Container,
+**Deployed by the owner (2026-12-09); subdomain `dct.abbydavid.com`.** DCT is one static site. There is no Worker code, API, Container,
 R2 or D1 (DCT9). `web/dist` is the whole product.
 
 ## The one rule
 
 DCT and the card app must never share a Worker name or a route.
-- `web/wrangler.jsonc` names the Worker `davids-cloisonne-tool` and, until the owner picks the
-  subdomain, has **no route**.
+- `web/wrangler.jsonc` names the Worker `davids-cloisonne-tool` with the route
+  `dct.abbydavid.com` (chosen by the owner, 2026-12-09).
 - The card app's Worker is `pokecloisonne`, on `pokecloisonne.abbydavid.com`.
 - Before any deploy, read `web/wrangler.jsonc` and confirm it says `davids-cloisonne-tool`.
 
