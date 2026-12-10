@@ -38,3 +38,12 @@ validated card product.
 | DCT14 | The three styles are **the right direction**. The artistic milestone (DCT10, DCT12) is met | `DCT_GALLERY.md` |
 | DCT15 | The owner will **build two plates first**: Minimalist M3 (silhouette on a low horizon with a water band, the "two horizon wires" plate) and Japanese-inspired J3a (off-centre heron, red sun, reeds, flowing water). Work now moves to the `Davids-Cloisonne-Tool` repository: clean the subject outline, then full-size build packages for these two plates | Choice of J3a over J4a (also with a red sun) is read from "the japanese one with the red sun"; J3a was the one shown in the gallery's top row |
 
+
+### Owner's direction after the failure analysis (2026-12-10)
+
+| # | Decision | Notes |
+|---|---|---|
+| DCT16 | The diagnosis is accepted: the failure was a lack of **artistic interpretation**, not manufacturability, segmentation or tracing quality. "An accurate outline is not a designed line" is the core challenge of DCT | `DCT_FAILURE_ANALYSIS.md` |
+| DCT17 | **No user-tracing workflow as the primary direction.** DCT exists to find out whether artistic interpretation itself can be assisted; "the user draws, the tool manufactures" is PokeCloisonne's job. A click or box to confirm the subject remains acceptable (DCT2) | Overrides the recommendation in `DCT_FAILURE_ANALYSIS.md` section 7 |
+| DCT18 | The goal is **"generate artistic cloisonné compositions from identified subjects"**, not "convert photos into outlines": one source image, three recognisably different interpretations (Minimalist, Japanese-inspired, Art Nouveau), the user chooses. A good candidate feels intentionally designed, not faithfully traced | |
+| DCT19 | Phase 3 continues with a shift in emphasis: subject identification, layer identification, **composition generation**, **style generation**. For now, no significant effort on improving photo tracing or on manufacturing systems | Work is artistic first; aggressively delegated |
