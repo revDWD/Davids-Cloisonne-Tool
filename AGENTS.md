@@ -26,6 +26,7 @@ coloured sand or other modern fills. Enamel comes later and must stay possible.
 | The style gallery (one heron, three styles) and the owner's verdict | [docs/DCT_GALLERY.md](docs/DCT_GALLERY.md) |
 | Raw research behind the proposal | [docs/research/](docs/research/) |
 | The first build: two heron plates, outline cleanup, build packages | [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) |
+| Failure analysis on real pictures (leopard, squirrel): what matters, product assumptions | [docs/DCT_FAILURE_ANALYSIS.md](docs/DCT_FAILURE_ANALYSIS.md) |
 | Exploration code (Python and node scripts, not the product) | [explore/README.md](explore/README.md) |
 | Deployment (static Cloudflare Worker, owner steps) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | What came from the card app, and what changed | [UPSTREAM.md](UPSTREAM.md) |
@@ -83,6 +84,10 @@ only.
   card's fixtures. The package's PDFs were independently reviewed. Software-checked only.
 - 2026-12-10: the owner deployed DCT at `dct.abbydavid.com` (`docs/DEPLOYMENT.md`). Deploy only from
   this repository's `web/`: the same commands in the card repository deploy the card site.
+- 2026-12-10: the owner tried two real pictures (a leopard painting, a squirrel photo) and both
+  failed. Failure analysis in `docs/DCT_FAILURE_ANALYSIS.md`: the tool has never made a design
+  decision; finding the subject is easy, deciding what matters and drawing it is not. No
+  implementation change until the owner has seen the analysis and the proposed experiment.
 - Not built: regional re-derivation (the whole ink is derived again after each edit), a
   piece-scaled default for the detail slider (still the card's), styles and the subject layer in
   the app (phase 3), fill media other than sand.
