@@ -80,8 +80,9 @@ only.
   (`UPSTREAM.md`) and turned into DCT: a 300 mm piece profile at 10 px/mm, the engine in a Web
   Worker, zoom and pan, a 40 Mpx project cap, and a build package made in the browser (full-size
   pattern on 13 x 19 in and on Letter tiles, build sheet, pattern SVG, project file) in place of the
-  card's fixtures. The package's PDFs were independently reviewed. Software-checked only; not yet
-  deployed (owner steps in `docs/DEPLOYMENT.md`).
+  card's fixtures. The package's PDFs were independently reviewed. Software-checked only.
+- 2026-12-10: the owner deployed DCT at `dct.abbydavid.com` (`docs/DEPLOYMENT.md`). Deploy only from
+  this repository's `web/`: the same commands in the card repository deploy the card site.
 - Not built: regional re-derivation (the whole ink is derived again after each edit), a
   piece-scaled default for the detail slider (still the card's), styles and the subject layer in
   the app (phase 3), fill media other than sand.
