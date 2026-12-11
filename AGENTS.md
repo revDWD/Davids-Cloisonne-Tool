@@ -27,7 +27,8 @@ coloured sand or other modern fills. Enamel comes later and must stay possible.
 | Raw research behind the proposal | [docs/research/](docs/research/) |
 | The first build: two heron plates, outline cleanup, build packages | [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) |
 | Failure analysis on real pictures (leopard, squirrel): what matters, product assumptions | [docs/DCT_FAILURE_ANALYSIS.md](docs/DCT_FAILURE_ANALYSIS.md) |
-| Exploration code (Python and node scripts, not the product) | [explore/README.md](explore/README.md) |
+| Phase 3: composed plates in three styles from four pictures; what works, what limits it, the candidate generator | [docs/DCT_PHASE3.md](docs/DCT_PHASE3.md) |
+| Exploration code (Python and node scripts, not the product) | [explore/README.md](explore/README.md), phase 3 in [explore/phase3/](explore/phase3/README.md) |
 | Deployment (static Cloudflare Worker, owner steps) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | What came from the card app, and what changed | [UPSTREAM.md](UPSTREAM.md) |
 
@@ -88,6 +89,14 @@ only.
   failed. Failure analysis in `docs/DCT_FAILURE_ANALYSIS.md`: the tool has never made a design
   decision; finding the subject is easy, deciding what matters and drawing it is not. No
   implementation change until the owner has seen the analysis and the proposed experiment.
+- 2026-12-11: phase 3 (DCT16 to DCT19), offline prototypes only. The stages are scene, designed
+  line, faces and identifiers, then one composition programme per style. Together they made twelve
+  plates: leopard, squirrel, heron and fox in three styles. Result in `docs/DCT_PHASE3.md`:
+  - The styles are clearly different, and the composition decisions work. The average independent
+    score is 3.2 of 5.
+  - The limit is the subject drawing, which is still a smoothed trace.
+  - Every plate was hand-tuned, so generality is unproven.
+  - Waiting on the owner's answers in its section 6 (which subject route to test next).
 - Not built: regional re-derivation (the whole ink is derived again after each edit), a
   piece-scaled default for the detail slider (still the card's), styles and the subject layer in
   the app (phase 3), fill media other than sand.
