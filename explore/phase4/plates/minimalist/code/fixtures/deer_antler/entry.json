@@ -1,0 +1,11 @@
+{
+ "id": "fixture_deer",
+ "kind": "animal",
+ "family": "ungulate",
+ "label": "deer",
+ "habitat": "forest",
+ "group": "wildlife",
+ "attributes": {
+  "pose": "profile"
+ }
+}

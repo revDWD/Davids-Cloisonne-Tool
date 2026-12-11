@@ -1,0 +1,13 @@
+{
+ "box": null,
+ "label": "river",
+ "clicks": [
+  {
+   "name": "horizon",
+   "xy": [
+    800,
+    555
+   ]
+  }
+ ]
+}

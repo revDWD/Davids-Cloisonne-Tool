@@ -1,0 +1,20 @@
+{
+ "box": null,
+ "label": "wave",
+ "clicks": [
+  {
+   "name": "crest",
+   "xy": [
+    359,
+    98
+   ]
+  },
+  {
+   "name": "fuji_peak",
+   "xy": [
+    732,
+    554
+   ]
+  }
+ ]
+}

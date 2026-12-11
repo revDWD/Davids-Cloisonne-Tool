@@ -1,0 +1,61 @@
+id,style,recog,appeal,style_fit,designed,tags,note
+deer_photo,minimalist,4,3,4,4,,Clean buck silhouette with real antlers; neck a little long and the pose odd but it reads as a deer.
+deer_photo,japanese,4,3,3,3,motif_pasted_on;empty_unresolved,Deer shoved to a corner with a stock leaf spray and cloud; the sky is empty.
+deer_photo,nouveau,5,4,4,4,motif_repeated,Best buck of the set; the legs and antlers read as a whitetail and the roundel frames it well.
+elk_flat,minimalist,2,2,3,2,wrong_species_read;identity_lost;anatomy_broken,A bear-like blob with no antlers; the elk is lost.
+elk_flat,japanese,2,3,4,3,wrong_species_read;identity_lost;motif_pasted_on,Pleasant sun and hill scene but the animal is a mangled blob with a hole in it.
+elk_flat,nouveau,2,3,4,2,wrong_species_read;identity_lost;clutter,Handsome frame around a broken subject; reads as a pig or bear.
+elk_photo,minimalist,4,4,4,4,,Confident running elk silhouette with swept antlers; the simple ground works.
+elk_photo,japanese,4,4,5,4,,Reeds sun and water give a real print feel; elk is clear and well placed.
+elk_photo,nouveau,4,3,4,3,clutter;crop_bad,Legs spill past the inner ring and the busy border crowds the animal.
+elk_vintage,minimalist,2,2,3,3,identity_lost;crop_bad;scene_misread,Only a single shed-like antler remains; the head and elk are gone.
+elk_vintage,japanese,2,3,4,3,identity_lost;scene_misread,Well-spaced scene but the subject is a lone antler stuck in a dark blob.
+elk_vintage,nouveau,2,3,4,2,identity_lost;traced_line;unbuildable_detail,Antler outline is broken into fragments inside a fine arch frame.
+flowers_botanical,minimalist,3,3,3,3,identity_lost;anatomy_broken,Reads as a plant with a spiky crown but the hanging bells are a single pink blob.
+flowers_botanical,japanese,2,2,3,2,crop_bad;empty_unresolved;identity_lost,Plant jammed into the lower right with a big empty field and a stray cloud.
+flowers_botanical,nouveau,3,3,5,3,clutter;unbuildable_detail,Strong Nouveau arch but the plant is tiny and over-cut into slivers.
+forest_painting,minimalist,1,2,2,3,scene_misread;subject_unreadable,A few flat panels and a cyan stripe; no trees survive.
+forest_painting,japanese,4,4,4,4,,Tall dark trunks sun and low cloud make a bold readable woodland print.
+forest_painting,nouveau,4,4,5,4,,Arch window onto trunks and sunset works well with the leaf corners.
+heron_flat,minimalist,3,3,4,4,anatomy_broken;silhouette_ambiguous,Thick open beak and stubby legs make it read as pelican or pterosaur.
+heron_flat,japanese,4,4,5,4,,Dark heron with sun reeds and banded water; good print composition.
+heron_flat,nouveau,4,4,4,4,anatomy_broken,Blue heron in an oval reads clearly but the head crest is distorted.
+illus_owl_nouveau,minimalist,2,2,3,2,identity_lost;traced_line;silhouette_ambiguous,Ragged blob with a dot eye; no owl face.
+illus_owl_nouveau,japanese,2,2,3,2,traced_line;identity_lost,Grey ragged outline with a black face patch; reads as a shapeless bird.
+illus_owl_nouveau,nouveau,3,3,4,2,traced_line;anatomy_broken,Added ringed eyes rescue the owl but the outline wanders.
+ink_heron,minimalist,1,2,2,2,subject_unreadable;silhouette_ambiguous;identity_lost,Two beige blobs on a dark ground; nothing identifies a heron.
+ink_heron,japanese,1,2,3,2,subject_unreadable;traced_line,Nice waves and sun but the bird is a ragged grey lump.
+ink_heron,nouveau,1,2,3,2,subject_unreadable;traced_line;motif_pasted_on,Frame is competent; the subject is an unreadable outline.
+owl_photo_2,minimalist,2,2,3,3,identity_lost;wrong_species_read,Tall eared shape with one dot reads as a cat or ghost; the owl face is missing.
+owl_photo_2,japanese,4,4,4,4,,Branch sprig and grey face disc give a clear charming owl.
+owl_photo_2,nouveau,4,3,4,3,motif_repeated,Ringed eyes make it an owl; the body is a plain blue column.
+prairie_photo,minimalist,3,3,3,4,,Four calm bands read as rolling hills and sky; simple and clean.
+prairie_photo,japanese,4,4,5,4,,Sun hills and cloud strips make a convincing print landscape.
+prairie_photo,nouveau,3,3,4,3,colour_muddy,Tan and olive mass inside a frame; a little muddy and the corner leaves feel stuck on.
+trees_flat,minimalist,1,2,3,2,subject_unreadable;identity_lost;anatomy_broken,A green slab with a tiny trunk; the spreading oak is lost.
+trees_flat,japanese,1,2,2,2,crop_bad;subject_unreadable;empty_unresolved,Canopy slab clipped to the left corner with odd white shapes.
+trees_flat,nouveau,2,3,4,2,identity_lost;motif_pasted_on,Scrolls above are pleasant; the tree is a green block.
+trees_photo,minimalist,4,4,4,5,,Stacked triangles make a clear confident conifer on a green ground.
+trees_photo,japanese,4,3,4,4,crop_bad;empty_unresolved,Snow-tiered fir is good but squeezed into the corner with an empty field.
+trees_photo,nouveau,4,3,4,3,anatomy_broken,Tree is split into overlapping triangle stacks.
+vintage_sunflower,minimalist,3,3,3,3,identity_lost;motif_repeated,Orange discs read as a flower; the leaves are an unattractive green slab.
+vintage_sunflower,japanese,3,3,3,3,motif_pasted_on;crop_bad,Yellow disc flower with black centre reads as flower but sits low left.
+vintage_sunflower,nouveau,2,2,4,2,clutter;unbuildable_detail;subject_too_small,Tiny flower lost in slivers and a heavy frame.
+waterfall_photo,minimalist,2,3,3,4,scene_misread;crop_bad,Pink slope and a blue ribbon at the edge; the waterfall barely reads.
+waterfall_photo,japanese,2,4,5,4,crop_bad;scene_misread,Handsome hills and sun but the waterfall is a white scrap at the edge.
+waterfall_photo,nouveau,3,4,4,4,,Waterfall ribbon beside green slopes reads as a landscape; good colour.
+woodcut_heron,minimalist,2,3,3,2,anatomy_broken;silhouette_ambiguous,Bird with long beak but a dripping wing blob; egret not recognisable.
+woodcut_heron,japanese,2,3,4,2,anatomy_broken;silhouette_ambiguous,Pleasant sun and water but the bird is a deformed grey form.
+woodcut_heron,nouveau,2,2,3,2,anatomy_broken;traced_line,Broken black outlines around a beige wedge.
+woodcut_wave,minimalist,2,3,3,3,scene_misread,Bold cyan and brown shapes read as abstract water only.
+woodcut_wave,japanese,3,3,4,3,scene_misread;crop_bad,Wave shoulders at left with an odd sun; partly readable.
+woodcut_wave,nouveau,5,5,5,4,,Unmistakably the great wave; flat shapes in a Nouveau window look superb.
+hawk_flat,minimalist,4,4,5,4,,Grey hawk with hooked beak reads instantly; a smooth bold silhouette.
+hawk_flat,japanese,5,5,5,5,,Black hawk with red sun and branch is a striking print design.
+hawk_flat,nouveau,4,4,4,4,motif_repeated,Blue raptor in an oval reads well; the colour makes it a little parrot-like.
+moose_vintage,minimalist,4,4,4,4,,Frontal moose with raised paddle antlers; reads clearly.
+moose_vintage,japanese,3,3,4,3,empty_unresolved;subject_too_small,Small moose in a large empty scene; a tree trunk is clipped.
+moose_vintage,nouveau,4,3,4,3,traced_line,Moose is readable but a white chest patch looks like a trace error.
+flowers_flat,minimalist,3,3,3,3,identity_lost;motif_repeated,Orange ovals read as flower heads; the petals have lost their form.
+flowers_flat,japanese,3,3,3,3,motif_repeated;crop_bad,Yellow flowers and leaves; stock look and crowded to the lower left.
+flowers_flat,nouveau,3,3,4,2,clutter;unbuildable_detail;motif_repeated,Flowers with octagon centres inside a frame; stems turn to slivers.

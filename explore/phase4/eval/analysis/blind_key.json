@@ -1,0 +1,570 @@
+{
+ "P595": {
+  "id": "deer_photo",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P250": {
+  "id": "deer_photo_2",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P206": {
+  "id": "elk_photo",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P396": {
+  "id": "moose_photo",
+  "panels": {
+   "A": "nouveau",
+   "B": "minimalist",
+   "C": "japanese"
+  }
+ },
+ "P398": {
+  "id": "fox_photo",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P844": {
+  "id": "wolf_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P511": {
+  "id": "bear_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P740": {
+  "id": "bear_photo_2",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P521": {
+  "id": "owl_photo",
+  "panels": {
+   "A": "nouveau",
+   "B": "minimalist",
+   "C": "japanese"
+  }
+ },
+ "P229": {
+  "id": "owl_photo_2",
+  "panels": {
+   "A": "nouveau",
+   "B": "minimalist",
+   "C": "japanese"
+  }
+ },
+ "P940": {
+  "id": "eagle_photo",
+  "panels": {
+   "A": "nouveau",
+   "B": "minimalist",
+   "C": "japanese"
+  }
+ },
+ "P757": {
+  "id": "heron_photo",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P317": {
+  "id": "heron_photo_2",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P541": {
+  "id": "hawk_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P717": {
+  "id": "deer_vintage",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P930": {
+  "id": "elk_vintage",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P310": {
+  "id": "moose_vintage",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P594": {
+  "id": "fox_vintage",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P320": {
+  "id": "wolf_vintage",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P854": {
+  "id": "bear_vintage",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P831": {
+  "id": "owl_vintage",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P445": {
+  "id": "eagle_vintage",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P849": {
+  "id": "heron_vintage",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P245": {
+  "id": "hawk_vintage",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P606": {
+  "id": "deer_painting",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P464": {
+  "id": "leopard_painting",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P246": {
+  "id": "squirrel_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P768": {
+  "id": "heron_flat",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P783": {
+  "id": "fox_flat",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P980": {
+  "id": "forest_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P871": {
+  "id": "river_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P177": {
+  "id": "mountain_photo",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P410": {
+  "id": "waterfall_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P370": {
+  "id": "prairie_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P998": {
+  "id": "forest_painting",
+  "panels": {
+   "A": "nouveau",
+   "B": "minimalist",
+   "C": "japanese"
+  }
+ },
+ "P906": {
+  "id": "river_painting",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P463": {
+  "id": "mountain_painting",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P928": {
+  "id": "waterfall_painting",
+  "panels": {
+   "A": "nouveau",
+   "B": "minimalist",
+   "C": "japanese"
+  }
+ },
+ "P148": {
+  "id": "prairie_painting",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P456": {
+  "id": "flowers_photo",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P366": {
+  "id": "flowers_botanical",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P872": {
+  "id": "flowers_flat",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P399": {
+  "id": "leaves_photo",
+  "panels": {
+   "A": "nouveau",
+   "B": "minimalist",
+   "C": "japanese"
+  }
+ },
+ "P846": {
+  "id": "leaves_botanical",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P278": {
+  "id": "leaves_flat",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P821": {
+  "id": "trees_photo",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P311": {
+  "id": "trees_botanical",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P754": {
+  "id": "trees_flat",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P730": {
+  "id": "branches_photo",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P265": {
+  "id": "branches_botanical",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P401": {
+  "id": "branches_flat",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P599": {
+  "id": "ink_heron",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P586": {
+  "id": "ink_plum",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P861": {
+  "id": "ink_landscape",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P474": {
+  "id": "woodcut_heron",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P547": {
+  "id": "woodcut_wave",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P491": {
+  "id": "woodcut_wren",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P591": {
+  "id": "vintage_goshawk",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P315": {
+  "id": "vintage_cardinal",
+  "panels": {
+   "A": "japanese",
+   "B": "nouveau",
+   "C": "minimalist"
+  }
+ },
+ "P512": {
+  "id": "vintage_sunflower",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P440": {
+  "id": "deer_flat",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P933": {
+  "id": "elk_flat",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P746": {
+  "id": "moose_flat",
+  "panels": {
+   "A": "minimalist",
+   "B": "japanese",
+   "C": "nouveau"
+  }
+ },
+ "P179": {
+  "id": "wolf_flat",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P642": {
+  "id": "bear_flat",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P406": {
+  "id": "owl_flat",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P923": {
+  "id": "eagle_flat",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P898": {
+  "id": "hawk_flat",
+  "panels": {
+   "A": "japanese",
+   "B": "minimalist",
+   "C": "nouveau"
+  }
+ },
+ "P592": {
+  "id": "illus_bear_river",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ },
+ "P343": {
+  "id": "illus_owl_nouveau",
+  "panels": {
+   "A": "minimalist",
+   "B": "nouveau",
+   "C": "japanese"
+  }
+ },
+ "P826": {
+  "id": "illus_songbird_midcentury",
+  "panels": {
+   "A": "nouveau",
+   "B": "japanese",
+   "C": "minimalist"
+  }
+ }
+}

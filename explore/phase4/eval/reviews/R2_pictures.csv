@@ -1,0 +1,21 @@
+id,verdict,best_style,decided_by,note
+branches_botanical,partly,nouveau,source_quality,A specimen sheet with logs and fruit needs one chosen branch and cropping.
+deer_flat,works,nouveau,subject_shape,A designer would redraw the antlers so they stay branched.
+deer_photo_2,partly,minimalist,source_quality,Choose one animal and a clean profile instead of a cropped pair in brush.
+deer_vintage,fails,none,source_quality,Antlers and head detach; a designer would hand-draw a simplified profile.
+eagle_flat,works,nouveau,subject_shape,Keep the head detail; the minimalist plate lost the raptor identity.
+eagle_photo,partly,japanese,subject_shape,Wing and head shapes need hand-simplification to read as an eagle.
+fox_flat,works,japanese,subject_shape,Add a tail and the colour split; the pose already works.
+fox_photo,partly,japanese,subject_shape,A walking fox needs cleaner legs and tail.
+fox_vintage,fails,none,source_quality,Busy painterly card in a complex pose; redraw by hand.
+heron_vintage,fails,none,source_quality,The bird fused with grass and background; a designer would trace the neck and legs.
+ink_plum,fails,none,source_quality,Faint ink on grey; a designer would draw the branch bold and place blossoms deliberately.
+moose_flat,works,nouveau,subject_shape,Keep the palmate antlers whole; without them it reads as a cow.
+river_photo,works,japanese,style_fit,Landscapes of layered bands suit the style; fill the empty sky.
+squirrel_photo,works,nouveau,subject_shape,Compact subject with a bold tail; the photo background was rightly dropped.
+waterfall_painting,partly,nouveau,source_quality,Dark painting is hard; keep the whole gorge in frame rather than zooming in.
+wolf_vintage,fails,none,source_quality,Leaping wolf in a thicket; no clean silhouette to extract.
+woodcut_wren,partly,japanese,source_quality,Tall print with a tiny bird; crop to the bird and keep the chrysanthemum.
+hawk_flat,works,japanese,subject_shape,Clean seated silhouette suits all three; a designer would add feather lines.
+moose_vintage,partly,nouveau,subject_shape,Frontal pose is good but antlers must stay large and spread.
+flowers_flat,partly,minimalist,subject_shape,Poppies became berries; keep cup-shaped petals with stripes.

@@ -1,0 +1,61 @@
+code,panel,subject_guess,confidence,style_guess
+P206,A,an elk or stag walking,3,nouveau
+P206,B,an elk or stag walking near reeds and a sun,3,japanese
+P206,C,an elk or stag walking,3,minimalist
+P229,A,an owl,2,nouveau
+P229,B,an owl or cat-like blob on a branch,1,minimalist
+P229,C,an owl on a branch,2,japanese
+P310,A,a moose seen from the front,2,minimalist
+P310,B,a moose beside a tree trunk,2,japanese
+P310,C,a moose seen from the front,3,nouveau
+P343,A,an owl on a branch,2,minimalist
+P343,B,an owl,3,nouveau
+P343,C,an owl on a branch,2,japanese
+P366,A,a flowering plant with a spiky crown (fritillary or anthurium-like),1,minimalist
+P366,B,a flowering plant with a spiky crown,1,nouveau
+P366,C,a flowering plant with a spiky crown,1,japanese
+P370,A,layered hills or a landscape,2,minimalist
+P370,B,hills with a sun and clouds,2,japanese
+P370,C,layered hills in a frame,2,nouveau
+P410,A,a hillside with a waterfall,2,minimalist
+P410,B,hills with a sun and a snowy edge or waterfall,1,japanese
+P410,C,a landscape with a waterfall,2,nouveau
+P474,A,a long-billed bird (heron or kingfisher) in water,1,minimalist
+P474,B,a long-billed bird by water with a sun,1,japanese
+P474,C,a long-billed bird in a roundel,1,nouveau
+P512,A,a flower on a stem with leaves,2,minimalist
+P512,B,a yellow flower with leaves,2,japanese
+P512,C,a flower with leaves in an arch,2,nouveau
+P547,A,the Great Wave (Hokusai-like),2,nouveau
+P547,B,a wave with a sun,1,japanese
+P547,C,a wave abstracted into blocks,1,minimalist
+P595,A,a white-tailed buck,3,nouveau
+P595,B,a buck deer in a landscape,3,japanese
+P595,C,a buck deer looking up,3,minimalist
+P599,A,a bird (unclear) by water,1,minimalist
+P599,B,a bird (unclear) in a roundel,1,nouveau
+P599,C,a bird (unclear) by water with a sun,1,japanese
+P754,A,a tree canopy or foliage block,1,nouveau
+P754,B,a tree canopy beside a sun,1,japanese
+P754,C,a tree made of green shapes,1,minimalist
+P768,A,a heron,3,minimalist
+P768,B,a heron,3,nouveau
+P768,C,a heron by water with a sun,3,japanese
+P821,A,a conifer tree,3,minimalist
+P821,B,a conifer tree,3,nouveau
+P821,C,a conifer tree with snow,3,japanese
+P872,A,a pair of flowers,2,nouveau
+P872,B,a pair of yellow flowers,2,japanese
+P872,C,a cluster of orange flowers,2,minimalist
+P898,A,a hawk or eagle on a branch,3,japanese
+P898,B,a hawk or falcon on a perch,3,minimalist
+P898,C,a hawk or falcon,3,nouveau
+P930,A,a single antler,3,japanese
+P930,B,a single antler,3,minimalist
+P930,C,a single antler,3,nouveau
+P933,A,a bear or a bellowing animal on a log,1,japanese
+P933,B,a bear or a bellowing animal,1,minimalist
+P933,C,a bear or a bellowing animal,1,nouveau
+P998,A,tall trunks in a forest at sunset,2,nouveau
+P998,B,abstract water or a stream with a bank,1,minimalist
+P998,C,tree trunks in a forest with a sun,2,japanese

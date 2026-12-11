@@ -1,0 +1,20 @@
+{
+ "id": "fixture_land",
+ "subject": {
+  "label": "landscape",
+  "colours": {
+   "main": "#6b7a3a"
+  }
+ },
+ "palette": [
+  {
+   "hex": "#b3a7c2",
+   "role": "sky",
+   "area_frac": 0.5
+  }
+ ],
+ "setting": [],
+ "light": {
+  "kind": "sun"
+ }
+}

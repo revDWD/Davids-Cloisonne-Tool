@@ -1,0 +1,61 @@
+id,style,recog,appeal,style_fit,designed,tags,note
+branches_botanical,minimalist,1,2,3,3,subject_unreadable;identity_lost,Two plain discs and blobs; no branch or apple read.
+branches_botanical,japanese,2,3,4,3,crop_bad;empty_unresolved;subject_too_small,Fruit and leaf cluster crammed top-left with the lower half empty.
+branches_botanical,nouveau,2,3,4,3,motif_pasted_on;clutter,Fruit and leaves sit tidily in an oval but the frame does the work.
+deer_flat,minimalist,3,3,3,3,anatomy_broken;identity_lost,Body is a deer but the antlers collapsed into two spikes so it reads as a jackalope.
+deer_flat,japanese,3,3,4,4,identity_lost,Good sun and cloud setting but the antlers are still stunted.
+deer_flat,nouveau,4,4,4,4,identity_lost,Best framing and the deer reads clearly though antlers are thin.
+deer_photo_2,minimalist,3,3,3,3,silhouette_ambiguous;crop_bad,Antlered head is readable but oddly tilted and the tree is a stray.
+deer_photo_2,japanese,3,3,3,3,motif_pasted_on;clutter,Cloud strip cuts across the antlers.
+deer_photo_2,nouveau,2,3,4,2,anatomy_broken;silhouette_ambiguous,Head tipped upside-down and shapeless inside the oval.
+deer_vintage,minimalist,2,2,3,2,anatomy_broken;identity_lost,Antlers are a few sticks on a headless neck-block.
+deer_vintage,japanese,1,2,3,2,wrong_species_read;anatomy_broken,Reads as a dog with a twig in its head.
+deer_vintage,nouveau,1,2,4,2,anatomy_broken;subject_unreadable,Contorted brown mass; the frame is the only good part.
+eagle_flat,minimalist,2,3,4,4,identity_lost;wrong_species_read,Grey winged blob reads as an owl or dove.
+eagle_flat,japanese,4,4,4,4,,Strong black silhouette with sun and mist on a branch.
+eagle_flat,nouveau,4,4,5,4,,Teal eagle centred in a rich roundel; very convincing.
+eagle_photo,minimalist,2,3,4,3,identity_lost;anatomy_broken,Flying bird shape with the head and wings mangled.
+eagle_photo,japanese,2,3,4,3,anatomy_broken;identity_lost,Black flying bird with sun; head detail lost.
+eagle_photo,nouveau,2,3,4,3,subject_too_small;anatomy_broken,Bird small in the oval and deformed.
+fox_flat,minimalist,3,3,4,4,identity_lost,Plain sitting shape; reads as fox or raccoon.
+fox_flat,japanese,4,4,4,4,,Charming sitting fox with ears and tree; clear and appealing.
+fox_flat,nouveau,3,3,4,3,subject_too_small,Fox reads but is small and bird-like in the large frame.
+fox_photo,minimalist,3,2,3,2,traced_line;anatomy_broken,Lumpy walking body with ragged underside.
+fox_photo,japanese,3,3,4,2,anatomy_broken;subject_too_small,Cattails and clouds are nicer than the ragged fox.
+fox_photo,nouveau,2,3,4,2,anatomy_broken;traced_line,Fox smudged into the water-like blue ground.
+fox_vintage,minimalist,1,1,2,1,subject_unreadable;anatomy_broken,Lumpy brown blob with stray trees.
+fox_vintage,japanese,2,2,3,1,anatomy_broken;silhouette_ambiguous,Pig-like blob with fox ears; wrong proportions.
+fox_vintage,nouveau,1,2,4,1,subject_unreadable;anatomy_broken,Unreadable creature inside a good frame.
+heron_vintage,minimalist,1,2,3,2,subject_unreadable;anatomy_broken,Helmet-like blob with a beak; no heron.
+heron_vintage,japanese,1,3,4,2,subject_unreadable;anatomy_broken,Pleasing water and reeds but the bird reads as a helmet.
+heron_vintage,nouveau,1,2,4,2,subject_unreadable;anatomy_broken,Fractured brown shapes; heron identity lost.
+ink_plum,minimalist,1,2,3,2,subject_unreadable;empty_unresolved;identity_lost,Floating bits of branch and blue discs.
+ink_plum,japanese,2,3,4,2,identity_lost;motif_pasted_on,Sun and cloud pasted on; the branch and blossoms are crumbs.
+ink_plum,nouveau,1,3,3,2,subject_too_small;motif_pasted_on;identity_lost,Frame dominates a tiny fragment of branch.
+moose_flat,minimalist,3,3,4,3,identity_lost;wrong_species_read,Antlers lost; reads as a cow or bull.
+moose_flat,japanese,2,3,4,3,wrong_species_read;identity_lost,A smiling cow with a spotted rump.
+moose_flat,nouveau,4,4,4,4,identity_lost,Moose-like profile with small antlers; the best of the three.
+river_photo,minimalist,3,3,4,4,empty_unresolved,Clean layered hills but the sky is a blank grey half.
+river_photo,japanese,4,4,5,4,,Sun between lilac hills is a convincing woodblock landscape.
+river_photo,nouveau,3,4,4,3,,Blue layers in a rounded frame; reads as a river valley.
+squirrel_photo,minimalist,4,3,4,3,,Clear squirrel shape with a big tail; stray tree shape.
+squirrel_photo,japanese,4,4,4,4,,Cute squirrel with a tree and a branch; good spacing.
+squirrel_photo,nouveau,4,4,5,4,,Squirrel inside a leaf wreath; handsome and clearly readable.
+waterfall_painting,minimalist,2,2,3,2,crop_bad;scene_misread,Giant brown slope and a blue stripe; waterfall barely read.
+waterfall_painting,japanese,2,2,3,2,crop_bad;scene_misread,Zoomed in so far that the scene is lost.
+waterfall_painting,nouveau,3,3,4,3,,Waterfall reads as a pink strip down a green cliff.
+wolf_vintage,minimalist,1,1,2,1,subject_unreadable;anatomy_broken;traced_line,Deformed brown mass with no wolf.
+wolf_vintage,japanese,1,2,4,1,subject_unreadable;anatomy_broken,Pleasant setting around an unreadable blob.
+wolf_vintage,nouveau,1,2,4,1,subject_unreadable;traced_line,Messy outline fragments inside a good ring.
+woodcut_wren,minimalist,3,3,4,3,anatomy_broken;crop_bad,Bird on a branch but the tail is a huge spike.
+woodcut_wren,japanese,3,3,4,3,identity_lost;anatomy_broken,Pleasant branch and blossoms but the chrysanthemums are lost.
+woodcut_wren,nouveau,3,3,4,3,anatomy_broken;identity_lost,Pale pink bird oddly stretched in the roundel.
+hawk_flat,minimalist,4,3,4,4,colour_muddy;identity_lost,Clean grey raptor silhouette; bland and lacking talons.
+hawk_flat,japanese,5,4,5,4,,Black hawk with red sun and mist; confident and instantly readable.
+hawk_flat,nouveau,4,4,5,4,,Blue hawk in an arched frame; richly decorative.
+moose_vintage,minimalist,3,3,3,3,identity_lost;anatomy_broken,Antlers reduced to two raised arms.
+moose_vintage,japanese,3,3,4,3,identity_lost;subject_too_small,Small moose with stubby antlers in a very empty scene.
+moose_vintage,nouveau,3,4,4,3,identity_lost,Moose seen from front inside a Gothic arch; antlers thin.
+flowers_flat,minimalist,3,3,4,3,identity_lost,Orange blobs read as berries; petal stripes lost.
+flowers_flat,japanese,3,3,4,3,crop_bad;clutter,Yellow flower with black centre; stems messy and cut off.
+flowers_flat,nouveau,3,3,4,2,clutter;unbuildable_detail,Flowers tiny and stems fussy against a heavy frame.

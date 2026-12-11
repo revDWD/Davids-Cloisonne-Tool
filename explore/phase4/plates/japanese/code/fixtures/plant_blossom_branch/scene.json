@@ -1,0 +1,31 @@
+{
+ "id": "fixture_plant",
+ "subject": {
+  "label": "blossom",
+  "colours": {
+   "main": "#6a8a3a",
+   "accent": "#d9a0a0"
+  }
+ },
+ "palette": [
+  {
+   "hex": "#d9a0a0",
+   "role": "subject",
+   "area_frac": 0.02
+  },
+  {
+   "hex": "#5c7d36",
+   "role": "subject",
+   "area_frac": 0.03
+  },
+  {
+   "hex": "#dfe6e8",
+   "role": "sky",
+   "area_frac": 0.6
+  }
+ ],
+ "setting": [],
+ "light": {
+  "kind": "none"
+ }
+}

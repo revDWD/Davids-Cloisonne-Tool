@@ -1,0 +1,58 @@
+{
+ "id": "fixture_landscape",
+ "image_px": [
+  1600,
+  1200
+ ],
+ "subject": {
+  "label": "landscape",
+  "facing": "viewer",
+  "colours": {}
+ },
+ "support": {
+  "label": "none"
+ },
+ "secondary": [],
+ "setting": [],
+ "horizon": {
+  "kind": "land"
+ },
+ "light": {
+  "kind": "sun",
+  "position": [
+   1150,
+   330
+  ],
+  "colour": "#f3d9a0"
+ },
+ "palette": [
+  {
+   "hex": "#bcd4e6",
+   "role": "sky",
+   "area_frac": 0.4
+  },
+  {
+   "hex": "#7d93b5",
+   "role": "support",
+   "area_frac": 0.2
+  },
+  {
+   "hex": "#5e8a5a",
+   "role": "ground",
+   "area_frac": 0.2
+  },
+  {
+   "hex": "#3b4a2f",
+   "role": "ground",
+   "area_frac": 0.1
+  },
+  {
+   "hex": "#e88a3a",
+   "role": "accent",
+   "area_frac": 0.01
+  }
+ ],
+ "notes": [
+  "FIXTURE: hand-written test input for the code path. Not a result, not a picture of anything real."
+ ]
+}

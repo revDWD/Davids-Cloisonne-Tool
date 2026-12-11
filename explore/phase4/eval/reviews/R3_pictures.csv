@@ -1,0 +1,21 @@
+id,verdict,best_style,decided_by,note
+deer_photo,works,nouveau,subject_shape,A clean profile buck with visible antlers survives every style; a designer would add ground interest to the Japanese plate.
+elk_flat,fails,none,subject_shape,The animal turns into a bear-like blob without antlers; a designer would trace the elk by hand first.
+elk_photo,works,japanese,subject_shape,A clear side-on animal with open sky; the design only needs the legs held inside the Nouveau ring.
+elk_vintage,fails,none,source_quality,A stippled print head-on elk collapses to one antler; a designer would simplify the head and both antlers by hand.
+flowers_botanical,partly,minimalist,subject_shape,The hanging bells are one pink blob; a designer would draw each bell and leaf as separate shapes.
+forest_painting,works,japanese,composition,Vertical trunks and a sun carry the picture; a designer would keep it just this simple.
+heron_flat,works,japanese,subject_shape,Good shape with water and reeds; a designer would fix the heavy beak and give the legs thickness.
+illus_owl_nouveau,fails,nouveau,source_quality,Dense ornamental linework cannot be traced; a designer would redraw the owl as a few big shapes.
+ink_heron,fails,none,source_quality,Sumi-e wash with no outline gives a blob; a designer would redraw the birds as flat shapes.
+owl_photo_2,works,japanese,subject_shape,Frontal owl rescued by added face discs and rows; the minimalist plate has no face.
+prairie_photo,works,japanese,style_fit,Banded hills suit a print; a designer would add a tree line or path for depth.
+trees_flat,fails,none,subject_shape,A dense canopy flattens to a green slab with no trunk; a designer would draw the branching crown and trunk.
+trees_photo,works,minimalist,subject_shape,A tall conifer reduces perfectly to stacked triangles; centre it on the Japanese plate.
+vintage_sunflower,partly,minimalist,subject_shape,Petal discs read as a flower but the leaves are a slab; a designer would draw petals as a ring.
+waterfall_photo,partly,nouveau,composition,The fall is cut off at the edge so the landscape reads better than the waterfall; recrop to centre it.
+woodcut_heron,fails,japanese,source_quality,A pale egret on pale paper loses its shape; a designer would outline the body and wing first.
+woodcut_wave,works,nouveau,subject_shape,Large flat woodcut shapes carry the great wave; Minimalist and Japanese lose it by cropping and recolouring.
+hawk_flat,works,japanese,subject_shape,A solid silhouette with a clear beak is ideal; the black on cream with a red sun is already finished.
+moose_vintage,works,minimalist,subject_shape,Frontal moose silhouette reads with only antler paddles; a designer would enlarge it on the Japanese plate.
+flowers_flat,partly,minimalist,subject_shape,Petals become polka-dot ovals; a designer would draw petal wedges around a centre and keep the stems as bands.

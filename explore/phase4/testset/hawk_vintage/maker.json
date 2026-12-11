@@ -1,0 +1,53 @@
+{
+ "box": [
+  99,
+  114,
+  735,
+  945
+ ],
+ "label": "hawk",
+ "clicks": [
+  {
+   "name": "eye_upper",
+   "xy": [
+    561,
+    330
+   ]
+  },
+  {
+   "name": "beak_upper",
+   "xy": [
+    599,
+    364
+   ]
+  },
+  {
+   "name": "tail_upper",
+   "xy": [
+    111,
+    134
+   ]
+  },
+  {
+   "name": "eye_lower",
+   "xy": [
+    379,
+    615
+   ]
+  },
+  {
+   "name": "beak_lower",
+   "xy": [
+    340,
+    615
+   ]
+  },
+  {
+   "name": "tail_lower",
+   "xy": [
+    629,
+    933
+   ]
+  }
+ ]
+}

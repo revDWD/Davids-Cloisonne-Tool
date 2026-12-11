@@ -1,0 +1,1298 @@
+[
+ {
+  "id": "owl_photo",
+  "kind": "animal",
+  "family": "owl",
+  "label": "owl",
+  "maker_inputs_used": {
+   "box": [
+    528,
+    68,
+    1128,
+    746
+   ],
+   "label": "owl",
+   "clicks_used_for_segmentation": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "tail_tip",
+    "foot_l",
+    "foot_r"
+   ],
+   "clicks_all": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "tail_tip",
+    "foot_l",
+    "foot_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.98,
+   "mask_area_frac_of_picture": 0.212,
+   "mask_frac_of_box": 0.475
+  },
+  "part_of_picture_covered": 0.212,
+  "quality": "good",
+  "quality_reason": "clean mask; three-quarter barn owl reads as an owl; the face disc is the frontal template, only roughly aligned with the turned head",
+  "family_rule_misfit": "frontal template assumes both eyes on a horizontal-ish line and a disc inside the body; three-quarter views (owl_photo, owl_vintage) misalign the disc",
+  "notes": [],
+  "curves": {
+   "minimalist": 7,
+   "japanese": 9,
+   "nouveau": 13
+  },
+  "beziers": {
+   "minimalist": 120,
+   "japanese": 209,
+   "nouveau": 272
+  },
+  "free_ends": {
+   "minimalist": 1,
+   "japanese": 3,
+   "nouveau": 3
+  },
+  "timings_s": {
+   "segmentation": 9.0,
+   "design_three_styles": 0.9
+  }
+ },
+ {
+  "id": "owl_photo_2",
+  "kind": "animal",
+  "family": "owl",
+  "label": "owl",
+  "maker_inputs_used": {
+   "box": [
+    312,
+    204,
+    864,
+    1200
+   ],
+   "label": "owl",
+   "clicks_used_for_segmentation": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "ear_tip_l",
+    "ear_tip_r"
+   ],
+   "clicks_all": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "ear_tip_l",
+    "ear_tip_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.939,
+   "mask_area_frac_of_picture": 0.285,
+   "mask_frac_of_box": 0.744
+  },
+  "part_of_picture_covered": 0.285,
+  "quality": "weak",
+  "quality_reason": "camouflaged owl: mask merges the second bird behind the ear tufts and the twigs, ear tufts are mangled; face and chest rules fine",
+  "family_rule_misfit": "frontal template assumes both eyes on a horizontal-ish line and a disc inside the body; three-quarter views (owl_photo, owl_vintage) misalign the disc",
+  "notes": [],
+  "curves": {
+   "minimalist": 7,
+   "japanese": 9,
+   "nouveau": 13
+  },
+  "beziers": {
+   "minimalist": 134,
+   "japanese": 258,
+   "nouveau": 301
+  },
+  "free_ends": {
+   "minimalist": 2,
+   "japanese": 2,
+   "nouveau": 5
+  },
+  "timings_s": {
+   "segmentation": 7.1,
+   "design_three_styles": 1.1
+  }
+ },
+ {
+  "id": "eagle_photo",
+  "kind": "animal",
+  "family": "raptor",
+  "label": "eagle",
+  "maker_inputs_used": {
+   "box": [
+    96,
+    88,
+    1328,
+    757
+   ],
+   "label": "eagle",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "wing_tip_near",
+    "wing_tip_far"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "wing_tip_near",
+    "wing_tip_far"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.981,
+   "mask_area_frac_of_picture": 0.173,
+   "mask_frac_of_box": 0.304
+  },
+  "part_of_picture_covered": 0.173,
+  "quality": "weak",
+  "quality_reason": "flying: wing bands work, but the head is lost by the mask and the eye click sits off the head",
+  "family_rule_misfit": "perched wing cell needs a tail click or a clear body axis; flying raptors use chord bands instead, which do not describe feather structure",
+  "notes": [],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 6,
+   "nouveau": 11
+  },
+  "beziers": {
+   "minimalist": 51,
+   "japanese": 94,
+   "nouveau": 139
+  },
+  "free_ends": {
+   "minimalist": 3,
+   "japanese": 5,
+   "nouveau": 10
+  },
+  "timings_s": {
+   "segmentation": 7.7,
+   "design_three_styles": 0.8
+  }
+ },
+ {
+  "id": "heron_photo",
+  "kind": "animal",
+  "family": "wader",
+  "label": "heron",
+  "maker_inputs_used": {
+   "box": [
+    303,
+    300,
+    793,
+    900
+   ],
+   "label": "heron",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.966,
+   "mask_area_frac_of_picture": 0.085,
+   "mask_frac_of_box": 0.405
+  },
+  "part_of_picture_covered": 0.085,
+  "quality": "weak",
+  "quality_reason": "mask lacks the crown (dark crest band), eye click was 30 px off the head; reads as a heron body with a long beak, crest plume floats",
+  "family_rule_misfit": "dagger-beak closing assumes a thin beak; open-mouth beaks leave a wedge. Crest plumes are a fixed shape (horns). Bent or flying herons have no wing-cell axis",
+  "notes": [
+   "eye click eye moved 29 px inside the mask",
+   "dropped crossing gape",
+   "dropped crossing wing_covert"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 7,
+   "nouveau": 7
+  },
+  "beziers": {
+   "minimalist": 53,
+   "japanese": 95,
+   "nouveau": 138
+  },
+  "free_ends": {
+   "minimalist": 4,
+   "japanese": 8,
+   "nouveau": 1
+  },
+  "timings_s": {
+   "segmentation": 7.0,
+   "design_three_styles": 1.1
+  }
+ },
+ {
+  "id": "heron_photo_2",
+  "kind": "animal",
+  "family": "wader",
+  "label": "heron",
+  "maker_inputs_used": {
+   "box": [
+    240,
+    136,
+    1032,
+    768
+   ],
+   "label": "heron",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "foot_tip",
+    "wing_tip_near",
+    "wing_tip_far"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "foot_tip",
+    "wing_tip_near",
+    "wing_tip_far"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.95,
+   "mask_area_frac_of_picture": 0.205,
+   "mask_frac_of_box": 0.405
+  },
+  "part_of_picture_covered": 0.205,
+  "quality": "weak",
+  "quality_reason": "flying heron: both wings and the S-neck are lost in the smoothing; head is a nub; wing bands work",
+  "family_rule_misfit": "dagger-beak closing assumes a thin beak; open-mouth beaks leave a wedge. Crest plumes are a fixed shape (horns). Bent or flying herons have no wing-cell axis",
+  "notes": [
+   "eye click eye moved 19 px inside the mask",
+   "dropped crossing gape",
+   "dropped crossing feather_band",
+   "dropped crossing feather_band"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 9,
+   "nouveau": 8
+  },
+  "beziers": {
+   "minimalist": 57,
+   "japanese": 103,
+   "nouveau": 140
+  },
+  "free_ends": {
+   "minimalist": 3,
+   "japanese": 6,
+   "nouveau": 5
+  },
+  "timings_s": {
+   "segmentation": 6.9,
+   "design_three_styles": 0.7
+  }
+ },
+ {
+  "id": "hawk_photo",
+  "kind": "animal",
+  "family": "raptor",
+  "label": "hawk",
+  "maker_inputs_used": {
+   "box": [
+    458,
+    168,
+    854,
+    1032
+   ],
+   "label": "hawk",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.971,
+   "mask_area_frac_of_picture": 0.152,
+   "mask_frac_of_box": 0.56
+  },
+  "part_of_picture_covered": 0.152,
+  "quality": "weak",
+  "quality_reason": "mask good; reads as a raptor; head is small and the beak is partly clipped by the smoothing",
+  "family_rule_misfit": "perched wing cell needs a tail click or a clear body axis; flying raptors use chord bands instead, which do not describe feather structure",
+  "notes": [
+   "dropped crossing gape",
+   "dropped crossing brow",
+   "dropped crossing wing_covert",
+   "dropped crossing cut"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 7,
+   "nouveau": 7
+  },
+  "beziers": {
+   "minimalist": 62,
+   "japanese": 110,
+   "nouveau": 124
+  },
+  "free_ends": {
+   "minimalist": 3,
+   "japanese": 7,
+   "nouveau": 3
+  },
+  "timings_s": {
+   "segmentation": 6.8,
+   "design_three_styles": 0.9
+  }
+ },
+ {
+  "id": "owl_vintage",
+  "kind": "animal",
+  "family": "owl",
+  "label": "owl",
+  "maker_inputs_used": {
+   "box": [
+    132,
+    140,
+    502,
+    881
+   ],
+   "label": "owl",
+   "clicks_used_for_segmentation": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "tail_tip",
+    "foot_l",
+    "foot_r"
+   ],
+   "clicks_all": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "tail_tip",
+    "foot_l",
+    "foot_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.977,
+   "mask_area_frac_of_picture": 0.269,
+   "mask_frac_of_box": 0.63
+  },
+  "part_of_picture_covered": 0.269,
+  "quality": "weak",
+  "quality_reason": "mask ok but three-quarter head: eyes sit near the outline, rings shrunk, disc and beak overlap the right eye",
+  "family_rule_misfit": "frontal template assumes both eyes on a horizontal-ish line and a disc inside the body; three-quarter views (owl_photo, owl_vintage) misalign the disc",
+  "notes": [],
+  "curves": {
+   "minimalist": 7,
+   "japanese": 9,
+   "nouveau": 13
+  },
+  "beziers": {
+   "minimalist": 105,
+   "japanese": 191,
+   "nouveau": 245
+  },
+  "free_ends": {
+   "minimalist": 2,
+   "japanese": 2,
+   "nouveau": 4
+  },
+  "timings_s": {
+   "segmentation": 6.5,
+   "design_three_styles": 0.6
+  }
+ },
+ {
+  "id": "eagle_vintage",
+  "kind": "animal",
+  "family": "raptor",
+  "label": "eagle",
+  "maker_inputs_used": {
+   "box": [
+    18,
+    32,
+    604,
+    988
+   ],
+   "label": "eagle",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "wing_tip",
+    "talon_l",
+    "talon_r"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "wing_tip",
+    "talon_l",
+    "talon_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.958,
+   "mask_area_frac_of_picture": 0.444,
+   "mask_frac_of_box": 0.529
+  },
+  "part_of_picture_covered": 0.444,
+  "quality": "weak",
+  "quality_reason": "mask includes the rock and the foliage tip at the right; head, beak and wing cell read as an eagle",
+  "family_rule_misfit": "perched wing cell needs a tail click or a clear body axis; flying raptors use chord bands instead, which do not describe feather structure",
+  "notes": [
+   "dropped crossing gape",
+   "dropped crossing wing_covert"
+  ],
+  "curves": {
+   "minimalist": 5,
+   "japanese": 8,
+   "nouveau": 9
+  },
+  "beziers": {
+   "minimalist": 62,
+   "japanese": 100,
+   "nouveau": 130
+  },
+  "free_ends": {
+   "minimalist": 5,
+   "japanese": 7,
+   "nouveau": 7
+  },
+  "timings_s": {
+   "segmentation": 7.0,
+   "design_three_styles": 0.9
+  }
+ },
+ {
+  "id": "heron_vintage",
+  "kind": "animal",
+  "family": "wader",
+  "label": "heron",
+  "maker_inputs_used": {
+   "box": [
+    276,
+    12,
+    737,
+    580
+   ],
+   "label": "heron",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.893,
+   "mask_area_frac_of_picture": 0.214,
+   "mask_frac_of_box": 0.554
+  },
+  "part_of_picture_covered": 0.214,
+  "quality": "failed",
+  "quality_reason": "bird bends head-down into the reeds: mask is a blob with the neck cut, no usable axis for the wing rule",
+  "family_rule_misfit": "dagger-beak closing assumes a thin beak; open-mouth beaks leave a wedge. Crest plumes are a fixed shape (horns). Bent or flying herons have no wing-cell axis",
+  "notes": [
+   "eye click eye moved 40 px inside the mask"
+  ],
+  "curves": {
+   "minimalist": 3,
+   "japanese": 6,
+   "nouveau": 8
+  },
+  "beziers": {
+   "minimalist": 51,
+   "japanese": 101,
+   "nouveau": 135
+  },
+  "free_ends": {
+   "minimalist": 0,
+   "japanese": 3,
+   "nouveau": 4
+  },
+  "timings_s": {
+   "segmentation": 6.1,
+   "design_three_styles": 0.7
+  }
+ },
+ {
+  "id": "hawk_vintage",
+  "kind": "animal",
+  "family": "raptor",
+  "label": "hawk",
+  "maker_inputs_used": {
+   "box": [
+    99,
+    114,
+    735,
+    945
+   ],
+   "label": "hawk",
+   "clicks_used_for_segmentation": [
+    "eye_upper",
+    "beak_upper",
+    "tail_upper",
+    "eye_lower",
+    "beak_lower",
+    "tail_lower"
+   ],
+   "clicks_all": [
+    "eye_upper",
+    "beak_upper",
+    "tail_upper",
+    "eye_lower",
+    "beak_lower",
+    "tail_lower"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.945,
+   "mask_area_frac_of_picture": 0.283,
+   "mask_frac_of_box": 0.448
+  },
+  "part_of_picture_covered": 0.283,
+  "quality": "failed",
+  "quality_reason": "two hawks on one branch: the mask merges both birds with the branch and foliage",
+  "family_rule_misfit": "perched wing cell needs a tail click or a clear body axis; flying raptors use chord bands instead, which do not describe feather structure",
+  "notes": [
+   "dropped crossing gape",
+   "dropped crossing brow",
+   "dropped crossing wing_covert",
+   "dropped crossing gape",
+   "dropped crossing brow",
+   "dropped crossing wing_covert"
+  ],
+  "curves": {
+   "minimalist": 8,
+   "japanese": 13,
+   "nouveau": 15
+  },
+  "beziers": {
+   "minimalist": 153,
+   "japanese": 284,
+   "nouveau": 370
+  },
+  "free_ends": {
+   "minimalist": 6,
+   "japanese": 11,
+   "nouveau": 9
+  },
+  "timings_s": {
+   "segmentation": 5.8,
+   "design_three_styles": 1.4
+  }
+ },
+ {
+  "id": "heron_flat",
+  "kind": "animal",
+  "family": "wader",
+  "label": "heron",
+  "maker_inputs_used": {
+   "box": [
+    56,
+    33,
+    483,
+    566
+   ],
+   "label": "heron",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot_l",
+    "foot_r"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot_l",
+    "foot_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.974,
+   "mask_area_frac_of_picture": 0.165,
+   "mask_frac_of_box": 0.261
+  },
+  "part_of_picture_covered": 0.165,
+  "quality": "weak",
+  "quality_reason": "clean mask and wading-bird rules ran, but the open-beak closing leaves a wedge notch and the crest plumes read as horns (same as phase 3)",
+  "family_rule_misfit": "dagger-beak closing assumes a thin beak; open-mouth beaks leave a wedge. Crest plumes are a fixed shape (horns). Bent or flying herons have no wing-cell axis",
+  "notes": [
+   "eye click eye moved 17 px inside the mask",
+   "dropped crossing wing_covert"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 7,
+   "nouveau": 9
+  },
+  "beziers": {
+   "minimalist": 67,
+   "japanese": 115,
+   "nouveau": 161
+  },
+  "free_ends": {
+   "minimalist": 3,
+   "japanese": 7,
+   "nouveau": 6
+  },
+  "timings_s": {
+   "segmentation": 3.6,
+   "design_three_styles": 0.7
+  }
+ },
+ {
+  "id": "ink_heron",
+  "kind": "animal",
+  "family": "wader",
+  "label": "heron",
+  "maker_inputs_used": {
+   "box": [
+    228,
+    77,
+    1078,
+    695
+   ],
+   "label": "heron",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "foot"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "foot"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.955,
+   "mask_area_frac_of_picture": 0.205,
+   "mask_frac_of_box": 0.334
+  },
+  "part_of_picture_covered": 0.205,
+  "quality": "failed",
+  "quality_reason": "faint wash ink: SAM returned the paper blotches, no bird shape",
+  "family_rule_misfit": "dagger-beak closing assumes a thin beak; open-mouth beaks leave a wedge. Crest plumes are a fixed shape (horns). Bent or flying herons have no wing-cell axis",
+  "notes": [
+   "eye click eye moved 10 px inside the mask",
+   "dropped crossing gape",
+   "dropped crossing wing_covert"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 7,
+   "nouveau": 8
+  },
+  "beziers": {
+   "minimalist": 82,
+   "japanese": 145,
+   "nouveau": 179
+  },
+  "free_ends": {
+   "minimalist": 2,
+   "japanese": 5,
+   "nouveau": 5
+  },
+  "timings_s": {
+   "segmentation": 1.6,
+   "design_three_styles": 1.0
+  }
+ },
+ {
+  "id": "woodcut_heron",
+  "kind": "animal",
+  "family": "wader",
+  "label": "heron",
+  "maker_inputs_used": {
+   "box": [
+    118,
+    492,
+    380,
+    840
+   ],
+   "label": "heron",
+   "clicks_used_for_segmentation": [
+    "beak_tip",
+    "eye"
+   ],
+   "clicks_all": [
+    "beak_tip",
+    "eye",
+    "reed_top"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.789,
+   "mask_area_frac_of_picture": 0.052,
+   "mask_frac_of_box": 0.298
+  },
+  "part_of_picture_covered": 0.052,
+  "quality": "failed",
+  "quality_reason": "white heron on pale ground in blue reeds: mask covers only part of the bird; plumes and beak rules land on the wrong shape",
+  "family_rule_misfit": "dagger-beak closing assumes a thin beak; open-mouth beaks leave a wedge. Crest plumes are a fixed shape (horns). Bent or flying herons have no wing-cell axis",
+  "notes": [
+   "eye click eye moved 25 px inside the mask"
+  ],
+  "curves": {
+   "minimalist": 3,
+   "japanese": 6,
+   "nouveau": 8
+  },
+  "beziers": {
+   "minimalist": 76,
+   "japanese": 141,
+   "nouveau": 213
+  },
+  "free_ends": {
+   "minimalist": 1,
+   "japanese": 4,
+   "nouveau": 3
+  },
+  "timings_s": {
+   "segmentation": 1.4,
+   "design_three_styles": 0.7
+  }
+ },
+ {
+  "id": "woodcut_wren",
+  "kind": "animal",
+  "family": "songbird",
+  "label": "wren",
+  "maker_inputs_used": {
+   "box": [
+    153,
+    180,
+    331,
+    384
+   ],
+   "label": "wren",
+   "clicks_used_for_segmentation": [
+    "beak_tip",
+    "eye",
+    "tail_tip"
+   ],
+   "clicks_all": [
+    "beak_tip",
+    "eye",
+    "tail_tip",
+    "flower_1",
+    "flower_2"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.945,
+   "mask_area_frac_of_picture": 0.022,
+   "mask_frac_of_box": 0.298
+  },
+  "part_of_picture_covered": 0.022,
+  "quality": "weak",
+  "quality_reason": "tiny subject, mask ok-ish but the bird is cropped from its flowers; head and tail read, body does not",
+  "family_rule_misfit": "tiny birds on branches: mask leaks into branches and leaves; the wing cell is the only interior rule",
+  "notes": [
+   "dropped crossing gape"
+  ],
+  "curves": {
+   "minimalist": 3,
+   "japanese": 4,
+   "nouveau": 6
+  },
+  "beziers": {
+   "minimalist": 33,
+   "japanese": 65,
+   "nouveau": 101
+  },
+  "free_ends": {
+   "minimalist": 1,
+   "japanese": 1,
+   "nouveau": 0
+  },
+  "timings_s": {
+   "segmentation": 1.4,
+   "design_three_styles": 0.4
+  }
+ },
+ {
+  "id": "vintage_goshawk",
+  "kind": "animal",
+  "family": "raptor",
+  "label": "goshawk",
+  "maker_inputs_used": {
+   "box": [
+    60,
+    114,
+    748,
+    1058
+   ],
+   "label": "goshawk",
+   "clicks_used_for_segmentation": [
+    "eye_top",
+    "beak_top",
+    "tail_top",
+    "eye_left",
+    "eye_right",
+    "foot_top"
+   ],
+   "clicks_all": [
+    "eye_top",
+    "beak_top",
+    "tail_top",
+    "eye_left",
+    "eye_right",
+    "foot_top"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.896,
+   "mask_area_frac_of_picture": 0.383,
+   "mask_frac_of_box": 0.531
+  },
+  "part_of_picture_covered": 0.383,
+  "quality": "failed",
+  "quality_reason": "three birds, one perch, hand-coloured plate: mask merges birds and ground; two of the birds have no beak click",
+  "family_rule_misfit": "perched wing cell needs a tail click or a clear body axis; flying raptors use chord bands instead, which do not describe feather structure",
+  "notes": [
+   "beak not clicked: assumed outward from body centre",
+   "beak not clicked: assumed outward from body centre",
+   "eye click eye_left moved 3 px inside the mask",
+   "dropped crossing gape",
+   "dropped crossing brow",
+   "dropped crossing wing_covert",
+   "dropped crossing gape",
+   "dropped crossing brow"
+  ],
+  "curves": {
+   "minimalist": 9,
+   "japanese": 16,
+   "nouveau": 19
+  },
+  "beziers": {
+   "minimalist": 146,
+   "japanese": 252,
+   "nouveau": 367
+  },
+  "free_ends": {
+   "minimalist": 4,
+   "japanese": 9,
+   "nouveau": 11
+  },
+  "timings_s": {
+   "segmentation": 1.5,
+   "design_three_styles": 1.8
+  }
+ },
+ {
+  "id": "vintage_cardinal",
+  "kind": "animal",
+  "family": "songbird",
+  "label": "cardinal",
+  "maker_inputs_used": {
+   "box": [
+    31,
+    116,
+    595,
+    872
+   ],
+   "label": "cardinal",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "crest_tip",
+    "tail_tip"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "crest_tip",
+    "tail_tip",
+    "flower_1"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.846,
+   "mask_area_frac_of_picture": 0.238,
+   "mask_frac_of_box": 0.42
+  },
+  "part_of_picture_covered": 0.238,
+  "quality": "failed",
+  "quality_reason": "bird is well drawn but the mask includes the flowers and branch; crest and tail are fine, body is lost in leaves",
+  "family_rule_misfit": "tiny birds on branches: mask leaks into branches and leaves; the wing cell is the only interior rule",
+  "notes": [
+   "dropped crossing gape",
+   "dropped crossing wing_covert",
+   "dropped crossing cut",
+   "dropped crossing cut"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 8,
+   "nouveau": 7
+  },
+  "beziers": {
+   "minimalist": 97,
+   "japanese": 167,
+   "nouveau": 204
+  },
+  "free_ends": {
+   "minimalist": 2,
+   "japanese": 4,
+   "nouveau": 2
+  },
+  "timings_s": {
+   "segmentation": 1.4,
+   "design_three_styles": 0.8
+  }
+ },
+ {
+  "id": "owl_flat",
+  "kind": "animal",
+  "family": "owl",
+  "label": "owl",
+  "maker_inputs_used": {
+   "box": [
+    236,
+    20,
+    788,
+    881
+   ],
+   "label": "owl",
+   "clicks_used_for_segmentation": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "ear_tip_l",
+    "ear_tip_r",
+    "foot_l",
+    "foot_r"
+   ],
+   "clicks_all": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "ear_tip_l",
+    "ear_tip_r",
+    "foot_l",
+    "foot_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.959,
+   "mask_area_frac_of_picture": 0.306,
+   "mask_frac_of_box": 0.671
+  },
+  "part_of_picture_covered": 0.306,
+  "quality": "good",
+  "quality_reason": "clean mask; frontal owl template (two ringed eyes, kite beak, chest scallops) reads as an owl in all three styles",
+  "family_rule_misfit": "frontal template assumes both eyes on a horizontal-ish line and a disc inside the body; three-quarter views (owl_photo, owl_vintage) misalign the disc",
+  "notes": [],
+  "curves": {
+   "minimalist": 7,
+   "japanese": 9,
+   "nouveau": 13
+  },
+  "beziers": {
+   "minimalist": 128,
+   "japanese": 246,
+   "nouveau": 271
+  },
+  "free_ends": {
+   "minimalist": 2,
+   "japanese": 4,
+   "nouveau": 5
+  },
+  "timings_s": {
+   "segmentation": 1.6,
+   "design_three_styles": 0.9
+  }
+ },
+ {
+  "id": "eagle_flat",
+  "kind": "animal",
+  "family": "raptor",
+  "label": "eagle",
+  "maker_inputs_used": {
+   "box": [
+    0,
+    31,
+    1024,
+    1004
+   ],
+   "label": "eagle",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "wing_tip_l",
+    "wing_tip_r",
+    "talon_l",
+    "talon_r"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "wing_tip_l",
+    "wing_tip_r",
+    "talon_l",
+    "talon_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks+background negatives (6)",
+   "sam_score": 0.953,
+   "mask_area_frac_of_picture": 0.451,
+   "mask_frac_of_box": 0.475
+  },
+  "part_of_picture_covered": 0.451,
+  "quality": "weak",
+  "quality_reason": "mask recovered with background negatives but is lopsided (head merged into the wings); spread-wing bands drawn",
+  "family_rule_misfit": "perched wing cell needs a tail click or a clear body axis; flying raptors use chord bands instead, which do not describe feather structure",
+  "notes": [
+   "dropped crossing gape"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 7,
+   "nouveau": 7
+  },
+  "beziers": {
+   "minimalist": 60,
+   "japanese": 103,
+   "nouveau": 154
+  },
+  "free_ends": {
+   "minimalist": 4,
+   "japanese": 4,
+   "nouveau": 2
+  },
+  "timings_s": {
+   "segmentation": 3.3,
+   "design_three_styles": 0.6
+  }
+ },
+ {
+  "id": "hawk_flat",
+  "kind": "animal",
+  "family": "raptor",
+  "label": "hawk",
+  "maker_inputs_used": {
+   "box": [
+    369,
+    51,
+    1024,
+    881
+   ],
+   "label": "hawk",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "foot_l",
+    "foot_r"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "foot_l",
+    "foot_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.956,
+   "mask_area_frac_of_picture": 0.307,
+   "mask_frac_of_box": 0.596
+  },
+  "part_of_picture_covered": 0.307,
+  "quality": "good",
+  "quality_reason": "clean mask; hooked beak, brow and wing cell read as a perched raptor; silhouette base carries a bit of the branch",
+  "family_rule_misfit": "perched wing cell needs a tail click or a clear body axis; flying raptors use chord bands instead, which do not describe feather structure",
+  "notes": [
+   "dropped crossing gape",
+   "dropped crossing wing_covert"
+  ],
+  "curves": {
+   "minimalist": 5,
+   "japanese": 8,
+   "nouveau": 9
+  },
+  "beziers": {
+   "minimalist": 59,
+   "japanese": 108,
+   "nouveau": 122
+  },
+  "free_ends": {
+   "minimalist": 5,
+   "japanese": 9,
+   "nouveau": 3
+  },
+  "timings_s": {
+   "segmentation": 1.5,
+   "design_three_styles": 1.0
+  }
+ },
+ {
+  "id": "illus_owl_nouveau",
+  "kind": "animal",
+  "family": "owl",
+  "label": "owl",
+  "maker_inputs_used": {
+   "box": [
+    205,
+    123,
+    819,
+    973
+   ],
+   "label": "owl",
+   "clicks_used_for_segmentation": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "foot_l",
+    "foot_r"
+   ],
+   "clicks_all": [
+    "eye_l",
+    "eye_r",
+    "beak",
+    "foot_l",
+    "foot_r"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.89,
+   "mask_area_frac_of_picture": 0.343,
+   "mask_frac_of_box": 0.726
+  },
+  "part_of_picture_covered": 0.343,
+  "quality": "failed",
+  "quality_reason": "dense decorative owl in a floral border: mask leaks into the ornament, silhouette ragged; face rules still run",
+  "family_rule_misfit": "frontal template assumes both eyes on a horizontal-ish line and a disc inside the body; three-quarter views (owl_photo, owl_vintage) misalign the disc",
+  "notes": [],
+  "curves": {
+   "minimalist": 7,
+   "japanese": 9,
+   "nouveau": 14
+  },
+  "beziers": {
+   "minimalist": 147,
+   "japanese": 282,
+   "nouveau": 390
+  },
+  "free_ends": {
+   "minimalist": 1,
+   "japanese": 1,
+   "nouveau": 4
+  },
+  "timings_s": {
+   "segmentation": 1.5,
+   "design_three_styles": 1.0
+  }
+ },
+ {
+  "id": "illus_songbird_midcentury",
+  "kind": "animal",
+  "family": "songbird",
+  "label": "songbird",
+  "maker_inputs_used": {
+   "box": [
+    51,
+    287,
+    840,
+    717
+   ],
+   "label": "songbird",
+   "clicks_used_for_segmentation": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ],
+   "clicks_all": [
+    "eye",
+    "beak_tip",
+    "tail_tip",
+    "foot"
+   ]
+  },
+  "segmentation": {
+   "route": "box+clicks",
+   "sam_score": 0.927,
+   "mask_area_frac_of_picture": 0.21,
+   "mask_frac_of_box": 0.65
+  },
+  "part_of_picture_covered": 0.21,
+  "quality": "failed",
+  "quality_reason": "low-contrast brown bird on cream among oak leaves: mask leaks into the leaves on the left; head and wing rule are right",
+  "family_rule_misfit": "tiny birds on branches: mask leaks into branches and leaves; the wing cell is the only interior rule",
+  "notes": [
+   "dropped crossing gape",
+   "dropped crossing wing_covert",
+   "dropped crossing cut",
+   "dropped crossing cut"
+  ],
+  "curves": {
+   "minimalist": 4,
+   "japanese": 6,
+   "nouveau": 8
+  },
+  "beziers": {
+   "minimalist": 72,
+   "japanese": 125,
+   "nouveau": 149
+  },
+  "free_ends": {
+   "minimalist": 4,
+   "japanese": 6,
+   "nouveau": 2
+  },
+  "timings_s": {
+   "segmentation": 2.9,
+   "design_three_styles": 0.9
+  }
+ }
+]

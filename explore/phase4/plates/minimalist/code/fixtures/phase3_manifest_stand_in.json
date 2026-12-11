@@ -1,0 +1,6 @@
+[
+ {"id":"leopard","group":"wildlife","category":"leopard","kind":"animal","family":"felid","label":"leopard","medium":"painting","habitat":"savanna","attributes":{"pose":"lying"},"source":"STAND-IN for the phase 4 manifest (attributes judged by the code author from phase 3 notes), not a test-set entry"},
+ {"id":"squirrel","group":"wildlife","category":"squirrel","kind":"animal","family":"rodent","label":"squirrel","medium":"photo","habitat":"forest","attributes":{"pose":"perched"},"source":"STAND-IN, see above"},
+ {"id":"heron","group":"wildlife","category":"heron","kind":"animal","family":"wader","label":"heron","medium":"flat_illustration","habitat":"wetland","attributes":{"pose":"profile"},"source":"STAND-IN, see above"},
+ {"id":"fox","group":"wildlife","category":"fox","kind":"animal","family":"canid","label":"fox","medium":"flat_illustration","habitat":"prairie","attributes":{"pose":"three_quarter"},"source":"STAND-IN, see above"}
+]

@@ -1,0 +1,30 @@
+{"best":[
+["eagle_vintage","japanese","Appeal 5, recog 5: dark eagle against pale hills and red sun; a small vintage card rescued by composition (build band warn)"],
+["woodcut_wave","nouveau","Appeal 5, recog 5: flat wave shapes inside a Nouveau window; reads unmistakably as the great wave"],
+["hawk_flat","japanese","Appeal 4.5 averaged over four reviewers, the anchor picture; bold black hawk with brow line and red sun"],
+["owl_flat","japanese","Appeal 4, recog 5, designed 5: confident woodblock owl, face disc and scalloped wing"],
+["owl_flat","nouveau","Appeal 4, recog 5: ringed eyes in an arched window; the Nouveau frame at its best on a good subject"],
+["deer_photo","nouveau","Appeal 4: the best result from a real photograph; antlers and legs read as a whitetail in a roundel"],
+["leaves_flat","nouveau","Appeal 4: veined maple in an arched frame; a plant that works"],
+["leaves_flat","minimalist","Appeal 4, designed 5, 2 wires: the strongest Minimalist result, one confident cell"],
+["mountain_painting","japanese","Appeal 4, designed 5, build pass: lavender ridges and sun; the typical landscape success"],
+["elk_photo","minimalist","Appeal 4, build pass: running elk silhouette with swept antlers; Minimalist working on a strong gesture"],
+["squirrel_photo","japanese","Appeal 4, subject rated good: the only rodent; clear subject with tree and branch"],
+["heron_photo_2","japanese","Appeal 4, build pass: a flying bird from a hard photo reads as a heron against a red sun"]
+],
+"failures":[
+["bear_photo_2","minimalist","Appeal 1: a frontal, foreshortened bear collapses to an egg with one eye; pose plus segmentation, no style can fix it"],
+["wolf_vintage","japanese","Appeal 2: pleasant sun and hills around an unreadable blob; shows that setting cannot rescue a failed subject (pale animal on pale scene, mask was background)"],
+["vintage_goshawk","minimalist","Appeal 1: three hand-coloured birds on one perch merge into a grey tangle; 0 of 10 multi-subject pictures work"],
+["ink_heron","nouveau","Appeal 2: a competent frame around an unreadable ragged outline; faint ink wash gave the segmenter nothing"],
+["illus_songbird_midcentury","minimalist","Appeal 2: reads as a seal or slug; low-contrast bird among oak leaves, mask leaked into foliage; wrong species read"],
+["trees_botanical","minimalist","Appeal 1: a green blob on a green strip; the generic tree rule produced one blob (tree and branch families fail 5 of 7)"],
+["branches_flat","nouveau","Appeal 3 but unbuildable: a wallpaper pattern treated as one subject, 287 wires; a pattern is not a subject"],
+["deer_vintage","japanese","Appeal 2: reads as a dog with a twig in its head; cropped head and antlers from a small upscaled card"]
+],
+"style_mattered":[
+["woodcut_wave","Nouveau 5 versus Japanese 3 and Minimalist 3: the arched window gave the wave a frame to push against, while the Japanese sun cropped it"],
+["owl_photo_2","Japanese 4 versus Nouveau 3 and Minimalist 2: Minimalist dropped the face disc so the owl read as a cat or ghost; Japanese kept it"],
+["forest_painting","Japanese 4 and Nouveau 4 versus Minimalist 2: Minimalist reduced the trunks to flat panels and a stripe, so the scene vanished"],
+["trees_photo","Minimalist 4 versus Japanese 3 and Nouveau 3: stacked triangles are a conifer, and the decoration of the other styles only diluted it"]
+]}

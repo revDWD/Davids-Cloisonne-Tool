@@ -1,0 +1,21 @@
+id,verdict,best_style,decided_by,note
+bear_photo,partly,nouveau,subject_shape,The bear silhouette is the weak link; a designer would redraw the head and shoulders by hand.
+bear_vintage,partly,minimalist,subject_shape,A designer would fix the long snout that makes the bear read as an anteater.
+branches_photo,fails,none,source_quality,"A designer would pick a single twig with blossoms and draw it large, rather than trace feathery foliage."
+deer_painting,partly,nouveau,subject_shape,A designer would restore the antlers and give the stag a believable body outline.
+flowers_photo,fails,none,source_quality,A designer would take one or two poppies from the field and draw them as bold petals.
+hawk_vintage,partly,japanese,subject_shape,"A designer would choose one of the two hawks and draw it cleanly, ignoring the branch and moss."
+heron_photo,works,japanese,subject_shape,A designer would add legs and a straighter neck; the Japanese plate is already good.
+heron_photo_2,works,japanese,subject_shape,A designer would drop the ellipse and ghost moon in the minimalist plate and keep the flying bird.
+illus_songbird_midcentury,fails,none,source_quality,"A designer would isolate the songbird from the dense leaves, which merge with it in the trace."
+ink_landscape,partly,nouveau,source_quality,A designer would draw the pines and moon explicitly; the faint ink wash gave the system nothing to hold.
+leaves_flat,works,nouveau,subject_shape,A designer would keep the veins in all three; the nouveau plate is nearly there.
+leaves_photo,partly,nouveau,source_quality,A designer would redraw the oak leaf's lobes by hand; the wet glossy photo gave a blob.
+moose_photo,partly,nouveau,subject_shape,A designer would add antlers or choose a bull and clean the head and ear shapes.
+mountain_photo,works,japanese,style_fit,A designer would layer more ridges and add the hiker for scale; the layered Japanese plate is already pleasing.
+owl_flat,works,nouveau,subject_shape,A designer would put the face disc into the minimalist plate; the other two are ready to build.
+owl_photo,works,japanese,subject_shape,A designer would give the minimalist owl a facial disc to separate it from a generic bird.
+river_painting,works,japanese,style_fit,A designer would keep a sailboat or figure for narrative; the Japanese plate suits the subject.
+hawk_flat,works,japanese,subject_shape,A designer would add wing feather detail to the minimalist plate; the Japanese plate is confident.
+moose_vintage,works,minimalist,subject_shape,A designer would draw proper palmate antlers on every plate; the upright pose already carries the animal.
+flowers_flat,partly,minimalist,subject_shape,A designer would draw petals as flowing shapes instead of ovals so that the poppy is recognisable.

@@ -1,0 +1,241 @@
+code,panel,subject_guess,confidence,style_guess,rev,id,style,subj_score,style_ok
+P177,A,layered hills and sea landscape with sun,2,japanese,R1,mountain_photo,japanese,2,1
+P177,B,layered hills and sea landscape with sun,2,nouveau,R1,mountain_photo,nouveau,2,1
+P177,C,layered hills and sea landscape with sun,2,minimalist,R1,mountain_photo,minimalist,2,1
+P245,A,hawk or raptor perched on a branch,2,japanese,R1,hawk_vintage,japanese,2,1
+P245,B,hawk or raptor perched on a branch,2,nouveau,R1,hawk_vintage,nouveau,2,1
+P245,C,hawk or raptor perched on a branch,2,minimalist,R1,hawk_vintage,minimalist,2,1
+P278,A,a maple or plane tree leaf,3,japanese,R1,leaves_flat,japanese,2,1
+P278,B,a maple or plane tree leaf,3,nouveau,R1,leaves_flat,nouveau,2,1
+P278,C,a maple or plane tree leaf,3,minimalist,R1,leaves_flat,minimalist,2,1
+P310,A,a moose,3,minimalist,R1,moose_vintage,minimalist,2,1
+P310,B,a moose,3,japanese,R1,moose_vintage,japanese,2,1
+P310,C,a moose,3,nouveau,R1,moose_vintage,nouveau,2,1
+P317,A,a heron in flight,2,japanese,R1,heron_photo_2,japanese,2,1
+P317,B,a heron in flight,2,minimalist,R1,heron_photo_2,minimalist,2,1
+P317,C,a heron in flight,2,nouveau,R1,heron_photo_2,nouveau,2,1
+P396,A,a young moose or deer,2,nouveau,R1,moose_photo,nouveau,2,1
+P396,B,a young moose or deer,2,minimalist,R1,moose_photo,minimalist,2,1
+P396,C,a young moose or deer,2,japanese,R1,moose_photo,japanese,2,1
+P399,A,a broad leaf (grape or plane),2,nouveau,R1,leaves_photo,nouveau,2,1
+P399,B,a broad leaf (grape or plane),2,minimalist,R1,leaves_photo,minimalist,2,1
+P399,C,a broad leaf (grape or plane),2,japanese,R1,leaves_photo,japanese,2,1
+P406,A,an owl,3,nouveau,R1,owl_flat,nouveau,2,1
+P406,B,an owl,3,japanese,R1,owl_flat,japanese,2,1
+P406,C,an owl,3,minimalist,R1,owl_flat,minimalist,2,1
+P456,A,a branch with leaves and red flowers (camellia),2,japanese,R1,flowers_photo,japanese,2,1
+P456,B,a branch with leaves and red flowers (camellia),2,nouveau,R1,flowers_photo,nouveau,2,1
+P456,C,a branch with leaves and red flowers (camellia),2,minimalist,R1,flowers_photo,minimalist,2,1
+P511,A,a bear,3,minimalist,R1,bear_photo,minimalist,2,1
+P511,B,a bear,3,nouveau,R1,bear_photo,nouveau,2,1
+P511,C,a bear,3,japanese,R1,bear_photo,japanese,2,1
+P521,A,a small owl on a branch,2,nouveau,R1,owl_photo,nouveau,2,1
+P521,B,a small owl on a branch,2,minimalist,R1,owl_photo,minimalist,2,1
+P521,C,a small owl on a branch,2,japanese,R1,owl_photo,japanese,2,1
+P606,A,a running deer or moose,1,minimalist,R1,deer_painting,minimalist,2,1
+P606,B,a running deer or moose,1,japanese,R1,deer_painting,japanese,2,1
+P606,C,a running deer or moose,1,nouveau,R1,deer_painting,nouveau,2,1
+P730,A,leafy branch with small flowers at sunset,1,nouveau,R1,branches_photo,nouveau,2,1
+P730,B,leafy branch with small flowers at sunset,1,japanese,R1,branches_photo,japanese,2,1
+P730,C,leafy branch with small flowers at sunset,1,minimalist,R1,branches_photo,minimalist,2,1
+P757,A,a night heron,2,japanese,R1,heron_photo,japanese,2,1
+P757,B,a night heron,2,minimalist,R1,heron_photo,minimalist,2,1
+P757,C,a night heron,2,nouveau,R1,heron_photo,nouveau,2,1
+P826,A,a seal or otter,1,nouveau,R1,illus_songbird_midcentury,nouveau,0,1
+P826,B,a seal or otter,1,japanese,R1,illus_songbird_midcentury,japanese,0,1
+P826,C,a seal or otter,1,minimalist,R1,illus_songbird_midcentury,minimalist,0,1
+P854,A,a bear walking,2,nouveau,R1,bear_vintage,nouveau,2,1
+P854,B,a bear walking,2,japanese,R1,bear_vintage,japanese,2,1
+P854,C,a bear walking,2,minimalist,R1,bear_vintage,minimalist,2,1
+P861,A,a hillside or waterfall landscape,1,nouveau,R1,ink_landscape,nouveau,2,1
+P861,B,a hillside or waterfall landscape,1,japanese,R1,ink_landscape,japanese,2,1
+P861,C,a hillside or waterfall landscape,1,minimalist,R1,ink_landscape,minimalist,2,1
+P872,A,flowers (anemones) with leaves,2,nouveau,R1,flowers_flat,nouveau,2,1
+P872,B,flowers (anemones) with leaves,2,japanese,R1,flowers_flat,japanese,2,1
+P872,C,flowers (anemones) with leaves,2,minimalist,R1,flowers_flat,minimalist,2,1
+P898,A,a hawk or falcon perched,3,japanese,R1,hawk_flat,japanese,2,1
+P898,B,a hawk or falcon perched,3,minimalist,R1,hawk_flat,minimalist,2,1
+P898,C,a hawk or falcon perched,3,nouveau,R1,hawk_flat,nouveau,2,1
+P906,A,a lake among hills landscape,2,nouveau,R1,river_painting,nouveau,1,1
+P906,B,a lake among hills landscape,2,japanese,R1,river_painting,japanese,1,1
+P906,C,a lake among hills landscape,2,minimalist,R1,river_painting,minimalist,1,1
+P246,A,a squirrel running,3,minimalist,R2,squirrel_photo,minimalist,2,1
+P246,B,a squirrel running,3,nouveau,R2,squirrel_photo,nouveau,2,1
+P246,C,a squirrel by a tree,3,japanese,R2,squirrel_photo,japanese,2,1
+P250,A,a stag head with antlers,3,minimalist,R2,deer_photo_2,minimalist,2,1
+P250,B,a stag head with antlers,3,nouveau,R2,deer_photo_2,nouveau,2,1
+P250,C,a stag head with antlers,3,japanese,R2,deer_photo_2,japanese,2,1
+P265,A,gourds or pumpkins with leaves and vine,2,japanese,R2,branches_botanical,japanese,1,1
+P265,B,gourds or pumpkins with leaves,2,minimalist,R2,branches_botanical,minimalist,1,1
+P265,C,gourds or pumpkins with leaves and vine,2,nouveau,R2,branches_botanical,nouveau,1,1
+P310,A,a moose,3,minimalist,R2,moose_vintage,minimalist,2,1
+P310,B,a moose,3,japanese,R2,moose_vintage,japanese,2,1
+P310,C,a moose,3,nouveau,R2,moose_vintage,nouveau,2,1
+P320,A,an unidentifiable animal or bird,1,japanese,R2,wolf_vintage,japanese,0,1
+P320,B,an unidentifiable animal or bird,1,minimalist,R2,wolf_vintage,minimalist,0,1
+P320,C,an unidentifiable animal or bird,1,nouveau,R2,wolf_vintage,nouveau,0,1
+P398,A,a fox or small carnivore walking,2,japanese,R2,fox_photo,japanese,2,1
+P398,B,a fox or small carnivore walking,2,nouveau,R2,fox_photo,nouveau,2,1
+P398,C,a fox or small carnivore walking,2,minimalist,R2,fox_photo,minimalist,2,1
+P440,A,a deer with antlers standing,3,minimalist,R2,deer_flat,minimalist,2,1
+P440,B,a deer with antlers standing,3,nouveau,R2,deer_flat,nouveau,2,1
+P440,C,a deer with antlers standing,3,japanese,R2,deer_flat,japanese,2,1
+P491,A,a wren perched on a branch,3,minimalist,R2,woodcut_wren,minimalist,2,1
+P491,B,a wren perched on a branch,3,japanese,R2,woodcut_wren,japanese,2,1
+P491,C,a wren perched,3,nouveau,R2,woodcut_wren,nouveau,2,1
+P586,A,a blue flower with a branch,2,japanese,R2,ink_plum,japanese,1,1
+P586,B,a blue flower with a branch,2,nouveau,R2,ink_plum,nouveau,1,1
+P586,C,a blue flower with a branch,2,minimalist,R2,ink_plum,minimalist,1,1
+P594,A,a fox or wolf walking (badly drawn),2,japanese,R2,fox_vintage,japanese,2,1
+P594,B,a fox or wolf walking (badly drawn),2,nouveau,R2,fox_vintage,nouveau,2,1
+P594,C,a bear or wolf walking (badly drawn),1,minimalist,R2,fox_vintage,minimalist,1,1
+P717,A,a stag head with antlers (broken),2,minimalist,R2,deer_vintage,minimalist,2,1
+P717,B,a stag head with antlers (broken),2,nouveau,R2,deer_vintage,nouveau,2,1
+P717,C,a stag head with antlers (broken),2,japanese,R2,deer_vintage,japanese,2,1
+P746,A,a moose,3,minimalist,R2,moose_flat,minimalist,2,1
+P746,B,a moose,2,japanese,R2,moose_flat,japanese,2,1
+P746,C,a moose,3,nouveau,R2,moose_flat,nouveau,2,1
+P783,A,a fox sitting,3,minimalist,R2,fox_flat,minimalist,2,1
+P783,B,a fox sitting,2,nouveau,R2,fox_flat,nouveau,2,1
+P783,C,a fox sitting,3,japanese,R2,fox_flat,japanese,2,1
+P849,A,a heron or stork head,2,nouveau,R2,heron_vintage,nouveau,2,1
+P849,B,a heron or stork head,2,japanese,R2,heron_vintage,japanese,2,1
+P849,C,a heron or stork head,2,minimalist,R2,heron_vintage,minimalist,2,1
+P871,A,a mountain valley landscape,3,minimalist,R2,river_photo,minimalist,1,1
+P871,B,a mountain valley with lake and sun,3,japanese,R2,river_photo,japanese,1,1
+P871,C,a mountain valley landscape,3,nouveau,R2,river_photo,nouveau,1,1
+P872,A,anemone or ranunculus flowers with leaves,3,nouveau,R2,flowers_flat,nouveau,2,1
+P872,B,anemone flowers with leaves,3,japanese,R2,flowers_flat,japanese,2,1
+P872,C,orange flowers with leaves,2,minimalist,R2,flowers_flat,minimalist,2,1
+P898,A,a hawk or falcon perched on a branch,3,japanese,R2,hawk_flat,japanese,2,1
+P898,B,a hawk or falcon perched,3,minimalist,R2,hawk_flat,minimalist,2,1
+P898,C,a hawk or falcon perched,3,nouveau,R2,hawk_flat,nouveau,2,1
+P923,A,an eagle or hawk with wings spread,3,japanese,R2,eagle_flat,japanese,2,1
+P923,B,an owl or eagle with wings spread,2,minimalist,R2,eagle_flat,minimalist,2,1
+P923,C,an eagle or hawk with wings spread,3,nouveau,R2,eagle_flat,nouveau,2,1
+P928,A,a waterfall in a gorge,3,nouveau,R2,waterfall_painting,nouveau,2,1
+P928,B,a waterfall,2,minimalist,R2,waterfall_painting,minimalist,2,1
+P928,C,a waterfall cropped close,2,japanese,R2,waterfall_painting,japanese,2,1
+P940,A,a large bird in flight (heron or gull),2,nouveau,R2,eagle_photo,nouveau,1,1
+P940,B,a large bird in flight,2,minimalist,R2,eagle_photo,minimalist,1,1
+P940,C,a large bird in flight,2,japanese,R2,eagle_photo,japanese,1,1
+P206,A,an elk or stag walking,3,nouveau,R3,elk_photo,nouveau,2,1
+P206,B,an elk or stag walking near reeds and a sun,3,japanese,R3,elk_photo,japanese,2,1
+P206,C,an elk or stag walking,3,minimalist,R3,elk_photo,minimalist,2,1
+P229,A,an owl,2,nouveau,R3,owl_photo_2,nouveau,2,1
+P229,B,an owl or cat-like blob on a branch,1,minimalist,R3,owl_photo_2,minimalist,2,1
+P229,C,an owl on a branch,2,japanese,R3,owl_photo_2,japanese,2,1
+P310,A,a moose seen from the front,2,minimalist,R3,moose_vintage,minimalist,2,1
+P310,B,a moose beside a tree trunk,2,japanese,R3,moose_vintage,japanese,2,1
+P310,C,a moose seen from the front,3,nouveau,R3,moose_vintage,nouveau,2,1
+P343,A,an owl on a branch,2,minimalist,R3,illus_owl_nouveau,minimalist,2,1
+P343,B,an owl,3,nouveau,R3,illus_owl_nouveau,nouveau,2,1
+P343,C,an owl on a branch,2,japanese,R3,illus_owl_nouveau,japanese,2,1
+P366,A,a flowering plant with a spiky crown (fritillary or anthurium-like),1,minimalist,R3,flowers_botanical,japanese,2,0
+P366,B,a flowering plant with a spiky crown,1,nouveau,R3,flowers_botanical,nouveau,2,1
+P366,C,a flowering plant with a spiky crown,1,japanese,R3,flowers_botanical,minimalist,2,0
+P370,A,layered hills or a landscape,2,minimalist,R3,prairie_photo,minimalist,1,1
+P370,B,hills with a sun and clouds,2,japanese,R3,prairie_photo,japanese,1,1
+P370,C,layered hills in a frame,2,nouveau,R3,prairie_photo,nouveau,1,1
+P410,A,a hillside with a waterfall,2,minimalist,R3,waterfall_photo,minimalist,2,1
+P410,B,hills with a sun and a snowy edge or waterfall,1,japanese,R3,waterfall_photo,japanese,2,1
+P410,C,a landscape with a waterfall,2,nouveau,R3,waterfall_photo,nouveau,2,1
+P474,A,a long-billed bird (heron or kingfisher) in water,1,minimalist,R3,woodcut_heron,minimalist,2,1
+P474,B,a long-billed bird by water with a sun,1,japanese,R3,woodcut_heron,japanese,1,1
+P474,C,a long-billed bird in a roundel,1,nouveau,R3,woodcut_heron,nouveau,1,1
+P512,A,a flower on a stem with leaves,2,minimalist,R3,vintage_sunflower,minimalist,2,1
+P512,B,a yellow flower with leaves,2,japanese,R3,vintage_sunflower,japanese,2,1
+P512,C,a flower with leaves in an arch,2,nouveau,R3,vintage_sunflower,nouveau,2,1
+P547,A,the Great Wave (Hokusai-like),2,nouveau,R3,woodcut_wave,nouveau,2,1
+P547,B,a wave with a sun,1,japanese,R3,woodcut_wave,japanese,2,1
+P547,C,a wave abstracted into blocks,1,minimalist,R3,woodcut_wave,minimalist,2,1
+P595,A,a white-tailed buck,3,nouveau,R3,deer_photo,nouveau,2,1
+P595,B,a buck deer in a landscape,3,japanese,R3,deer_photo,japanese,2,1
+P595,C,a buck deer looking up,3,minimalist,R3,deer_photo,minimalist,2,1
+P599,A,a bird (unclear) by water,1,minimalist,R3,ink_heron,minimalist,1,1
+P599,B,a bird (unclear) in a roundel,1,nouveau,R3,ink_heron,nouveau,1,1
+P599,C,a bird (unclear) by water with a sun,1,japanese,R3,ink_heron,japanese,1,1
+P754,A,a tree canopy or foliage block,1,nouveau,R3,trees_flat,nouveau,2,1
+P754,B,a tree canopy beside a sun,1,japanese,R3,trees_flat,japanese,2,1
+P754,C,a tree made of green shapes,1,minimalist,R3,trees_flat,minimalist,2,1
+P768,A,a heron,3,minimalist,R3,heron_flat,minimalist,2,1
+P768,B,a heron,3,nouveau,R3,heron_flat,nouveau,2,1
+P768,C,a heron by water with a sun,3,japanese,R3,heron_flat,japanese,2,1
+P821,A,a conifer tree,3,minimalist,R3,trees_photo,minimalist,2,1
+P821,B,a conifer tree,3,nouveau,R3,trees_photo,nouveau,2,1
+P821,C,a conifer tree with snow,3,japanese,R3,trees_photo,japanese,2,1
+P872,A,a pair of flowers,2,nouveau,R3,flowers_flat,nouveau,2,1
+P872,B,a pair of yellow flowers,2,japanese,R3,flowers_flat,japanese,2,1
+P872,C,a cluster of orange flowers,2,minimalist,R3,flowers_flat,minimalist,2,1
+P898,A,a hawk or eagle on a branch,3,japanese,R3,hawk_flat,japanese,2,1
+P898,B,a hawk or falcon on a perch,3,minimalist,R3,hawk_flat,minimalist,2,1
+P898,C,a hawk or falcon,3,nouveau,R3,hawk_flat,nouveau,2,1
+P930,A,a single antler,3,japanese,R3,elk_vintage,japanese,1,1
+P930,B,a single antler,3,minimalist,R3,elk_vintage,minimalist,1,1
+P930,C,a single antler,3,nouveau,R3,elk_vintage,nouveau,1,1
+P933,A,a bear or a bellowing animal on a log,1,japanese,R3,elk_flat,japanese,1,1
+P933,B,a bear or a bellowing animal,1,minimalist,R3,elk_flat,minimalist,1,1
+P933,C,a bear or a bellowing animal,1,nouveau,R3,elk_flat,nouveau,1,1
+P998,A,tall trunks in a forest at sunset,2,nouveau,R3,forest_painting,nouveau,2,1
+P998,B,abstract water or a stream with a bank,1,minimalist,R3,forest_painting,minimalist,0,1
+P998,C,tree trunks in a forest with a sun,2,japanese,R3,forest_painting,japanese,2,1
+P148,A,layered hills landscape with sun and cloud,3,japanese,R4,prairie_painting,japanese,1,1
+P148,B,layered hills landscape with sun and cloud,3,nouveau,R4,prairie_painting,nouveau,1,1
+P148,C,layered hills landscape,2,minimalist,R4,prairie_painting,minimalist,1,1
+P179,A,fox or cat head peeking over ground,1,japanese,R4,wolf_flat,japanese,1,1
+P179,B,fox or cat head peeking over ground,1,minimalist,R4,wolf_flat,minimalist,1,1
+P179,C,fox or cat head peeking over ground,1,nouveau,R4,wolf_flat,nouveau,1,1
+P310,A,moose standing,3,minimalist,R4,moose_vintage,minimalist,2,1
+P310,B,moose standing by a tree,3,japanese,R4,moose_vintage,japanese,2,1
+P310,C,moose standing,3,nouveau,R4,moose_vintage,nouveau,2,1
+P311,A,a round tree or bush with sun,2,japanese,R4,trees_botanical,japanese,2,1
+P311,B,a round tree or bush,2,nouveau,R4,trees_botanical,nouveau,2,1
+P311,C,a round tree or bush,2,minimalist,R4,trees_botanical,minimalist,2,1
+P315,A,cardinal-like crested bird on a branch,3,japanese,R4,vintage_cardinal,japanese,2,1
+P315,B,cardinal-like crested bird on a branch,3,nouveau,R4,vintage_cardinal,nouveau,2,1
+P315,C,cardinal-like crested bird on a branch,2,minimalist,R4,vintage_cardinal,minimalist,2,1
+P401,A,flowers with leaves (blossoms and foliage),2,nouveau,R4,branches_flat,nouveau,2,1
+P401,B,flowers with leaves (blossoms and foliage),2,japanese,R4,branches_flat,japanese,2,1
+P401,C,pink blossom clusters with leaves,2,minimalist,R4,branches_flat,minimalist,2,1
+P445,A,eagle or hawk perched,3,japanese,R4,eagle_vintage,japanese,2,1
+P445,B,eagle or hawk perched,3,minimalist,R4,eagle_vintage,minimalist,2,1
+P445,C,eagle or hawk perched,3,nouveau,R4,eagle_vintage,nouveau,2,1
+P463,A,layered hills and sky landscape,3,minimalist,R4,mountain_painting,minimalist,2,1
+P463,B,hills landscape with sun,3,japanese,R4,mountain_painting,japanese,2,1
+P463,C,hills landscape,3,nouveau,R4,mountain_painting,nouveau,2,1
+P464,A,spotted cat (leopard or cheetah) lying down,2,japanese,R4,leopard_painting,japanese,2,1
+P464,B,spotted leopard lying down,2,nouveau,R4,leopard_painting,nouveau,2,1
+P464,C,spotted animal (leopard),1,minimalist,R4,leopard_painting,minimalist,2,1
+P541,A,upright bird (hawk or owl) with moon,1,minimalist,R4,hawk_photo,minimalist,2,1
+P541,B,upright bird (hawk or owl),1,nouveau,R4,hawk_photo,nouveau,2,1
+P541,C,upright perched bird on branch,2,japanese,R4,hawk_photo,japanese,1,1
+P591,A,hawk or bird hunched on a perch,1,nouveau,R4,vintage_goshawk,nouveau,2,1
+P591,B,bird of prey on a branch (distorted),1,japanese,R4,vintage_goshawk,japanese,2,1
+P591,C,bird of prey on a perch (distorted),1,minimalist,R4,vintage_goshawk,minimalist,2,1
+P592,A,bear walking,2,nouveau,R4,illus_bear_river,nouveau,2,1
+P592,B,bear walking,3,japanese,R4,illus_bear_river,japanese,2,1
+P592,C,bear (or wombat) walking,2,minimalist,R4,illus_bear_river,minimalist,2,1
+P642,A,bear cub walking,3,japanese,R4,bear_flat,japanese,2,1
+P642,B,bear walking,3,minimalist,R4,bear_flat,minimalist,2,1
+P642,C,bear cub walking,3,nouveau,R4,bear_flat,nouveau,2,1
+P740,A,bear or large animal head,1,minimalist,R4,bear_photo_2,minimalist,2,1
+P740,B,bear or large animal head,1,japanese,R4,bear_photo_2,japanese,2,1
+P740,C,bear holding a small animal,1,nouveau,R4,bear_photo_2,nouveau,2,1
+P831,A,owl or bird on a branch,2,minimalist,R4,owl_vintage,minimalist,2,1
+P831,B,owl on a branch,3,japanese,R4,owl_vintage,japanese,2,1
+P831,C,owl,2,nouveau,R4,owl_vintage,nouveau,2,1
+P844,A,bear or dog standing,2,minimalist,R4,wolf_photo,minimalist,1,1
+P844,B,bear or dog standing with sun,2,japanese,R4,wolf_photo,japanese,1,1
+P844,C,bear or dog standing,2,nouveau,R4,wolf_photo,nouveau,1,1
+P846,A,oak or thistle leaves on a branch,2,japanese,R4,leaves_botanical,japanese,2,1
+P846,B,oak leaves,2,minimalist,R4,leaves_botanical,minimalist,2,1
+P846,C,oak leaves,2,nouveau,R4,leaves_botanical,nouveau,2,1
+P872,A,two flowers (anemones) with leaves,2,nouveau,R4,flowers_flat,nouveau,2,1
+P872,B,two yellow anemone flowers with leaves,3,japanese,R4,flowers_flat,japanese,2,1
+P872,C,orange flower cluster with leaves,2,minimalist,R4,flowers_flat,minimalist,2,1
+P898,A,eagle or hawk perched on a branch,3,japanese,R4,hawk_flat,japanese,2,1
+P898,B,hawk or falcon perched,3,minimalist,R4,hawk_flat,minimalist,2,1
+P898,C,hawk or falcon perched,3,nouveau,R4,hawk_flat,nouveau,2,1
+P980,A,layered landscape with river,3,minimalist,R4,forest_photo,minimalist,1,1
+P980,B,forest with two tree trunks and hills,3,japanese,R4,forest_photo,japanese,2,1
+P980,C,forest with tree trunks,3,nouveau,R4,forest_photo,nouveau,2,1

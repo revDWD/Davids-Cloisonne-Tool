@@ -1,0 +1,100 @@
+{
+ "id": "fixture_flower",
+ "image_px": [
+  600,
+  900
+ ],
+ "subject": {
+  "label": "flower",
+  "box": [
+   130,
+   40,
+   470,
+   840
+  ],
+  "head": {
+   "box": [
+    150,
+    40,
+    450,
+    340
+   ],
+   "center": [
+    300,
+    190
+   ]
+  },
+  "eye": null,
+  "facing": "viewer",
+  "gaze": null,
+  "axis_deg": -90,
+  "pose": "other",
+  "features": [],
+  "texture": {
+   "kind": "none"
+  },
+  "colours": {
+   "main": "#c2476a",
+   "secondary": "#3d7a4a",
+   "accent": "#e8c24a"
+  }
+ },
+ "support": {
+  "label": "none",
+  "axis": []
+ },
+ "secondary": [],
+ "setting": [],
+ "horizon": {
+  "y_norm": null,
+  "kind": "none"
+ },
+ "light": {
+  "kind": "none"
+ },
+ "palette": [
+  {
+   "hex": "#c2476a",
+   "role": "subject",
+   "area_frac": 0.1
+  },
+  {
+   "hex": "#3d7a4a",
+   "role": "support",
+   "area_frac": 0.05
+  },
+  {
+   "hex": "#d9cfa8",
+   "role": "sky",
+   "area_frac": 0.6
+  }
+ ],
+ "importance": [],
+ "notes": [
+  "FIXTURE"
+ ],
+ "maker_inputs": {
+  "clicks": [
+   {
+    "name": "flower centre",
+    "xy": [
+     300,
+     190
+    ]
+   },
+   {
+    "name": "stem base",
+    "xy": [
+     306,
+     830
+    ]
+   }
+  ],
+  "box": [
+   130,
+   40,
+   470,
+   840
+  ]
+ }
+}

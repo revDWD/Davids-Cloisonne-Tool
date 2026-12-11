@@ -1,0 +1,21 @@
+id,verdict,best_style,decided_by,note
+bear_flat,works,japanese,subject_shape,A designer would keep the clear source outline and add paws and claws instead of blunting the feet.
+bear_photo_2,fails,none,source_quality,A frontal furry photo has no side silhouette; a designer would pick a side-on bear or draw the head with ears and snout.
+branches_flat,fails,none,source_quality,Dense all-over pattern is wrong for a single motif; a designer would isolate one blossom spray and leave space.
+eagle_vintage,works,japanese,subject_shape,A strong profile with a clear head; a designer would keep the white head and tail as separate cells.
+forest_photo,works,japanese,composition,Heavy trunks and layered hills simplify perfectly; the minimalist plate lost the trees and became a generic landscape.
+hawk_photo,fails,none,source_quality,The hawk looks away and is foreshortened on a branch; a designer would pick a profile view and draw head and beak.
+illus_bear_river,partly,japanese,subject_shape,The bear survives as a plump shape but the river and fish story vanished; a designer would keep the water band.
+leaves_botanical,partly,japanese,style_fit,Spiny leaf edges give character; a designer would reduce to three or four large leaves and keep the stem inside the frame.
+leopard_painting,fails,none,subject_shape,A reclining leopard on a branch is lost to a trace; a designer would draw the spots and head as a few strong cells.
+mountain_painting,works,japanese,style_fit,Soft hills suit flat bands; a designer would sharpen the ridge and add a few water or cloud shapes.
+owl_vintage,partly,japanese,subject_shape,Owl face and scallops carry the design; a designer would redraw the body as a tidy oval and put ear tufts on the head.
+prairie_painting,works,japanese,style_fit,A broad layered landscape simplifies well; a designer would keep the road to lead the eye.
+trees_botanical,fails,none,source_quality,A multi-panel botanical plate collapses into a blob; a designer would pick a single leafy branch.
+vintage_cardinal,partly,nouveau,subject_shape,The cardinal reads but the blossom merged into the body; a designer would separate bird and flower.
+vintage_goshawk,fails,none,source_quality,Three overlapping birds merge into one tangle; a designer would take one bird and discard the rest.
+wolf_flat,fails,none,subject_shape,A frontal furred face has no clear outline; a designer would draw ears, eyes and nose as bold shapes.
+wolf_photo,partly,japanese,subject_shape,Cute but reads as a bear or dog; a designer would lengthen the muzzle and legs and add the pointed ears.
+hawk_flat,works,japanese,subject_shape,A flat linocut with a clear silhouette is ideal; a designer would only add feather lines in gold.
+moose_vintage,works,minimalist,subject_shape,Upright pose gives an excellent silhouette; a designer would restore full antlers and use the whole panel.
+flowers_flat,partly,minimalist,style_fit,Petal ovals are decorative but lose the poppy; a designer would keep fluted petal shapes and stripe lines.

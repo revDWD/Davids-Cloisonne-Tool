@@ -1,0 +1,11 @@
+{
+ "id": "fixture_flower",
+ "kind": "plant",
+ "family": "flower",
+ "label": "flower",
+ "habitat": "garden",
+ "group": "botanical",
+ "attributes": {
+  "pose": "n/a"
+ }
+}

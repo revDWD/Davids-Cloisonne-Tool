@@ -1,0 +1,20 @@
+{
+ "box": null,
+ "label": "moon",
+ "clicks": [
+  {
+   "name": "moon",
+   "xy": [
+    232,
+    590
+   ]
+  },
+  {
+   "name": "pine_top",
+   "xy": [
+    249,
+    798
+   ]
+  }
+ ]
+}

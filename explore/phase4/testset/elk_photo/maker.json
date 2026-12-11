@@ -1,0 +1,60 @@
+{
+ "box": [
+  168,
+  90,
+  1176,
+  900
+ ],
+ "label": "elk",
+ "clicks": [
+  {
+   "name": "eye",
+   "xy": [
+    336,
+    324
+   ]
+  },
+  {
+   "name": "nose",
+   "xy": [
+    180,
+    315
+   ]
+  },
+  {
+   "name": "ear_tip",
+   "xy": [
+    408,
+    270
+   ]
+  },
+  {
+   "name": "antler_tip_front",
+   "xy": [
+    463,
+    108
+   ]
+  },
+  {
+   "name": "antler_tip_rear",
+   "xy": [
+    684,
+    166
+   ]
+  },
+  {
+   "name": "hoof_front",
+   "xy": [
+    336,
+    855
+   ]
+  },
+  {
+   "name": "hoof_hind",
+   "xy": [
+    1128,
+    855
+   ]
+  }
+ ]
+}

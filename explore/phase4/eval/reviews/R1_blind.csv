@@ -1,0 +1,61 @@
+code,panel,subject_guess,confidence,style_guess
+P177,A,"layered hills and sea landscape with sun",2,japanese
+P177,B,"layered hills and sea landscape with sun",2,nouveau
+P177,C,"layered hills and sea landscape with sun",2,minimalist
+P245,A,"hawk or raptor perched on a branch",2,japanese
+P245,B,"hawk or raptor perched on a branch",2,nouveau
+P245,C,"hawk or raptor perched on a branch",2,minimalist
+P278,A,"a maple or plane tree leaf",3,japanese
+P278,B,"a maple or plane tree leaf",3,nouveau
+P278,C,"a maple or plane tree leaf",3,minimalist
+P310,A,"a moose",3,minimalist
+P310,B,"a moose",3,japanese
+P310,C,"a moose",3,nouveau
+P317,A,"a heron in flight",2,japanese
+P317,B,"a heron in flight",2,minimalist
+P317,C,"a heron in flight",2,nouveau
+P396,A,"a young moose or deer",2,nouveau
+P396,B,"a young moose or deer",2,minimalist
+P396,C,"a young moose or deer",2,japanese
+P399,A,"a broad leaf (grape or plane)",2,nouveau
+P399,B,"a broad leaf (grape or plane)",2,minimalist
+P399,C,"a broad leaf (grape or plane)",2,japanese
+P406,A,"an owl",3,nouveau
+P406,B,"an owl",3,japanese
+P406,C,"an owl",3,minimalist
+P456,A,"a branch with leaves and red flowers (camellia)",2,japanese
+P456,B,"a branch with leaves and red flowers (camellia)",2,nouveau
+P456,C,"a branch with leaves and red flowers (camellia)",2,minimalist
+P511,A,"a bear",3,minimalist
+P511,B,"a bear",3,nouveau
+P511,C,"a bear",3,japanese
+P521,A,"a small owl on a branch",2,nouveau
+P521,B,"a small owl on a branch",2,minimalist
+P521,C,"a small owl on a branch",2,japanese
+P606,A,"a running deer or moose",1,minimalist
+P606,B,"a running deer or moose",1,japanese
+P606,C,"a running deer or moose",1,nouveau
+P730,A,"leafy branch with small flowers at sunset",1,nouveau
+P730,B,"leafy branch with small flowers at sunset",1,japanese
+P730,C,"leafy branch with small flowers at sunset",1,minimalist
+P757,A,"a night heron",2,japanese
+P757,B,"a night heron",2,minimalist
+P757,C,"a night heron",2,nouveau
+P826,A,"a seal or otter",1,nouveau
+P826,B,"a seal or otter",1,japanese
+P826,C,"a seal or otter",1,minimalist
+P854,A,"a bear walking",2,nouveau
+P854,B,"a bear walking",2,japanese
+P854,C,"a bear walking",2,minimalist
+P861,A,"a hillside or waterfall landscape",1,nouveau
+P861,B,"a hillside or waterfall landscape",1,japanese
+P861,C,"a hillside or waterfall landscape",1,minimalist
+P872,A,"flowers (anemones) with leaves",2,nouveau
+P872,B,"flowers (anemones) with leaves",2,japanese
+P872,C,"flowers (anemones) with leaves",2,minimalist
+P898,A,"a hawk or falcon perched",3,japanese
+P898,B,"a hawk or falcon perched",3,minimalist
+P898,C,"a hawk or falcon perched",3,nouveau
+P906,A,"a lake among hills landscape",2,nouveau
+P906,B,"a lake among hills landscape",2,japanese
+P906,C,"a lake among hills landscape",2,minimalist

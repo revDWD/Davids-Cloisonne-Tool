@@ -1,0 +1,74 @@
+{
+ "id": "fixture_landscape",
+ "image_px": [
+  1000,
+  700
+ ],
+ "subject": {
+  "label": "landscape",
+  "box": [
+   0,
+   0,
+   1000,
+   700
+  ],
+  "head": null,
+  "eye": null,
+  "facing": "viewer",
+  "gaze": null,
+  "axis_deg": 0,
+  "pose": "other",
+  "features": [],
+  "texture": {
+   "kind": "none"
+  },
+  "colours": {
+   "main": "#4a6a8a",
+   "secondary": "#3d6a4a",
+   "accent": "#f0c050"
+  }
+ },
+ "support": {
+  "label": "none",
+  "axis": []
+ },
+ "secondary": [],
+ "setting": [],
+ "horizon": {
+  "y_norm": 0.6,
+  "kind": "land"
+ },
+ "light": {
+  "kind": "sun",
+  "position": [
+   700,
+   170
+  ],
+  "colour": "#f0c050"
+ },
+ "palette": [
+  {
+   "hex": "#e8c890",
+   "role": "sky",
+   "area_frac": 0.4
+  },
+  {
+   "hex": "#4a6a8a",
+   "role": "subject",
+   "area_frac": 0.2
+  },
+  {
+   "hex": "#2f5a3a",
+   "role": "ground",
+   "area_frac": 0.3
+  }
+ ],
+ "importance": [],
+ "notes": [
+  "FIXTURE"
+ ],
+ "maker_inputs": {
+  "clicks": [],
+  "box": null
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "fixture_flower",
+ "image_px": [
+  1000,
+  1200
+ ],
+ "subject": {
+  "label": "flower",
+  "facing": "viewer",
+  "gaze": null,
+  "eye": null,
+  "head": null,
+  "pose": "other",
+  "colours": {
+   "main": "#c8456f",
+   "secondary": "#8e2b4c",
+   "accent": "#e8b830"
+  }
+ },
+ "support": {
+  "label": "none"
+ },
+ "secondary": [],
+ "setting": [],
+ "horizon": {
+  "kind": "none"
+ },
+ "light": {
+  "kind": "none",
+  "position": null,
+  "colour": null
+ },
+ "palette": [
+  {
+   "hex": "#c8456f",
+   "role": "subject",
+   "area_frac": 0.1
+  },
+  {
+   "hex": "#e9e3cf",
+   "role": "sky",
+   "area_frac": 0.6
+  },
+  {
+   "hex": "#4f8a3e",
+   "role": "support",
+   "area_frac": 0.08
+  },
+  {
+   "hex": "#e8b830",
+   "role": "accent",
+   "area_frac": 0.01
+  }
+ ],
+ "notes": [
+  "FIXTURE: hand-written test input for the code path. Not a result, not a picture of anything real."
+ ]
+}

@@ -1,0 +1,5 @@
+{"_note": "STAND-IN manifest entries for the four phase-3 pictures, used only until the phase-4 test set exists. Not results.",
+ "leopard": {"id":"leopard","kind":"animal","family":"felid","habitat":"savanna","label":"leopard"},
+ "squirrel":{"id":"squirrel","kind":"animal","family":"rodent","habitat":"forest","label":"squirrel"},
+ "heron":   {"id":"heron","kind":"animal","family":"wader","habitat":"wetland","label":"heron"},
+ "fox":     {"id":"fox","kind":"animal","family":"canid","habitat":"prairie","label":"fox"}}

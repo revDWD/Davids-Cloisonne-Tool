@@ -1,0 +1,20 @@
+{
+ "box": null,
+ "label": "waterfall",
+ "clicks": [
+  {
+   "name": "fall_top",
+   "xy": [
+    513,
+    315
+   ]
+  },
+  {
+   "name": "fall_base",
+   "xy": [
+    338,
+    986
+   ]
+  }
+ ]
+}

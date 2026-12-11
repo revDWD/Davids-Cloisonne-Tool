@@ -28,7 +28,8 @@ coloured sand or other modern fills. Enamel comes later and must stay possible.
 | The first build: two heron plates, outline cleanup, build packages | [docs/FIRST_BUILD.md](docs/FIRST_BUILD.md) |
 | Failure analysis on real pictures (leopard, squirrel): what matters, product assumptions | [docs/DCT_FAILURE_ANALYSIS.md](docs/DCT_FAILURE_ANALYSIS.md) |
 | Phase 3: composed plates in three styles from four pictures; what works, what limits it, the candidate generator | [docs/DCT_PHASE3.md](docs/DCT_PHASE3.md) |
-| Exploration code (Python and node scripts, not the product) | [explore/README.md](explore/README.md), phase 3 in [explore/phase3/](explore/phase3/README.md) |
+| Phase 4 discovery: 71 pictures, 213 automatic plates; which subjects, media and styles work | [docs/DCT_DISCOVERY.md](docs/DCT_DISCOVERY.md) |
+| Exploration code (Python and node scripts, not the product) | [explore/README.md](explore/README.md), phase 3 in [explore/phase3/](explore/phase3/README.md), phase 4 in `explore/phase4/` |
 | Deployment (static Cloudflare Worker, owner steps) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
 | What came from the card app, and what changed | [UPSTREAM.md](UPSTREAM.md) |
 
@@ -97,6 +98,14 @@ only.
   - The limit is the subject drawing, which is still a smoothed trace.
   - Every plate was hand-tuned, so generality is unproven.
   - Waiting on the owner's answers in its section 6 (which subject route to test next).
+- 2026-12-11: the owner chose discovery before architecture (DCT20 to DCT22). Phase 4 ran the
+  automated approach, with no per-picture tuning, on 71 pictures in three styles: 213 plates. They
+  were scored by four blind reviewers and by measurement. Result in `docs/DCT_DISCOVERY.md`:
+  - Landscapes and bold single silhouettes work; groups, vintage cards, ink, plants with sprays,
+    and canids or bears fail.
+  - The subject drawing, mostly the cut-out, decides the plate.
+  - Japanese-inspired and Art Nouveau tie, and Minimalist is weakest.
+  - The choice between templates and AI redraw is still open.
 - Not built: regional re-derivation (the whole ink is derived again after each edit), a
   piece-scaled default for the detail slider (still the card's), styles and the subject layer in
   the app (phase 3), fill media other than sand.

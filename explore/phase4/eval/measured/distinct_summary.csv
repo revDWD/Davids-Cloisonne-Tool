@@ -1,0 +1,3 @@
+prompt_set,n_plates,accuracy,minimalist,japanese,nouveau,mean_pairwise_cos_all_pictures
+A,213,0.695,0.789,0.296,1.0,0.8475
+B,213,0.864,0.93,0.662,1.0,0.8475

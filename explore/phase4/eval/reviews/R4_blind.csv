@@ -1,0 +1,61 @@
+code,panel,subject_guess,confidence,style_guess
+P148,A,layered hills landscape with sun and cloud,3,japanese
+P148,B,layered hills landscape with sun and cloud,3,nouveau
+P148,C,layered hills landscape,2,minimalist
+P179,A,fox or cat head peeking over ground,1,japanese
+P179,B,fox or cat head peeking over ground,1,minimalist
+P179,C,fox or cat head peeking over ground,1,nouveau
+P310,A,moose standing,3,minimalist
+P310,B,moose standing by a tree,3,japanese
+P310,C,moose standing,3,nouveau
+P311,A,a round tree or bush with sun,2,japanese
+P311,B,a round tree or bush,2,nouveau
+P311,C,a round tree or bush,2,minimalist
+P315,A,cardinal-like crested bird on a branch,3,japanese
+P315,B,cardinal-like crested bird on a branch,3,nouveau
+P315,C,cardinal-like crested bird on a branch,2,minimalist
+P401,A,flowers with leaves (blossoms and foliage),2,nouveau
+P401,B,flowers with leaves (blossoms and foliage),2,japanese
+P401,C,pink blossom clusters with leaves,2,minimalist
+P445,A,eagle or hawk perched,3,japanese
+P445,B,eagle or hawk perched,3,minimalist
+P445,C,eagle or hawk perched,3,nouveau
+P463,A,layered hills and sky landscape,3,minimalist
+P463,B,hills landscape with sun,3,japanese
+P463,C,hills landscape,3,nouveau
+P464,A,spotted cat (leopard or cheetah) lying down,2,japanese
+P464,B,spotted leopard lying down,2,nouveau
+P464,C,spotted animal (leopard),1,minimalist
+P541,A,upright bird (hawk or owl) with moon,1,minimalist
+P541,B,upright bird (hawk or owl),1,nouveau
+P541,C,upright perched bird on branch,2,japanese
+P591,A,hawk or bird hunched on a perch,1,nouveau
+P591,B,bird of prey on a branch (distorted),1,japanese
+P591,C,bird of prey on a perch (distorted),1,minimalist
+P592,A,bear walking,2,nouveau
+P592,B,bear walking,3,japanese
+P592,C,bear (or wombat) walking,2,minimalist
+P642,A,bear cub walking,3,japanese
+P642,B,bear walking,3,minimalist
+P642,C,bear cub walking,3,nouveau
+P740,A,bear or large animal head,1,minimalist
+P740,B,bear or large animal head,1,japanese
+P740,C,bear holding a small animal,1,nouveau
+P831,A,owl or bird on a branch,2,minimalist
+P831,B,owl on a branch,3,japanese
+P831,C,owl,2,nouveau
+P844,A,bear or dog standing,2,minimalist
+P844,B,bear or dog standing with sun,2,japanese
+P844,C,bear or dog standing,2,nouveau
+P846,A,oak or thistle leaves on a branch,2,japanese
+P846,B,oak leaves,2,minimalist
+P846,C,oak leaves,2,nouveau
+P872,A,two flowers (anemones) with leaves,2,nouveau
+P872,B,two yellow anemone flowers with leaves,3,japanese
+P872,C,orange flower cluster with leaves,2,minimalist
+P898,A,eagle or hawk perched on a branch,3,japanese
+P898,B,hawk or falcon perched,3,minimalist
+P898,C,hawk or falcon perched,3,nouveau
+P980,A,layered landscape with river,3,minimalist
+P980,B,forest with two tree trunks and hills,3,japanese
+P980,C,forest with tree trunks,3,nouveau

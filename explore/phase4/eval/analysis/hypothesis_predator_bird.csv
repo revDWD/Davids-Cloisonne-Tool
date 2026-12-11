@@ -1,0 +1,6 @@
+group2,n_plates,n_pics,appeal,appeal_ge4,recog,blind_exact,blind_wrong,works,fails,clip_top1,band_pass,band_fail,small
+bird (heron/wader),18,6,2.99,0.33,2.28,0.72,0.0,0.5,0.5,0.39,0.33,0.17,
+bird (songbird),9,3,2.69,0.0,2.33,0.67,0.33,0.0,0.33,0.33,0.44,0.33,n<4
+bird predator,36,12,3.04,0.36,3.06,0.89,0.0,0.5,0.25,0.36,0.47,0.06,
+mammal predator,36,12,2.62,0.11,2.58,0.72,0.08,0.17,0.42,0.31,0.47,0.0,
+mammal prey,36,12,3.08,0.25,2.97,0.83,0.0,0.5,0.25,0.53,0.44,0.06,

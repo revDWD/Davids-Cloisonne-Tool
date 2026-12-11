@@ -1,0 +1,61 @@
+id,style,recog,appeal,style_fit,designed,tags,note
+bear_flat,minimalist,4,3,4,4,,Clean bear silhouette on a ground band but the feet are blunted and nothing else gives it life.
+bear_flat,japanese,4,4,4,4,,Cub with sun and mist slivers reads well; the face wires are slightly awkward but it is the most charming of the three.
+bear_flat,nouveau,4,3,4,3,traced_line,Strong frame and medallion but the bear's legs are ragged double outlines inside the ellipse.
+bear_photo_2,minimalist,1,1,2,2,subject_unreadable;silhouette_ambiguous;identity_lost,A head-on bear becomes a brown egg with one eye.
+bear_photo_2,japanese,1,2,3,2,subject_unreadable;silhouette_ambiguous;identity_lost,Egg shape with surprised dots; sun and cloud are fine but the subject is gone.
+bear_photo_2,nouveau,2,2,4,2,anatomy_broken;identity_lost;clutter,A blob with a stray white figure at the bottom; the frame is lovely but the centre is not a bear.
+branches_flat,minimalist,2,2,3,2,subject_unreadable;identity_lost;crop_bad;traced_line,Tilted green slab with three blossom discs; the dense branch pattern collapsed into a mass.
+branches_flat,japanese,2,2,2,2,crop_bad;empty_unresolved;identity_lost;traced_line,Motif crammed into the bottom right with the rest of the panel empty; black gaps look like errors.
+branches_flat,nouveau,2,3,3,2,clutter;crop_bad;unbuildable_detail;identity_lost,Handsome arch frame wasted on a square scrappy patch of foliage; wire count is unbuildable.
+eagle_vintage,minimalist,4,3,4,3,anatomy_broken,Eagle posture is readable and bold but the silhouette is a bulky brown mass with a pasted moon and a stray triangle.
+eagle_vintage,japanese,5,5,5,4,,Dark eagle against pale hills and red sun is a genuinely good composition; the one design I would hang.
+eagle_vintage,nouveau,4,4,4,4,,Eagle holds up inside the medallion with a clear talon and wing line; the frame is competent if generic.
+forest_photo,minimalist,2,2,4,4,scene_misread;empty_unresolved,Clean bands but it reads as a generic landscape or river with no trees at all.
+forest_photo,japanese,4,4,4,4,,Two bold trunks framing sky and hills with a sun; reads as forest and is well composed.
+forest_photo,nouveau,3,3,3,3,motif_pasted_on,Trunks and bands work but the cropped sun and frame feel generic and the colour is murky.
+hawk_photo,minimalist,1,1,2,1,subject_unreadable;silhouette_ambiguous;identity_lost;clutter,Brown torso blob with a green lozenge floating over a moon; no bird is evident.
+hawk_photo,japanese,2,2,3,2,wrong_species_read;anatomy_broken;silhouette_ambiguous,Reads as a dark penguin or bear on a branch rather than a hawk.
+hawk_photo,nouveau,2,3,4,2,wrong_species_read;anatomy_broken,Blue penguin-like figure in a pleasing arch frame; the subject lets it down.
+illus_bear_river,minimalist,3,2,3,2,silhouette_ambiguous;anatomy_broken,A brown lump on a ground band; reads as a wombat or beaver more than a bear.
+illus_bear_river,japanese,4,4,4,4,,Round bear with a face and ground and mist slivers is charming and readable; the river scene is dropped.
+illus_bear_river,nouveau,3,3,4,3,traced_line;scene_misread,Medallion frame is nice but the animal is lumpy and the river and trees are gone.
+leaves_botanical,minimalist,2,3,4,3,identity_lost;silhouette_ambiguous,A single dramatic green leaf mass; reads as foliage but not as holly and it is cropped off the edge.
+leaves_botanical,japanese,3,4,4,4,crop_bad,Spiny leaves with a sun and mist read as holly; the stem running off the bottom is a little awkward.
+leaves_botanical,nouveau,3,3,3,3,clutter;traced_line,Leaves and stems tangled inside the arch; the stem lines get messy and there is little colour variation.
+leopard_painting,minimalist,2,2,3,2,anatomy_broken;identity_lost;silhouette_ambiguous,Spotted brown blob with an odd beak head; it is not clearly a leopard.
+leopard_painting,japanese,2,2,3,2,anatomy_broken;silhouette_ambiguous;motif_pasted_on,Hunched animal with face fragments; the leaf sprig and clouds are unrelated decoration.
+leopard_painting,nouveau,3,3,4,2,anatomy_broken;clutter;unbuildable_detail,Rosette spots say leopard and the frame is rich; the body is chopped up and spots are fiddly.
+mountain_painting,minimalist,3,3,4,4,,Flowing bands of colour work as an abstract landscape though the sky and hill palette is odd.
+mountain_painting,japanese,4,4,5,5,,Lavender ridge over green hills with a sun is exactly the style; smooth and confident.
+mountain_painting,nouveau,4,4,4,4,,Layered hills in a rounded frame are tidy, with a convincing stained-glass feel; the leaf sprigs are generic.
+owl_vintage,minimalist,2,2,3,2,subject_unreadable;silhouette_ambiguous;identity_lost,A tan bean with an eye on a perch; no owl face or ear tufts.
+owl_vintage,japanese,4,4,4,3,anatomy_broken,Brown face patch and feather scallops make this clearly an owl; the body is lumpy but it is charming.
+owl_vintage,nouveau,4,4,4,3,anatomy_broken,Pale owl with feather scallops in the arch frame is attractive; the body outline is wobbly.
+prairie_painting,minimalist,2,3,4,4,scene_misread;empty_unresolved,Big sky bands and a ground stripe; too abstract to say prairie but it is clean.
+prairie_painting,japanese,3,4,5,4,scene_misread,Lavender spur and sun over green hills looks lovely and in-style; reads as hills rather than a wheat field.
+prairie_painting,nouveau,3,4,4,4,,Layered earth tones in a rounded frame hold together well and look like stained glass.
+trees_botanical,minimalist,1,1,3,2,subject_unreadable;scene_misread;identity_lost,A green blob on a green strip; the botanical plate has been lost entirely.
+trees_botanical,japanese,2,2,3,2,subject_unreadable;scene_misread;identity_lost,A scalloped green blob with a sun; reads as a bush at best.
+trees_botanical,nouveau,2,3,4,3,subject_unreadable;identity_lost,Attractive arch with spirals but the centre is a scalloped blob; the best frame but a weak subject.
+vintage_cardinal,minimalist,3,2,3,2,anatomy_broken;silhouette_ambiguous,Crest and beak say cardinal but the flower blob fused into the body ruins the anatomy.
+vintage_cardinal,japanese,3,3,4,2,anatomy_broken;clutter,Crested bird on a branch with blossoms reads right; the fused blossom mass on the chest is a defect.
+vintage_cardinal,nouveau,3,3,4,2,anatomy_broken;clutter;unbuildable_detail,Red cardinal is recognisable but the fused blossom fragments and thin fills are unbuildable.
+vintage_goshawk,minimalist,1,1,2,1,subject_unreadable;anatomy_broken;silhouette_ambiguous;identity_lost,A grey tangle with a moon; three birds merged into one meaningless shape.
+vintage_goshawk,japanese,2,2,3,2,anatomy_broken;silhouette_ambiguous;identity_lost,Black ragged figure with sun and hills; atmosphere is fine but the bird is unreadable.
+vintage_goshawk,nouveau,1,2,4,2,subject_unreadable;anatomy_broken;clutter,Blue fragments inside a lovely frame; the multi-bird plate has collapsed.
+wolf_flat,minimalist,1,1,2,1,subject_unreadable;silhouette_ambiguous;identity_lost,A brown shape with two peaks and one dot; the wolf's face is gone.
+wolf_flat,japanese,3,3,3,2,anatomy_broken;identity_lost;motif_pasted_on,Ears and a fox-like face are recognisable but the muzzle drips into a strange white blob.
+wolf_flat,nouveau,3,3,4,2,anatomy_broken;traced_line,Face with ears and eye rings in a rich ellipse frame; the lower face is a messy drip.
+wolf_photo,minimalist,3,3,3,3,wrong_species_read;anatomy_broken,Cute upright animal silhouette; reads as a bear or a dog rather than a wolf.
+wolf_photo,japanese,3,3,4,3,wrong_species_read;motif_pasted_on,Friendly cartoon dog with a sun at the horizon; the white muzzle patch looks odd.
+wolf_photo,nouveau,3,3,4,3,wrong_species_read;traced_line,Nice ring frame, but the animal reads as a bear and the ground outline is wobbly.
+hawk_flat,minimalist,4,3,4,4,identity_lost,Clean raptor silhouette with a hooked beak is readable; very flat and plain grey.
+hawk_flat,japanese,5,5,5,5,,Black hawk with wing line, sun, mist and branch is the best bird plate; confident and printable.
+hawk_flat,nouveau,4,4,4,4,,Blue hawk in the arch frame is clear and attractive; the colour is a bit off for a hawk.
+moose_vintage,minimalist,4,4,4,4,identity_lost,Bold moose silhouette with raised antlers and pines; reads moose despite antlers being thin paddles.
+moose_vintage,japanese,4,3,3,3,subject_too_small;empty_unresolved;identity_lost,Small moose in a large empty panel with a tree edge and leaf sprig that feel pasted on.
+moose_vintage,nouveau,4,4,4,3,anatomy_broken,Moose is clear inside the egg and arch frame; leg wires are slightly ragged but the whole is attractive.
+flowers_flat,minimalist,3,3,4,3,identity_lost;motif_repeated,Orange petal ovals and green leaves read as a flower but the poppy character is lost.
+flowers_flat,japanese,3,3,4,3,crop_bad;identity_lost;motif_repeated,Yellow oval petals with black centres read as anemones; the leaves are cut off at the bottom edge.
+flowers_flat,nouveau,3,3,3,2,clutter;colour_muddy;traced_line,Two stylised flowers with pale centres on a dark ground; the stems are a muddy tangle.

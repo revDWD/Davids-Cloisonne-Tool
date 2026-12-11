@@ -1,0 +1,70 @@
+{
+ "id": "fixture_deer",
+ "image_px": [
+  1000,
+  800
+ ],
+ "subject": {
+  "label": "deer",
+  "facing": "right",
+  "eye": [
+   790,
+   290
+  ],
+  "head": {
+   "box": [
+    700,
+    240,
+    840,
+    370
+   ],
+   "center": [
+    770,
+    305
+   ]
+  },
+  "pose": "standing",
+  "colours": {
+   "main": "#9a6a3c",
+   "secondary": "#4a3a28",
+   "accent": "#3a2a1a",
+   "eye": "#2a1a10"
+  }
+ },
+ "support": {
+  "label": "ground",
+  "contact": [
+   470,
+   640
+  ]
+ },
+ "secondary": [],
+ "setting": [],
+ "horizon": {
+  "kind": "land",
+  "y_norm": 0.8
+ },
+ "light": {
+  "kind": "none"
+ },
+ "palette": [
+  {
+   "hex": "#9a6a3c",
+   "role": "subject",
+   "area_frac": 0.1
+  },
+  {
+   "hex": "#c9d6c0",
+   "role": "sky",
+   "area_frac": 0.4
+  },
+  {
+   "hex": "#4f6a3a",
+   "role": "ground",
+   "area_frac": 0.2
+  }
+ ],
+ "notes": [
+  "FIXTURE: hand-written test input for the code path. Not a result, not a picture of anything real."
+ ]
+}

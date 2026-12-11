@@ -1,0 +1,32 @@
+{
+ "box": [
+  51,
+  58,
+  600,
+  953
+ ],
+ "label": "sunflower",
+ "clicks": [
+  {
+   "name": "flower_1",
+   "xy": [
+    331,
+    444
+   ]
+  },
+  {
+   "name": "stem_base",
+   "xy": [
+    298,
+    918
+   ]
+  },
+  {
+   "name": "leaf_tip",
+   "xy": [
+    95,
+    46
+   ]
+  }
+ ]
+}

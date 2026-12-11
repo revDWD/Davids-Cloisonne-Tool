@@ -1,0 +1,60 @@
+{
+ "box": [
+  164,
+  72,
+  1004,
+  768
+ ],
+ "label": "moose",
+ "clicks": [
+  {
+   "name": "eye",
+   "xy": [
+    292,
+    346
+   ]
+  },
+  {
+   "name": "nose",
+   "xy": [
+    174,
+    410
+   ]
+  },
+  {
+   "name": "antler_tip_l",
+   "xy": [
+    225,
+    154
+   ]
+  },
+  {
+   "name": "antler_tip_r",
+   "xy": [
+    512,
+    143
+   ]
+  },
+  {
+   "name": "tail_tip",
+   "xy": [
+    993,
+    573
+   ]
+  },
+  {
+   "name": "hoof_front",
+   "xy": [
+    522,
+    732
+   ]
+  },
+  {
+   "name": "hoof_hind",
+   "xy": [
+    901,
+    707
+   ]
+  }
+ ]
+}

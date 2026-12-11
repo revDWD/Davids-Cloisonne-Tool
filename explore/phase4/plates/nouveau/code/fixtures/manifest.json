@@ -1,0 +1,118 @@
+[
+ {
+  "id": "fixture_flower",
+  "group": "botanical",
+  "category": "flowers",
+  "kind": "plant",
+  "family": "flower",
+  "label": "flower",
+  "medium": "generated",
+  "habitat": "garden",
+  "attributes": {
+   "pose": "n/a"
+  },
+  "source": "FIXTURE",
+  "licence": "n/a"
+ },
+ {
+  "id": "fixture_landscape",
+  "group": "nature",
+  "category": "mountain",
+  "kind": "landscape",
+  "family": "landscape",
+  "label": "landscape",
+  "medium": "generated",
+  "habitat": "mountain",
+  "attributes": {
+   "pose": "n/a"
+  },
+  "source": "FIXTURE",
+  "licence": "n/a"
+ },
+ {
+  "id": "fixture_missing",
+  "group": "botanical",
+  "category": "flowers",
+  "kind": "plant",
+  "family": "flower",
+  "label": "flower",
+  "medium": "generated",
+  "habitat": "garden",
+  "attributes": {},
+  "source": "FIXTURE",
+  "licence": "n/a"
+ },
+ {
+  "id": "fixture_corrupt",
+  "group": "botanical",
+  "category": "flowers",
+  "kind": "plant",
+  "family": "flower",
+  "label": "flower",
+  "medium": "generated",
+  "habitat": "garden",
+  "attributes": {},
+  "source": "FIXTURE",
+  "licence": "n/a"
+ },
+ {
+  "id": "leopard",
+  "group": "wildlife",
+  "category": "leopard",
+  "kind": "animal",
+  "family": "felid",
+  "label": "leopard",
+  "medium": "painting",
+  "habitat": "savanna",
+  "attributes": {
+   "pose": "n/a"
+  },
+  "source": "phase 3 fallback entry",
+  "licence": "see phase 3"
+ },
+ {
+  "id": "squirrel",
+  "group": "wildlife",
+  "category": "squirrel",
+  "kind": "animal",
+  "family": "rodent",
+  "label": "squirrel",
+  "medium": "photo",
+  "habitat": "forest",
+  "attributes": {
+   "pose": "n/a"
+  },
+  "source": "phase 3 fallback entry",
+  "licence": "see phase 3"
+ },
+ {
+  "id": "heron",
+  "group": "wildlife",
+  "category": "heron",
+  "kind": "animal",
+  "family": "wader",
+  "label": "heron",
+  "medium": "flat_illustration",
+  "habitat": "wetland",
+  "attributes": {
+   "pose": "n/a"
+  },
+  "source": "phase 3 fallback entry",
+  "licence": "see phase 3"
+ },
+ {
+  "id": "fox",
+  "group": "wildlife",
+  "category": "fox",
+  "kind": "animal",
+  "family": "canid",
+  "label": "fox",
+  "medium": "flat_illustration",
+  "habitat": "prairie",
+  "attributes": {
+   "pose": "n/a"
+  },
+  "source": "phase 3 fallback entry",
+  "licence": "see phase 3"
+ }
+]

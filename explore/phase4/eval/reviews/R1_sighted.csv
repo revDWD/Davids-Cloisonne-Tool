@@ -1,0 +1,61 @@
+id,style,recog,appeal,style_fit,designed,tags,note
+bear_photo,minimalist,3,3,4,4,silhouette_ambiguous;anatomy_broken,Smooth blob reads as a bear only by posture; head and shoulder lose all grizzly character.
+bear_photo,japanese,3,3,3,3,anatomy_broken,"Cute but the head is lumpy and the tree, cloud and ground are generic furniture."
+bear_photo,nouveau,4,4,4,3,traced_line,"Best bear silhouette, but the outline wobbles like a photo trace inside a very ornate frame."
+bear_vintage,minimalist,3,3,4,4,wrong_species_read;anatomy_broken,"Snout and humped back read as an anteater, not a bear."
+bear_vintage,japanese,3,3,3,3,anatomy_broken,Friendly cartoon bear with a stray white gap on the flank.
+bear_vintage,nouveau,3,3,4,2,traced_line;anatomy_broken,Ragged outline and a white hole in the body undermine a handsome frame.
+branches_photo,minimalist,2,2,3,2,scene_misread;identity_lost;silhouette_ambiguous,A green slab and a black twig; the feathery acacia and yellow blossom are gone.
+branches_photo,japanese,2,2,3,2,identity_lost;subject_too_small;empty_unresolved,Small leaf clump jammed into the bottom edge under an empty sky and a decorative sun.
+branches_photo,nouveau,1,2,3,1,subject_too_small;empty_unresolved;clutter;unbuildable_detail;identity_lost,Tiny scribbled subject under a huge blank blue field; unbuildable.
+deer_painting,minimalist,2,2,4,2,anatomy_broken;identity_lost;silhouette_ambiguous,"Polygonal body with a hook head; no antlers, so not a stag."
+deer_painting,japanese,2,2,3,2,anatomy_broken;identity_lost,"Same lumpy body, cute eye, no antlers."
+deer_painting,nouveau,3,3,4,2,anatomy_broken;traced_line,"Antlers and legs return so it reads as a deer, but the body is a boxy slab with doubled outlines."
+flowers_photo,minimalist,1,3,3,3,subject_unreadable;scene_misread;wrong_species_read,"A pleasant twig with red buds, but no poppies at all."
+flowers_photo,japanese,1,2,3,2,subject_unreadable;scene_misread;crop_bad,Wandering stem with floating leaves and a cloud sliver.
+flowers_photo,nouveau,1,3,4,2,subject_unreadable;clutter;wrong_species_read,"Decorative scene, but the poppy field became a spindly branch."
+hawk_vintage,minimalist,2,2,3,1,traced_line;anatomy_broken;silhouette_ambiguous,Two hawks merged into one grey ragged blob; only the hooked head says bird of prey.
+hawk_vintage,japanese,3,3,4,2,traced_line;anatomy_broken,"Dark silhouette on a branch reads as a raptor, but the outline is ragged."
+hawk_vintage,nouveau,2,2,4,2,traced_line;clutter;unbuildable_detail;anatomy_broken,"Two tangled birds with fragmented cells and black outlines; lovely frame, bad subject."
+heron_photo,minimalist,2,3,4,4,wrong_species_read;anatomy_broken,Clean slab with a plume reads as a penguin or night heron; legs missing.
+heron_photo,japanese,3,4,5,4,wrong_species_read;anatomy_broken,"Handsome grey bird over wave bands and reeds; reads night heron, not great blue."
+heron_photo,nouveau,3,4,5,4,wrong_species_read;anatomy_broken,Elegant but small bird in an oval; legless and plumed.
+heron_photo_2,minimalist,3,3,4,4,motif_pasted_on;anatomy_broken,Flying bird silhouette works but the green ellipse and ghost moon are arbitrary.
+heron_photo_2,japanese,4,4,5,4,anatomy_broken,Bold black flier against a red sun reads as a heron or crane in flight; wings lose feather detail.
+heron_photo_2,nouveau,3,4,5,3,anatomy_broken,"Rich blue frame, but the bird is small with a stray leg scrap."
+illus_songbird_midcentury,minimalist,1,2,3,2,wrong_species_read;anatomy_broken;identity_lost;scene_misread,Reads as a seal or slug; no bird silhouette survived the foliage.
+illus_songbird_midcentury,japanese,1,2,3,2,wrong_species_read;anatomy_broken;identity_lost,Grey seal-like blob beside a tree trunk.
+illus_songbird_midcentury,nouveau,1,3,4,2,wrong_species_read;anatomy_broken;identity_lost;traced_line,Pretty frame around a pale blue creature that is not a bird.
+ink_landscape,minimalist,1,2,3,3,scene_misread;identity_lost;empty_unresolved,Two blobs of colour; the pines and the moon are absent.
+ink_landscape,japanese,2,3,4,3,scene_misread;identity_lost,"Sun, mist and a cliff edge feel appropriately Japanese but do not depict the scroll."
+ink_landscape,nouveau,2,3,4,3,scene_misread;identity_lost,Moon and spikes in an arch are attractive but do not depict the pines.
+leaves_flat,minimalist,4,4,4,5,,Confident one-cell maple silhouette; veins are dropped but the shape reads at once.
+leaves_flat,japanese,5,3,3,3,unbuildable_detail;motif_pasted_on,"Good leaf with veins, but the long sliver cloud and a sun feel pasted on."
+leaves_flat,nouveau,5,4,5,4,,Veined leaf in an arched stained-glass frame is a clear success.
+leaves_photo,minimalist,2,2,3,2,silhouette_ambiguous;identity_lost;traced_line,Wobbly green blob; the lobed oak form is lost.
+leaves_photo,japanese,3,2,3,2,crop_bad;traced_line;scene_misread,"Leaf with a rigid vein fan, cropped off the bottom."
+leaves_photo,nouveau,3,3,4,2,traced_line;identity_lost,Frame is nice but the leaf is a ragged mop.
+moose_photo,minimalist,3,3,4,3,anatomy_broken;identity_lost,"Calf-like moose on a hill, head and ear awkward, no antlers."
+moose_photo,japanese,3,3,4,3,anatomy_broken;subject_too_small,Cute small moose beside a trunk and a twig; sparse.
+moose_photo,nouveau,3,3,4,3,traced_line;anatomy_broken,Reads deer or moose calf; body outlined doubly and a white hole in the shoulder.
+mountain_photo,minimalist,3,3,4,4,empty_unresolved;scene_misread,"Four flat bands: sky, sea-like blue, hills; the mountain drama is gone."
+mountain_photo,japanese,3,4,5,4,scene_misread,Layered lilac hills with a pale sun and mist strips are classic and calm.
+mountain_photo,nouveau,3,4,4,4,scene_misread,Rippled bands in a rounded frame with leaf corners; pleasant but generic.
+owl_flat,minimalist,4,3,4,4,identity_lost,"Ear tufts say owl but the face, the owl's key identifier, is just one dot."
+owl_flat,japanese,5,4,5,5,,Black body with grey face disc and scallops under a red sun is a confident woodblock owl.
+owl_flat,nouveau,5,4,5,5,,"Blue owl with ringed eyes in an arched window is a strong, buildable design."
+owl_photo,minimalist,3,3,4,4,identity_lost;wrong_species_read,"Round bird on a stick, no face disc; could be any small bird."
+owl_photo,japanese,4,4,5,4,,Brown face mask and wing scallops give a clear little owl against a red sun.
+owl_photo,nouveau,4,4,4,3,traced_line,Owl with ringed eyes in a medallion reads well; legs and outline a bit scratchy.
+river_painting,minimalist,2,3,4,3,scene_misread;identity_lost;empty_unresolved,Beige hills with a green pond are abstract and the river is not readable.
+river_painting,japanese,3,4,5,4,,"Lilac valley, pale lake and green banks make a calm, convincing layered landscape."
+river_painting,nouveau,3,4,4,3,scene_misread,Blue bands and a dark lake in a tidy frame; wavy edges are a little wandering.
+hawk_flat,minimalist,4,3,4,4,identity_lost,"Hooked beak reads raptor, but a grey slab loses the plumage."
+hawk_flat,japanese,5,4,5,5,,Black hawk with brow line and red sun is bold and well simplified.
+hawk_flat,nouveau,4,4,4,4,,"Blue hawk in a medallion reads well, though its tail merges into a lump."
+moose_vintage,minimalist,4,4,4,4,identity_lost,Strong upright silhouette; paddle antlers collapse into two raised arms.
+moose_vintage,japanese,4,3,4,3,subject_too_small;empty_unresolved,"Cute moose but small, with a big empty sky and a cloud sliver cutting the trunk."
+moose_vintage,nouveau,4,4,4,3,traced_line,Antlers and long legs read as moose in a Gothic arch; the body is a doubled-line mess.
+flowers_flat,minimalist,2,3,4,3,identity_lost;wrong_species_read;silhouette_ambiguous,Orange ovals read as berries or a pom-pom; the poppy petals are gone.
+flowers_flat,japanese,2,3,3,3,identity_lost;wrong_species_read;crop_bad,Yellow ovals with black centres look like anemones; colour and crop depart from source.
+flowers_flat,nouveau,2,3,4,2,identity_lost;clutter;traced_line,"Dark stained-glass frame, but flowers are tiny and the leaves a tangle."

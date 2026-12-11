@@ -1,0 +1,313 @@
+[
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "owl_photo",
+  "score": 0.9804046750068665,
+  "box_frac": 0.47511061946902655,
+  "area_frac": 0.21166666666666667,
+  "t": 9.002591133117676,
+  "clicks": [
+   "eye_l",
+   "eye_r",
+   "beak",
+   "tail_tip",
+   "foot_l",
+   "foot_r"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "owl_photo_2",
+  "score": 0.9385743737220764,
+  "box_frac": 0.744421526686456,
+  "area_frac": 0.2852659722222222,
+  "t": 7.121852159500122,
+  "clicks": [
+   "eye_l",
+   "eye_r",
+   "beak",
+   "ear_tip_l",
+   "ear_tip_r"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "eagle_photo",
+  "score": 0.9808890223503113,
+  "box_frac": 0.30449109933414864,
+  "area_frac": 0.17339204545454545,
+  "t": 7.677576541900635,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "wing_tip_near",
+   "wing_tip_far"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "heron_photo",
+  "score": 0.966217041015625,
+  "box_frac": 0.40519727891156465,
+  "area_frac": 0.08511578044596912,
+  "t": 7.037354469299316,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "foot"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "heron_photo_2",
+  "score": 0.9498462080955505,
+  "box_frac": 0.405287047692111,
+  "area_frac": 0.20492708333333334,
+  "t": 6.88445782661438,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "foot_tip",
+   "wing_tip_near",
+   "wing_tip_far"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "hawk_photo",
+  "score": 0.970967173576355,
+  "box_frac": 0.5600098204264871,
+  "area_frac": 0.15165626999360204,
+  "t": 6.769396543502808,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "foot"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "owl_vintage",
+  "score": 0.9772249460220337,
+  "box_frac": 0.6301455301455301,
+  "area_frac": 0.2689738607275649,
+  "t": 6.497769355773926,
+  "clicks": [
+   "eye_l",
+   "eye_r",
+   "beak",
+   "tail_tip",
+   "foot_l",
+   "foot_r"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "eagle_vintage",
+  "score": 0.9582926630973816,
+  "box_frac": 0.5287228497579505,
+  "area_frac": 0.443831773440712,
+  "t": 6.972790002822876,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "wing_tip",
+   "talon_l",
+   "talon_r"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "heron_vintage",
+  "score": 0.8929782509803772,
+  "box_frac": 0.5541382786960374,
+  "area_frac": 0.21365489130434784,
+  "t": 6.131838321685791,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "foot"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "hawk_vintage",
+  "score": 0.9447752237319946,
+  "box_frac": 0.44767235050594495,
+  "area_frac": 0.2826592503628548,
+  "t": 5.796462774276733,
+  "clicks": [
+   "eye_upper",
+   "beak_upper",
+   "tail_upper",
+   "eye_lower",
+   "beak_lower",
+   "tail_lower"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "heron_flat",
+  "score": 0.9736687541007996,
+  "box_frac": 0.2610560171535781,
+  "area_frac": 0.16513671875,
+  "t": 3.6194589138031006,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "foot_l",
+   "foot_r"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "ink_heron",
+  "score": 0.9548487663269043,
+  "box_frac": 0.3340129449838188,
+  "area_frac": 0.20547422342080104,
+  "t": 1.5663301944732666,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "foot"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "woodcut_heron",
+  "score": 0.7889246940612793,
+  "box_frac": 0.2979621830306221,
+  "area_frac": 0.051639020537124804,
+  "t": 1.4246671199798584,
+  "clicks": [
+   "beak_tip",
+   "eye"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "woodcut_wren",
+  "score": 0.9453094601631165,
+  "box_frac": 0.2978629654108835,
+  "area_frac": 0.02175523349436393,
+  "t": 1.3759710788726807,
+  "clicks": [
+   "beak_tip",
+   "eye",
+   "tail_tip"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "vintage_goshawk",
+  "score": 0.8964957594871521,
+  "box_frac": 0.5314147492116673,
+  "area_frac": 0.38315414039077844,
+  "t": 1.5153412818908691,
+  "clicks": [
+   "eye_top",
+   "beak_top",
+   "tail_top",
+   "eye_left",
+   "eye_right",
+   "foot_top"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "vintage_cardinal",
+  "score": 0.8461320400238037,
+  "box_frac": 0.42021980186873803,
+  "area_frac": 0.23786657355116494,
+  "t": 1.432584524154663,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "crest_tip",
+   "tail_tip"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "owl_flat",
+  "score": 0.9590092897415161,
+  "box_frac": 0.6709063441566092,
+  "area_frac": 0.3055429458618164,
+  "t": 1.5536937713623047,
+  "clicks": [
+   "eye_l",
+   "eye_r",
+   "beak",
+   "ear_tip_l",
+   "ear_tip_r",
+   "foot_l",
+   "foot_r"
+  ]
+ },
+ {
+  "route": "box+clicks+background negatives (6)",
+  "id": "eagle_flat",
+  "score": 0.9528499841690063,
+  "box_frac": 0.47491348439105857,
+  "area_frac": 0.45149898529052734,
+  "t": 3.2915937900543213,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "wing_tip_l",
+   "wing_tip_r",
+   "talon_l",
+   "talon_r"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "hawk_flat",
+  "score": 0.9558812379837036,
+  "box_frac": 0.5955596431527638,
+  "area_frac": 0.30695056915283203,
+  "t": 1.4846484661102295,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "foot_l",
+   "foot_r"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "illus_owl_nouveau",
+  "score": 0.8897491097450256,
+  "box_frac": 0.7263613719103277,
+  "area_frac": 0.3427858352661133,
+  "t": 1.4826085567474365,
+  "clicks": [
+   "eye_l",
+   "eye_r",
+   "beak",
+   "foot_l",
+   "foot_r"
+  ]
+ },
+ {
+  "route": "box+clicks",
+  "id": "illus_songbird_midcentury",
+  "score": 0.9267762899398804,
+  "box_frac": 0.6495564005069708,
+  "area_frac": 0.2095470428466797,
+  "t": 2.931527614593506,
+  "clicks": [
+   "eye",
+   "beak_tip",
+   "tail_tip",
+   "foot"
+  ]
+ }
+]

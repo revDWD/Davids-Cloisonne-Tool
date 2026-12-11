@@ -1,0 +1,11 @@
+{
+ "id": "fixture_landscape",
+ "kind": "landscape",
+ "family": "landscape",
+ "label": "landscape",
+ "habitat": "mountain",
+ "group": "nature",
+ "attributes": {
+  "pose": "n/a"
+ }
+}

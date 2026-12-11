@@ -1,0 +1,60 @@
+{
+ "box": [
+  24,
+  58,
+  1200,
+  1156
+ ],
+ "label": "deer",
+ "clicks": [
+  {
+   "name": "eye_left_deer",
+   "xy": [
+    492,
+    474
+   ]
+  },
+  {
+   "name": "nose_left_deer",
+   "xy": [
+    570,
+    549
+   ]
+  },
+  {
+   "name": "eye_buck",
+   "xy": [
+    864,
+    451
+   ]
+  },
+  {
+   "name": "nose_buck",
+   "xy": [
+    732,
+    549
+   ]
+  },
+  {
+   "name": "ear_tip_left_deer",
+   "xy": [
+    396,
+    283
+   ]
+  },
+  {
+   "name": "ear_tip_buck",
+   "xy": [
+    1104,
+    266
+   ]
+  },
+  {
+   "name": "antler_tip_buck",
+   "xy": [
+    732,
+    139
+   ]
+  }
+ ]
+}

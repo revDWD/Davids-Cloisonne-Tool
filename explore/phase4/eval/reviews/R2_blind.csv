@@ -1,0 +1,61 @@
+code,panel,subject_guess,confidence,style_guess
+P246,A,a squirrel running,3,minimalist
+P246,B,a squirrel running,3,nouveau
+P246,C,a squirrel by a tree,3,japanese
+P250,A,a stag head with antlers,3,minimalist
+P250,B,a stag head with antlers,3,nouveau
+P250,C,a stag head with antlers,3,japanese
+P265,A,gourds or pumpkins with leaves and vine,2,japanese
+P265,B,gourds or pumpkins with leaves,2,minimalist
+P265,C,gourds or pumpkins with leaves and vine,2,nouveau
+P310,A,a moose,3,minimalist
+P310,B,a moose,3,japanese
+P310,C,a moose,3,nouveau
+P320,A,an unidentifiable animal or bird,1,japanese
+P320,B,an unidentifiable animal or bird,1,minimalist
+P320,C,an unidentifiable animal or bird,1,nouveau
+P398,A,a fox or small carnivore walking,2,japanese
+P398,B,a fox or small carnivore walking,2,nouveau
+P398,C,a fox or small carnivore walking,2,minimalist
+P440,A,a deer with antlers standing,3,minimalist
+P440,B,a deer with antlers standing,3,nouveau
+P440,C,a deer with antlers standing,3,japanese
+P491,A,a wren perched on a branch,3,minimalist
+P491,B,a wren perched on a branch,3,japanese
+P491,C,a wren perched,3,nouveau
+P586,A,a blue flower with a branch,2,japanese
+P586,B,a blue flower with a branch,2,nouveau
+P586,C,a blue flower with a branch,2,minimalist
+P594,A,a fox or wolf walking (badly drawn),2,japanese
+P594,B,a fox or wolf walking (badly drawn),2,nouveau
+P594,C,a bear or wolf walking (badly drawn),1,minimalist
+P717,A,a stag head with antlers (broken),2,minimalist
+P717,B,a stag head with antlers (broken),2,nouveau
+P717,C,a stag head with antlers (broken),2,japanese
+P746,A,a moose,3,minimalist
+P746,B,a moose,2,japanese
+P746,C,a moose,3,nouveau
+P783,A,a fox sitting,3,minimalist
+P783,B,a fox sitting,2,nouveau
+P783,C,a fox sitting,3,japanese
+P849,A,a heron or stork head,2,nouveau
+P849,B,a heron or stork head,2,japanese
+P849,C,a heron or stork head,2,minimalist
+P871,A,a mountain valley landscape,3,minimalist
+P871,B,a mountain valley with lake and sun,3,japanese
+P871,C,a mountain valley landscape,3,nouveau
+P872,A,anemone or ranunculus flowers with leaves,3,nouveau
+P872,B,anemone flowers with leaves,3,japanese
+P872,C,orange flowers with leaves,2,minimalist
+P898,A,a hawk or falcon perched on a branch,3,japanese
+P898,B,a hawk or falcon perched,3,minimalist
+P898,C,a hawk or falcon perched,3,nouveau
+P923,A,an eagle or hawk with wings spread,3,japanese
+P923,B,an owl or eagle with wings spread,2,minimalist
+P923,C,an eagle or hawk with wings spread,3,nouveau
+P928,A,a waterfall in a gorge,3,nouveau
+P928,B,a waterfall,2,minimalist
+P928,C,a waterfall cropped close,2,japanese
+P940,A,a large bird in flight (heron or gull),2,nouveau
+P940,B,a large bird in flight,2,minimalist
+P940,C,a large bird in flight,2,japanese

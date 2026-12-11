@@ -1,0 +1,25 @@
+{
+ "box": [
+  216,
+  72,
+  684,
+  984
+ ],
+ "label": "conifer",
+ "clicks": [
+  {
+   "name": "treetop",
+   "xy": [
+    433,
+    83
+   ]
+  },
+  {
+   "name": "trunk_base",
+   "xy": [
+    467,
+    948
+   ]
+  }
+ ]
+}
