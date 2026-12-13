@@ -15,8 +15,8 @@ subject drawings cheaply, before any architecture change? Gate as specified: **>
 recoveries, and no new failures among currently-passing drawings**, judged by blind human
 comparison (old vs. new, per arm), never self-scored by an agent.
 
-**Gate status: not evaluable. No arm ran. Pending both (a) running the three arms and (b)
-human blind review.** This is reported, not assumed passed or failed.
+**Gate status: not evaluable. All reproducible arm runs completed; human blind review has
+not been performed.** This is reported, not assumed passed or failed.
 
 ## 2. What is measured (done, verified this session)
 
@@ -126,17 +126,21 @@ variants, then the same candidate score and connected-component rule; BiRefNet r
 no-prompt arm by design. Each successful call converts its mask to ink and runs the shared
 `web/` outline engine through `explore/harness/run.mjs`.
 
-An available-source sweep is running on the 60 ids present when the process started
-(180 arm calls). The three late-arriving `wds_inaturalist` sources will be processed as a
-resumed three-id shard, bringing the complete reproducible set to 63 ids. Earlier
-16-id partial output from the first runner version is not used as evidence because that
-version did not reproduce the Phase 4 multi-prompt candidate selection. A per-call
-checkpoint is written after every call so an interruption can be resumed without silently
-discarding completed work.
+The completed sweep covers all 63 reproducible source ids (189 requested arm calls):
+187 completed through the shared outline engine and 2 BiRefNet calls recorded as errors
+because they produced degenerate empty masks (`forest_photo`, `prairie_photo`). There are
+22 of the 24 Phase 4 `subj_quality == failed` ids in this runnable cohort; only
+`branches_flat` and `trees_flat` are excluded because their source provenance is empty.
+The remaining 41 runnable ids provide the requested no-new-failure control cohort.
+Earlier partial output from a runner that did not reproduce Phase 4 multi-prompt selection
+is not used as evidence. Per-call checkpoints allow interruption without rerunning
+successful calls.
 
-Blind sheets are generated only after a completed aggregate result exists. **No human
-blind review has been performed, no recovery or regression count exists, and the DCT23
-gate remains not evaluable.**
+The completed aggregate produced 124 randomized, paired blind sheets (SlimSAM versus
+SAM 2.1 Large/BiRefNet), a blank scoring template and a separate sealed key under
+`scratch/session-external/p4ablation/available60_parity/review/`. **No human blind review
+has been performed, no recovery or regression count exists, and the DCT23 gate remains
+not evaluable.**
 
 ## 4. Exact reproduction path for the next session
 
@@ -169,8 +173,9 @@ $env:HF_HOME = "C:\Users\<you>\davids-cloisonne-tool\scratch\session-external\hf
   `squirrel_photo` (no original URL recorded anywhere, including
   `docs/DCT_FAILURE_ANALYSIS.md`); `heron_flat`, `fox_flat` (generated, but no prompt/seed
   recorded). None of these 8 were fabricated or substituted.
-- **Runner status:** the 60-id sweep is in progress, followed by the 3-id late-source
-  shard. Human blind review and the DCT23 gate remain not complete.
+- **Runner status:** all 63 reproducible ids x 3 arms completed (187 ok, 2 explicit
+  BiRefNet degenerate-mask errors). 124 blind sheets are ready; human review and the DCT23
+  gate remain not complete.
 
 ## 6. Scope note
 
