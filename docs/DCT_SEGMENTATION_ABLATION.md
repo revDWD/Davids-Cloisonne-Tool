@@ -232,3 +232,87 @@ failures; no app/designed-subject files touched):
   concurrently during this session from other in-progress work on the arm-execution
   pipeline, were subsequently smoke-tested and reviewed, and are part of the resumed
   segmentation diagnostic.
+
+## 8. Style-plate adapter (`style_bridge.py`) — follow-on to section 6
+
+Section 6's "separate follow-on step" (running ablation masks through the exploratory
+per-style Python subject-design stages, not just the shared outline engine) has a working
+first adapter:
+`explore/bench_seg/p4ablation/style_bridge.py` (new file, this follow-on; no existing file
+in this repo was edited to build it — confirmed with `git status`/`git diff`).
+
+**What it does:** for a given phase4 id and segmentation arm, it (a) computes a mask by
+calling `arms.segment()` unmodified (the same segmentation code `run.py` uses — `run.py`
+itself does not persist a raw mask, only an ink raster for the harness engine, so the mask
+is computed directly rather than reinterpreting that derived artifact), (b) stages that
+mask plus the id's existing testset inputs into a scratch work directory laid out exactly
+as the real phase4 stage scripts expect, then (c) runs the real, unmodified phase4
+composer module for that id's family (`stage_mammals/design2.py` or `stage_birds/birds.py`)
+in a fresh subprocess, producing the three real styles (minimalist/japanese/nouveau) per
+id. No stage/composer file is edited, and no per-picture constant is introduced; every
+design decision stays inside the phase4 modules. Full rationale (dead sandbox paths,
+`ids`/`common_ids` module shadowing, the `common.py` name collision between this
+workstream and phase4's shared toolkit) is in the module's own docstring.
+
+### 8.1 Style-specific subject-drawing completion (executed and verified this session)
+
+**Two (id, arm) combinations produced all three style-specific subject drawings:**
+`deer_photo` x `slimsam` -> `scratch/session-external/p4ablation/style_plates/slimsam/
+subjects/deer_photo/{minimalist,japanese,nouveau}.{svg,json,png}` (9 files; mammal family,
+smoke-tested as instructed before generalizing). The Phase 4 **subject-design** code ran to
+completion and reported curve counts
+(minimalist 5, japanese 10, nouveau 13 curves) and one note ("antler tips derived from
+segmentation residue (extent only), no maker clicks" — phase4's own wording, unedited).
+`owl_photo` x `slimsam` ran through the bird route and produced
+`minimalist/japanese/nouveau` with 7/9/13 curves plus the bird contact row. The
+ablation-runner call directory is growing in a separate process;
+its count is intentionally not frozen in this document. Completed successful calls can be
+checked in `scratch/session-external/p4ablation/available60_parity/calls/`, and any completed
+mammal/bird call can be plated with `style_bridge.py --ids <id> --arms <arm>`.
+
+These outputs are style-specific subject drawings/previews, not final 300 mm composed
+cloisonne plates. The final minimalist/Japanese/nouveau composition programmes have not yet
+consumed these ablation fixtures in the current adapter; that is the next incomplete step.
+
+### 8.2 Remaining broad run
+
+The bird family (`stage_birds/birds.py`, 21 ids) is fully routed and has its own composer
+bootstrap in `style_bridge.py` (mask written to `scenes/<id>/subject.png`, `birds.design()`
++ `birds.write_all()` invoked the same way as the mammal path). The `owl_photo` x SlimSAM
+smoke test is verified above, but the bird family sweep and both non-control arms remain
+unrun at plate level.
+
+### 8.3 Exact blockers, non-animal categories (reasoned, not worked around)
+
+- **Plants (14 ids, `stage_plants/`): not supported, structurally.** `pl.py`'s
+  `plant_mask()` and per-part finders (`pick_point_mask`, used for flower heads/fruits)
+  consume a *set* of masks cached in `scenes/<id>/raw_sam.npz` — one whole box+click mask
+  **and** one mask per individual maker.json click — produced by a dedicated SAM-embedding
+  step (`stage_plants/seg.py`). `arms.segment()` (the ablation's segmentation API) returns
+  one whole-subject mask per call; it has no per-click output. Adding one would mean
+  extending `arms.py` (ablation-runner core, out of this task's scope) or reimplementing
+  plant masking from scratch (explicitly disallowed: "never a reimplementation"). No plant
+  id was attempted; `style_bridge.py`'s `UNSUPPORTED_FAMILIES` table states this reason
+  verbatim and routes every plant id to `blocked`/`unsupported_family` rather than
+  skipping it silently or faking a single-mask substitute.
+- **Landscapes (12 ids, `stage_landscapes/`): no segmentation arm applies.** `ls.py`
+  composes from a cached monocular depth map (`scenes/<id>/depth.png`, a separate
+  DepthAnything-V2-small model); its own `meta.json['route']` field says "no SAM" in the
+  original phase4 run. There is no segmentation step to ablate for these ids. Per the
+  task's own instruction ("where a segmentation arm is not relevant, state that and avoid
+  fabricating a comparison"), `style_bridge.py` reports every landscape id as
+  `blocked`/`unsupported_family` with that reason, rather than running one depth-based
+  composition and presenting it as a 3-arm result it is not.
+
+### 8.4 Remaining work (not started, honestly listed)
+
+- Run `style_bridge.py --ids available --arms slimsam,sam2_large,birefnet` (or shard by
+  `--ids`) as more (id, arm) ablation-runner calls complete, to cover the rest of the 24
+  mammal ids and all 21 bird ids with a local source picture. No scores or quality
+  judgements are produced by this adapter — only plates and per-id composer notes/curve
+  counts, matching this task's "no scores" constraint.
+- First bird-id execution and visual check (section 8.2 is unexecuted code, not a verified
+  result).
+- Plants and landscapes remain out of scope for this adapter for the structural reasons in
+  8.3; a landscape style re-run without an arm axis (depth-only, no comparison claimed)
+  would be a distinct, separately-scoped task, not an extension of this one.
