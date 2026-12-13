@@ -21,4 +21,3 @@ for _p in (P2_LINE, P2B_FACE):
 
 import designline as dl  # noqa: E402
 import fc  # noqa: E402  (fc.py inserts a dead scratchpad path at import time; harmless no-op here)
-
