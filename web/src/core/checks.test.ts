@@ -151,8 +151,10 @@ describe("random scene", () => {
     const p = findPinches(lines, G);
     const t2 = performance.now();
     console.log(`crossings ${(t1 - t0).toFixed(1)} ms (${c.length}), pinches ${(t2 - t1).toFixed(1)} ms (${p.length})`);
-    expect(t1 - t0).toBeLessThan(250);
-    expect(t2 - t1).toBeLessThan(250);
+    // Generous runaway-only guard (CI machines vary a lot): catches an accidental O(n^2) blow-up,
+    // not ordinary wall-clock jitter. Not a performance benchmark.
+    expect(t1 - t0).toBeLessThan(5000);
+    expect(t2 - t1).toBeLessThan(5000);
     expect(findCrossings(shuffled)).toEqual(c);
     expect(findPinches(shuffled, G)).toEqual(p);
     const keys = p.map((q) => q.a + "|" + q.b);

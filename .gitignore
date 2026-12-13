@@ -14,3 +14,6 @@ dist/
 projects/
 *.dct.json
 *.pcproj.json
+
+# Workstream 1 (segmentation ablation): external images, model caches, generated test artifacts
+scratch/

@@ -106,6 +106,14 @@ only.
   - The subject drawing, mostly the cut-out, decides the plate.
   - Japanese-inspired and Art Nouveau tie, and Minimalist is weakest.
   - The choice between templates and AI redraw is still open.
+- 2026-12-13: the first manufacturability pass now flags cells that vanish or split under assumed
+  inward wire-thickness and fill-clearance offsets, and a research-only local compare-and-choose
+  page was added for imported Phase 4 candidates. Software-checked only; no physical claims.
+- 2026-12-13: DCT23 permits one time-boxed segmentation diagnostic to separate subject finding
+  from subject drawing without reopening DCT9. The session prepared the external data/model
+  handoff but did not run an arm or reach its blind-review gate. In parallel, per-family canid,
+  ursid and antlered-ungulate subject rules were prototyped from maker clicks; their composer
+  renders and blind review remain unrun. These picture-derived fixtures stay outside the repo.
 - Not built: regional re-derivation (the whole ink is derived again after each edit), a
   piece-scaled default for the detail slider (still the card's), styles and the subject layer in
   the app (phase 3), fill media other than sand.
