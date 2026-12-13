@@ -55,7 +55,7 @@ woodcut_heron
   `ERR_UNSUPPORTED_ESM_URL_SCHEME`.
 
 ### 2.3 Source images re-fetched (measured, updated this resumed session; now spans all 71 ids, not just the 24 failures)
-**60 of all 71** phase4 testset ids now have a locally re-fetched source picture, each
+**63 of all 71** phase4 testset ids now have a locally re-fetched source picture, each
 re-downloaded or regenerated from the exact provenance recorded in
 `explore/phase4/testset/manifest.json`'s `source` field, resized to that manifest's
 recorded width/height so `maker.json` box/click prompts (recorded in source pixels) still
@@ -97,7 +97,7 @@ dimensions, byte size, and exact blocker text where applicable) is written to
   source does not match that exact pattern, so it cannot silently fabricate a stand-in
   for an unrecorded prompt).
 
-### 2.4 Not fetched: 11 of 71 ids, split into a genuine blocker (8) and a time-boxed stop (3)
+### 2.4 Not fetched: 8 genuine provenance blockers
 
 **8 ids are a genuine provenance blocker, not fabricated:**
 
@@ -110,15 +110,8 @@ dimensions, byte size, and exact blocker text where applicable) is written to
 None of these 8 were downloaded, reconstructed, or approximated with a substitute image;
 `inventory.json` marks each `status: "blocked"` with the exact reason text above.
 
-**3 ids are reproducible but were not completed before this session's time-box, not a hard
-blocker:** `deer_photo_2` (re-attempted under the corrected `0.webp` image-column name
-after the first attempt failed — see below — but the rerun was stopped before it reached
-this id's shard again), `elk_photo`, `hawk_photo` — all three are `wds_inaturalist`
-ids whose shard (6 and 23 respectively) is late in the stream; the batched fetch was
-stopped on request mid-run after recovering 8 of the batch's 10 pending ids. Reproduce
-with `fetch_hf2.py deer_photo_2 elk_photo hawk_photo` (needs roughly the time to stream
-to shard 23 of the `haideraltahan/wds_inaturalist` `test` split, observed to be the
-dominant cost in this session, on the order of 10+ minutes of network streaming).
+The remaining reproducible late-shard ids (`deer_photo_2`, `elk_photo`, `hawk_photo`)
+subsequently completed and are included in the 63/71 fetched count.
 
 One real bug found and fixed in `fetch_hf2.py` this session: the `wds_inaturalist`
 dataset's image column is named `"0.webp"`, not `jpg`/`png`/`image` as the original
@@ -133,7 +126,9 @@ variants, then the same candidate score and connected-component rule; BiRefNet r
 no-prompt arm by design. Each successful call converts its mask to ink and runs the shared
 `web/` outline engine through `explore/harness/run.mjs`.
 
-An available-source sweep is now running on the 60 local ids (180 arm calls). Earlier
+An available-source sweep is running on the 60 ids present when the process started
+(180 arm calls). The three late-arriving `wds_inaturalist` sources will be processed as a
+resumed three-id shard, bringing the complete reproducible set to 63 ids. Earlier
 16-id partial output from the first runner version is not used as evidence because that
 version did not reproduce the Phase 4 multi-prompt candidate selection. A per-call
 checkpoint is written after every call so an interruption can be resumed without silently
@@ -149,23 +144,19 @@ gate remains not evaluable.**
 # from repo root
 $env:HF_HOME = "C:\Users\<you>\davids-cloisonne-tool\scratch\session-external\hf_cache"
 
-# 1. finish fetching the three remaining reproducible ids
-.\explore\bench_seg\venv\Scripts\python.exe explore\bench_seg\p4ablation\fetch_hf2.py `
-  deer_photo_2 elk_photo hawk_photo
-
-# 2. run all local inputs; successful per-call checkpoints are reused on resume
+# 1. run all local inputs; successful per-call checkpoints are reused on resume
 .\explore\bench_seg\venv\Scripts\python.exe explore\bench_seg\p4ablation\run.py `
   --ids available --arms slimsam,sam2_large,birefnet `
   --out scratch\session-external\p4ablation\available60_parity
 
-# 3. build blind, randomized, sealed-key comparison sheets
+# 2. build blind, randomized, sealed-key comparison sheets
 .\explore\bench_seg\venv\Scripts\python.exe explore\bench_seg\p4ablation\review_sheets.py `
   --out scratch\session-external\p4ablation\available60_parity
 ```
 
 ## 5. Labels
 
-- **Measured**: the 24-id list; environment build; all 3 models' load success; now **60 of
+- **Measured**: the 24-id list; environment build; all 3 models' load success; now **63 of
   all 71** manifest ids' re-fetched or regenerated source images, their provenance kind,
   and their pixel dimensions (recorded in `scratch/session-external/inventory.json`); the
   exact 8 ids whose provenance is genuinely unrecoverable and why; the 3 ids left
@@ -178,10 +169,8 @@ $env:HF_HOME = "C:\Users\<you>\davids-cloisonne-tool\scratch\session-external\hf
   `squirrel_photo` (no original URL recorded anywhere, including
   `docs/DCT_FAILURE_ANALYSIS.md`); `heron_flat`, `fox_flat` (generated, but no prompt/seed
   recorded). None of these 8 were fabricated or substituted.
-- **Not yet fetched (reproducible, time-boxed)**: `deer_photo_2`, `elk_photo`,
-  `hawk_photo` — all `wds_inaturalist` ids in late shards; reproduce with
-  `fetch_hf2.py deer_photo_2 elk_photo hawk_photo`. The runner is in progress, but human
-  blind review and the DCT23 gate remain not complete.
+- **Runner status:** the 60-id sweep is in progress, followed by the 3-id late-source
+  shard. Human blind review and the DCT23 gate remain not complete.
 
 ## 6. Scope note
 
@@ -225,7 +214,7 @@ failures; no app/designed-subject files touched):
 - `scratch/session-external/inventory.json` (new, gitignored): machine-readable per-id
   fetch status, provenance kind, dimensions, and exact blocker text for all 71 ids.
 - `docs/DCT_SEGMENTATION_ABLATION.md` (this file): sections 2.3, 2.4, and 5 updated with
-  the new 60/71 count and the narrowed set of blockers/incomplete ids.
+  the 63/71 count and the narrowed set of eight provenance blockers.
 - Runner files present in `explore/bench_seg/p4ablation/`
   (`arms.py`, `common.py`, `harness_bridge.py`, `ink.py`, `README.md`,
   `review_sheets.py`, `run.py`, `smoke_test.py`): these appeared

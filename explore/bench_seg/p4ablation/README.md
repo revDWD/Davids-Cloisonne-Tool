@@ -77,16 +77,15 @@ locally-fetched picture, rather than skipping it silently or fabricating a resul
 
 ## Known blockers (inherited from the prior handoff, unchanged by this session)
 
-Of all 71 ids, 60 currently have a local source picture. The 8 genuine provenance blockers are
+Of all 71 ids, 63 currently have a local source picture. The 8 genuine provenance blockers are
 `branches_flat`, `trees_flat`, `flowers_flat`, `leaves_flat`, `leopard_painting`,
-`squirrel_photo`, `heron_flat` and `fox_flat`. Three late-shard iNaturalist ids are reproducible
-but not yet fetched (`deer_photo_2`, `elk_photo`, `hawk_photo`). They report as `missing_source`
-in `results.json`/`.csv`, never silently dropped.
+`squirrel_photo`, `heron_flat` and `fox_flat`. Missing or blocked inputs report as
+`missing_source` in `results.json`/`.csv`, never silently dropped.
 
 ## Timing (measured, CPU only, this session)
 
 Per (id, arm), including model load on first use per process: timing remains provisional after
 adding Phase 4's three-prompt candidate search. A full `--ids available` run currently means
-60 ids x 3 arms = 180 engine calls; the precise wall time is written into each result. Budget
+63 ids x 3 arms = 189 engine calls; the precise wall time is written into each result. Budget
 accordingly, or shard by `--ids id1,id2,...`.
 
