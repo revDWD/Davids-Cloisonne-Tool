@@ -1,0 +1,7 @@
+{
+ "source": "ws2_sources/canid_frontal_wolf.jpg",
+ "licence": "CC BY-SA 4.0, Pieter-Paul G; File:Portrait_of_a_Wolf.jpg, commons.wikimedia.org",
+ "pose": "frontal",
+ "species": "wolf",
+ "note": "agent-placed maker clicks (prototype evidence); see explore/ws2_subject/REPORT.md"
+}

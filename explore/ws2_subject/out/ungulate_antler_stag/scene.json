@@ -1,0 +1,24 @@
+{
+ "subject": {
+  "eye": [
+   739.0,
+   798.0
+  ],
+  "head": {
+   "box": [
+    431.7,
+    490.7,
+    1046.3,
+    1105.3
+   ]
+  },
+  "pose": "other",
+  "colours": {
+   "main": "#8a6a44",
+   "secondary": "#4a3a28"
+  }
+ },
+ "support": {
+  "label": "ground"
+ }
+}

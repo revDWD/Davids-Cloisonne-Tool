@@ -1,0 +1,40 @@
+{
+ "id": "canid_frontal_wolf",
+ "family": "canid",
+ "species": "wolf",
+ "pose": "frontal",
+ "image_px": [
+  933,
+  1400
+ ],
+ "source": "ws2_sources/canid_frontal_wolf.jpg",
+ "licence": "CC BY-SA 4.0, Pieter-Paul G; File:Portrait_of_a_Wolf.jpg, commons.wikimedia.org",
+ "box": [
+  93,
+  140,
+  840,
+  1120
+ ],
+ "clicks": {
+  "eye_l": [
+   252,
+   434
+  ],
+  "eye_r": [
+   467,
+   406
+  ],
+  "nose": [
+   345,
+   602
+  ],
+  "ear_tip0": [
+   634,
+   168
+  ],
+  "ear_tip1": [
+   187,
+   294
+  ]
+ }
+}

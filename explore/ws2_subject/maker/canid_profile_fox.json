@@ -1,0 +1,40 @@
+{
+ "id": "canid_profile_fox",
+ "family": "canid",
+ "species": "fox",
+ "pose": "profile",
+ "image_px": [
+  1400,
+  707
+ ],
+ "source": "ws2_sources/canid_profile_fox.png",
+ "licence": "public domain (self-released); File:RedFox.png, commons.wikimedia.org",
+ "box": [
+  28,
+  35,
+  1330,
+  658
+ ],
+ "clicks": {
+  "eye": [
+   1218,
+   311
+  ],
+  "nose": [
+   1246,
+   405
+  ],
+  "ear_tip0": [
+   1260,
+   113
+  ],
+  "ear_tip1": [
+   1134,
+   106
+  ],
+  "tail_tip": [
+   56,
+   580
+  ]
+ }
+}
