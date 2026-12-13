@@ -15,9 +15,11 @@ export const LIMITS = {
   small_loop_mm: 1.6,    // ASSUMED: a closed loop whose inscribed circle is narrower than 2 x min_radius_mm cannot be bent freehand
   small_loop_perimeter_mm: 2 * Math.PI * 0.8,   // ASSUMED: or one shorter than a circle of the minimum bend radius (about 5 mm)
   tight_mm: 0.6,         // length of too-tight bend in one wall before it is worth mentioning
+  wire_thick_mm: 0.5,      // ASSUMED (V1, matches the build sheet wire-thickness assumption): a cell narrows by half this much on each side the wire runs
+  fill_clearance_mm: 0.3,  // ASSUMED (V1): extra clearance a fill medium (sand grain, applicator tip) needs beyond the wire itself
 };
 
-export type IssueKind = "small_cell" | "narrow_cell" | "short_wire" | "free_wire" | "dangling" | "tight_bend" | "crossing" | "small_loop" | "tooling";
+export type IssueKind = "small_cell" | "narrow_cell" | "short_wire" | "free_wire" | "dangling" | "tight_bend" | "crossing" | "small_loop" | "tooling" | "vanished_cell" | "split_cell";
 export interface Issue { kind: IssueKind; at: Pt; walls: string[]; message: string }
 
 export interface Review {
@@ -104,16 +106,48 @@ export function review(design: Design, s: EditState): Review {
   for (let y = 0; y < H; y++) mask[y * W] = mask[y * W + W - 1] = 1;
   for (const w of walls) paintLine(mask, W, H, w.points.map(([x, y]): Pt => [x / mm, y / mm]), 0.5);
   const d = chamfer(mask, W, H), widest = new Map<number, number>();
+  const groupOf = new Int32Array(W * H).fill(-1);
   for (let i = 0; i < d.length; i++) {
     const g = groups.get(labels[i]);
-    if (g !== undefined && d[i] > (widest.get(g) ?? 0)) widest.set(g, d[i]);
+    if (g === undefined) continue;
+    groupOf[i] = g;
+    if (d[i] > (widest.get(g) ?? 0)) widest.set(g, d[i]);
   }
+
+  // Inward-offset manufacturability check: shrink every cell by half the wire thickness plus a
+  // separate fill clearance (both ASSUMED, see LIMITS.wire_thick_mm and LIMITS.fill_clearance_mm),
+  // and flag a cell whose eroded interior vanishes (no fill would stay inside the wires) or splits
+  // into more than one pocket (fill could not reach every part of the cell from one pour). The
+  // erosion itself reuses the chamfer distance `d` already computed for the narrow-cell check above.
+  const erosionPx = (LIMITS.wire_thick_mm / 2 + LIMITS.fill_clearance_mm) / mm;
+  const survive = new Uint8Array(W * H);
+  for (let i = 0; i < d.length; i++) if (groupOf[i] >= 0 && d[i] >= erosionPx) survive[i] = 1;
+  const components = new Map<number, number>(), visited = new Uint8Array(W * H), stack: number[] = [];
+  for (let i = 0; i < survive.length; i++) {
+    if (!survive[i] || visited[i]) continue;
+    const g = groupOf[i];
+    stack.length = 0; stack.push(i); visited[i] = 1;
+    while (stack.length) {
+      const p = stack.pop()!, x = p % W;
+      if (x > 0 && survive[p - 1] && !visited[p - 1] && groupOf[p - 1] === g) { visited[p - 1] = 1; stack.push(p - 1); }
+      if (x < W - 1 && survive[p + 1] && !visited[p + 1] && groupOf[p + 1] === g) { visited[p + 1] = 1; stack.push(p + 1); }
+      if (p >= W && survive[p - W] && !visited[p - W] && groupOf[p - W] === g) { visited[p - W] = 1; stack.push(p - W); }
+      if (p < W * (H - 1) && survive[p + W] && !visited[p + W] && groupOf[p + W] === g) { visited[p + W] = 1; stack.push(p + W); }
+    }
+    components.set(g, (components.get(g) ?? 0) + 1);
+  }
+
   for (const g of info.values()) {
     const width = 2 * (widest.get(g.id) ?? 0) * mm;
+    const comps = components.get(g.id) ?? 0;
     if (g.area_mm2 < LIMITS.min_cell_mm2)
       issues.push({ kind: "small_cell", at: g.at, walls: [], message: `Cell of ${g.area_mm2.toFixed(1)} mm² may be too small to fill` });
-    else if (width < LIMITS.min_width_mm)
+    else if (width < LIMITS.min_width_mm && comps > 0)
       issues.push({ kind: "narrow_cell", at: g.at, walls: [], message: `Cell only ${width.toFixed(1)} mm wide: the wires either side are very close` });
+    if (comps === 0)
+      issues.push({ kind: "vanished_cell", at: g.at, walls: [], message: `Cell of ${g.area_mm2.toFixed(1)} mm² would vanish if shrunk inward by half the wire thickness (ASSUMED ${LIMITS.wire_thick_mm} mm) plus fill clearance (ASSUMED ${LIMITS.fill_clearance_mm} mm): no fill would stay inside the wires` });
+    else if (comps >= 2)
+      issues.push({ kind: "split_cell", at: g.at, walls: [], message: `Cell of ${g.area_mm2.toFixed(1)} mm² would split into ${comps} separate pockets of fill if shrunk inward by half the wire thickness (ASSUMED ${LIMITS.wire_thick_mm} mm) plus fill clearance (ASSUMED ${LIMITS.fill_clearance_mm} mm)` });
   }
   for (const w of wires) {
     const first = byId.get(w.walls[0])!;

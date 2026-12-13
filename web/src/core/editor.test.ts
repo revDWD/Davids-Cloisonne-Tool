@@ -3,7 +3,7 @@ import { simplify, chaikin, traceArcs, type Pt } from "../engine/arcs";
 import { suggestGaps } from "../engine/gaps";
 import { interpretOutline, type Ink } from "../engine/outline";
 import { paintLine } from "../engine/raster";
-import { cellAt, cellGroups, chainWires, History, isWire, midpoint, replay, wallAt, type Op } from "./graph";
+import { cellAt, cellGroups, chainWires, History, isWire, midpoint, replay, wallAt, type Design, type Op, type Wall } from "./graph";
 import { review } from "./review";
 import { derive, deserialize, MAX_INK_PX, PROJECT_FORMAT, serialize } from "./session";
 
@@ -152,13 +152,69 @@ describe("editing", () => {
     paintLine(d, W, H, [[150, 200], [450, 200]], 2); paintLine(d, W, H, [[150, 212], [450, 212]], 2);   // 0.6 mm apart
     const one: Ink = { data: d, width: W, height: H, mm_per_px: MM };
     const { design, state } = derive(one, [{ op: "set_level", level: 0 }]);
-    expect(review(design, state).issues.some((i) => i.kind === "narrow_cell")).toBe(true);
+    expect(review(design, state).issues.some((i) => i.kind === "vanished_cell")).toBe(true);
     // ...and a little way down the slider the sliver is merged away, although its area is 13 mm2:
     // it counts as no bigger than the circle that fits inside it
     const def = derive(one, [{ op: "set_level", level: 0.9 }]);
-    expect(review(def.design, def.state).issues.some((i) => i.kind === "narrow_cell")).toBe(false);
+    expect(review(def.design, def.state).issues.some((i) => i.kind === "vanished_cell")).toBe(false);
     expect(review(def.design, def.state).cells).toBe(review(design, state).cells - 1);
   });
+  // Inward-offset manufacturability check (review.ts): a hand-built single-cell design at
+  // mm_per_px = 0.1 so LIMITS.wire_thick_mm/2 + LIMITS.fill_clearance_mm (0.55 mm) is a clean
+  // 5.5 px erosion, well above the ~1 px wire paint band, letting the three cases below be sized
+  // in px without rounding noise. Walls use a = 2 (the cell), b = 999 (not a real cell), so they
+  // are never read as "dangling" (the two sides are never the same group).
+  function erosionDesign(segmentsPx: [number, number, number, number][], insidePx: (x: number, y: number) => boolean, areaPx: number): { design: Design; state: ReturnType<typeof replay> } {
+    const EW = 200, EH = 100, EMM = 0.1;
+    const labels = new Int32Array(EW * EH);
+    for (let y = 0; y < EH; y++) for (let x = 0; x < EW; x++) if (insidePx(x, y)) labels[y * EW + x] = 2;
+    const walls: Wall[] = segmentsPx.map(([x0, y0, x1, y1], i): Wall => {
+      const p0: Pt = [x0 * EMM, y0 * EMM], p1: Pt = [x1 * EMM, y1 * EMM];
+      return { id: `e${i}`, a: 2, b: 999, level: 1, closed: false, free: false, length_mm: Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), points: [p0, p1] };
+    });
+    const design: Design = {
+      schema: "test", kind: "outline", window_mm: [EW * EMM, EH * EMM],
+      cells: [{ id: 2, color: "#ffffff", area_mm2: areaPx * EMM * EMM, centroid: [(EW * EMM) / 2, (EH * EMM) / 2] }],
+      walls, default_level: 0, max_level: 1,
+      label_map: { width: EW, height: EH, mm_per_px: EMM, labels }, stroke_px: 2, warnings: [],
+    };
+    return { design, state: replay(design, []) };
+  }
+  it("keeps a cell whose eroded interior still has room for fill", () => {
+    const { design, state } = erosionDesign(
+      [[20, 20, 50, 20], [50, 20, 50, 80], [50, 80, 20, 80], [20, 80, 20, 20]],   // 30 x 60 px rectangle
+      (x, y) => x >= 20 && x < 50 && y >= 20 && y < 80,
+      30 * 60,
+    );
+    const issues = review(design, state).issues.map((i) => i.kind);
+    expect(issues).not.toContain("vanished_cell");
+    expect(issues).not.toContain("split_cell");
+  });
+  it("flags a cell that would vanish if shrunk inward by the wire thickness and fill clearance", () => {
+    const { design, state } = erosionDesign(
+      [[20, 47, 180, 47], [180, 47, 180, 53], [180, 53, 20, 53], [20, 53, 20, 47]],   // 160 x 6 px strip
+      (x, y) => x >= 20 && x < 180 && y >= 47 && y < 53,
+      160 * 6,
+    );
+    const issues = review(design, state).issues.map((i) => i.kind);
+    expect(issues).toContain("vanished_cell");
+    expect(issues).not.toContain("narrow_cell");
+    expect(issues).not.toContain("split_cell");
+  });
+  it("flags a cell that would split into two pockets of fill, even though it survives as a whole", () => {
+    const { design, state } = erosionDesign(
+      [
+        [20, 20, 50, 20], [50, 20, 50, 47], [50, 47, 150, 47], [150, 47, 150, 20], [150, 20, 180, 20], [180, 20, 180, 80],
+        [180, 80, 150, 80], [150, 80, 150, 53], [150, 53, 50, 53], [50, 53, 50, 80], [50, 80, 20, 80], [20, 80, 20, 20],
+      ],   // dumbbell: two 30 x 60 px bulbs joined by a 100 x 6 px waist
+      (x, y) => (x >= 20 && x < 50 && y >= 20 && y < 80) || (x >= 150 && x < 180 && y >= 20 && y < 80) || (x >= 50 && x < 150 && y >= 47 && y < 53),
+      30 * 60 * 2 + 100 * 6,
+    );
+    const issues = review(design, state).issues.map((i) => i.kind);
+    expect(issues).toContain("split_cell");
+    expect(issues).not.toContain("vanished_cell");
+  });
+
   it("accepts a 300 mm project (up to 40 Mpx) and still refuses bigger or malformed ones", () => {
     const file = (w: number, h: number, runs: unknown[]) => JSON.stringify({ format: PROJECT_FORMAT, name: "big", ink: { width: w, height: h, mm_per_px: 0.1, runs }, ops: [] });
     expect(MAX_INK_PX).toBe(40e6);
