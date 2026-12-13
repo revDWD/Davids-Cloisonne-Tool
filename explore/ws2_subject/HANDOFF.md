@@ -1,28 +1,44 @@
-﻿# Blind-review handoff (Workstream 2) - NOT YET REVIEWED
+﻿# Blind-review handoff (Workstream 2) - plates exist, NOT YET REVIEWED
 
-**This review has not happened.** No composer-rendered plate exists for this workstream (see
-`REPORT.md` section 7): `run_japanese.py`/`run_nouveau.py` were not written in the time-boxed
-session, so there is nothing styled to blind-review yet, only external curve-fixture JSON under
-`out/<id>/` and a non-styled quick-preview PNG (outline sanity check, session-state only, not
-the deliverable). This file records what the review should be once the composer runners exist,
-using Phase 4's own scales, so the next session can run it without re-deriving the method.
+**Composer-rendered plates now exist for all 5 cohort ids in both Japanese-inspired and Art
+Nouveau styles (10/10 `status=ok`, built by `run_japanese.py`/`run_nouveau.py` against the
+real, unmodified Phase 4 composers - see `REPORT.md` section 7b). Blind-review contact sheets
+have been generated. No human has reviewed them. No score, verdict, or reviewer name appears
+anywhere in this file or in the repository, and none should be added without an actual review
+having happened.**
 
-## What to generate first (not yet built)
+## What exists now (this session's output)
 
-1. `run_japanese.py` / `run_nouveau.py`: load each `out/<id>/{japanese,nouveau}.json` +
-   `scene.json`/`manifest_entry.json` through the real Phase 4 composer code
-   (`explore/phase4/plates/japanese/code/auto.py` / the nouveau equivalent) and render an
-   actual styled plate PNG per id, per style, to session-state (never into the repo).
-2. A contact sheet per id: source photo beside the composed plate(s), session-state only.
-   Keep every source, maker fixture, derived curve and rendered plate outside the repository.
+- `explore/ws2_subject/run_japanese.py`, `explore/ws2_subject/run_nouveau.py`: load each
+  `out/<id>/*.json` fixture through the real Phase 4 composer code and write an actual styled
+  plate PNG per id, per style, to external session-state storage only (`DCT_WS2_RENDER`,
+  default `ws2_work/render/{japanese,nouveau}/<id>/plate_render.png`) - never into the repo.
+- `explore/ws2_subject/make_contact_sheets.py`: builds one contact-sheet PNG per id - source
+  photo + japanese plate + nouveau plate, side by side - to `DCT_WS2_SHEETS`, default
+  `ws2_work/contact_sheets/<id>.png`. Ran successfully for all 5 ids.
 
-## Scale to use once plates exist
+## How to run it again
+
+```
+cd explore/ws2_subject
+py -3.12 build_subject.py                 # (re)builds out/<id>/*.json fixtures from maker/*.json
+py -3.12 run_japanese.py                  # renders all 5 ids, japanese style
+py -3.12 run_nouveau.py                   # renders all 5 ids, nouveau style
+py -3.12 make_contact_sheets.py           # builds the 5 review contact sheets
+```
+All output goes to `~/.copilot/session-state/<this-session>/files/ws2_work/` by default; set
+`DCT_WS2_WORK` to redirect everywhere at once, or the individual `DCT_WS2_MAKER`/`DCT_WS2_OUT`/
+`DCT_WS2_RENDER`/`DCT_WS2_SHEETS` vars to redirect one stage at a time.
+
+## Scale to use for the review (still not run)
 
 Per `explore/phase4/DISCOVERY_BRIEF.md`'s blind-review method: **4 independent reviewers**,
 each plate scored **1-5** on subject recognisability ("could you name the species/pose from
 the plate alone, without the source"), plus the brief's **failure-mode tags** (the same
 per-family complaints this workstream targets, e.g. "generic mammal blob", "muzzle reads as
-featureless tube", "antlers collapse into silhouette", "two ears overlap/tangle"). Record:
+featureless tube", "antlers collapse into silhouette", "two ears overlap/tangle", "body reads
+as a geometric block rather than an animal" - this last tag added this session, see below).
+Record:
 
 | id | style | reviewer scores (1-5) x4 | mean | failure tags present? |
 |---|---|---|---|---|
@@ -35,18 +51,30 @@ featureless tube", "antlers collapse into silhouette", "two ears overlap/tangle"
 (Minimalist fixture JSON also exists per id but Phase 4 found Minimalist weakest overall and
 it was not this workstream's focus; include it only if time allows.)
 
-## Known risks to look for specifically (flagged by this workstream, not yet confirmed by a
+## Known risks to look for specifically (flagged this session by direct visual spot-check of
+the actual rendered plates - REPORT.md section 7c - not yet confirmed by an independent
 reviewer)
 
-- Bear: ear-inset and muzzle-blaze may visually overlap near the head (see REPORT.md section
-  7) - check whether this reads as a mistake or is absorbed by the composer's own line
-  thinning/collision handling.
+- **Stag and elk: body silhouette reads as a rectangular/geometric block, not an organic animal
+  outline**, in both styles. This is the most important open issue in the whole workstream and
+  is very likely caused by coarse reconstructed maker-click fixtures (REPORT.md section 7d), not
+  by the family rules or either composer - check whether a reviewer independently names this as
+  the dominant problem before anything else.
+- Elk (japanese style specifically): antler lines and head region visually merge into a stray
+  triangular shape next to the body block - check whether this reads as "broken" rather than
+  merely "blocky".
+- Bear: ear-inset and muzzle-blaze may visually overlap near the head - check whether this reads
+  as a mistake or is absorbed by the composer's own line thinning/collision handling.
 - Ungulates (stag/elk): no nose/muzzle mark is drawn (only ear + antlers) - check whether this
   is a visible gap against canid/ursid plates in the same cohort.
-- Elk: lowest-confidence click placement in the cohort (grazing pose, ear partly obscured) -
-  check whether the composed plate still reads as "elk, grazing" or has drifted.
+- Wolf (nouveau specifically): the oval frame crops the torso tightly - check whether this reads
+  as a deliberate composer choice or an awkward crop.
 
 ## Explicit non-claim
 
-No scores, reviewer names, or pass/fail verdicts are recorded here. Any such claim would be
-fabricated without the runner scripts and an actual review having taken place.
+No scores, reviewer names, or pass/fail verdicts are recorded here or anywhere else in this
+repository or in session-state. The plates described above as "recognisable" or "blocky" in
+this file and in `REPORT.md` are this session's own single-pass visual spot-check (one agent,
+looking once, not blind, knowing which id/family each plate was built for) - explicitly not a
+substitute for the 4-reviewer blind process described above, and should not be quoted as if it
+were one.
