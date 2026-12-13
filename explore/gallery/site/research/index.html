@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCT research: compare phase 4 candidates</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#171512,#ece6dc);--mute:light-dark(#5d574e,#b3aa9c);--brass:light-dark(#8a6c17,#d2ad4b);--rule:light-dark(#e3ddd2,#38322b);--panel:light-dark(#f6f3ee,#1d1a17)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+img{max-width:100%;display:block}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 8px}
+h4{font-size:15px;margin:0 0 4px}
+.band{padding:20px max(4vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.banner{background:var(--panel);border:1px solid var(--rule);border-left:4px solid var(--brass);padding:12px 16px;font-size:14px;color:var(--mute)}
+.banner b{color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.field input[type=text]{padding:6px 8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);min-width:220px}
+button{font:inherit;padding:7px 14px;border:1px solid var(--brass);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+#import-status{font-size:13px;color:var(--mute);margin-top:10px}
+.source-card{border-top:1px solid var(--rule);padding:22px 0}
+.source-frame{max-width:260px;border:2px solid var(--rule);padding:3px;margin-bottom:12px}
+.cand-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.cand{border:1px solid var(--rule);background:var(--panel);padding:10px}
+.cand .frame{border:1px solid var(--rule);background:var(--bg);aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:8px}
+.cand .frame img{width:100%;height:100%;object-fit:contain}
+.meta{font-size:12px;color:var(--mute);margin:0 0 8px}
+.toggle{font-size:12px;padding:4px 8px;margin-bottom:8px}
+.toggle[hidden]{display:none}
+.pick{display:flex;align-items:center;gap:6px;font-size:13px}
+.pick.none{margin-top:14px;font-weight:600}
+#record-count{font-weight:600}
+.limits{font-size:13px;color:var(--mute)}
+.limits li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Compare phase 4 candidates</h1>
+<div class="banner">
+This page is <b>usability research</b>: it records which plate a reviewer prefers, or that none work. It is
+<b>not evidence of generator quality</b> &mdash; candidates are not scored or ranked here, and the set shown
+depends entirely on what you import. No third-party or generated artwork ships in this repository; every
+image is loaded locally from files you choose and never leaves the browser.
+</div>
+<div class="controls">
+<div class="field">
+<label for="pick-dir">Import a phase4-style folder (testset/&lt;id&gt;/source.png, plates/&lt;style&gt;/&lt;id&gt;/plate_render.png, plate_wire.png, plate.json)</label>
+<input id="pick-dir" type="file" webkitdirectory multiple>
+</div>
+<div class="field">
+<label for="pick-manifest">...or import a manifest.json</label>
+<input id="pick-manifest" type="file" accept="application/json,.json">
+</div>
+<div class="field">
+<label for="reviewer">Reviewer name (optional, stored locally)</label>
+<input id="reviewer" type="text" placeholder="e.g. initials">
+</div>
+</div>
+<p id="import-status">No files imported yet.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>Sources and candidates</h2>
+<div id="grid"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Review records</h2>
+<p>Recorded locally: <span id="record-count">0</span>. Records are kept in this browser's localStorage and are not
+uploaded anywhere. Use the download button to save a copy you can keep or share.</p>
+<div class="controls">
+<button id="export-btn" type="button">Download JSON</button>
+<button id="clear-btn" type="button">Clear local records</button>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Limitations</h2>
+<ul class="limits">
+<li>This is a preference-recording tool, not a scored evaluation: it captures "I'd pick this one" or "none of these",
+nothing about why, and nothing about build effort or bench feasibility.</li>
+<li>It shows whatever a reviewer imports; a thin or cherry-picked import set will look better than the discovery
+corpus would (see <code>docs/DCT_DISCOVERY.md</code> for measured, blind-reviewed results across 71 pictures).</li>
+<li>Candidates missing a <code>plate_render.png</code>/<code>plate_wire.png</code> pair, or a readable
+<code>plate.json</code>, are shown with whatever is available; a missing wire/final pair disables the toggle.</li>
+<li>No images ship in this repository (AGENTS.md rule 3); you must import your own local phase4 output or a
+manifest.json you build yourself (see README.md next to this file).</li>
+</ul>
+</div></section>
+
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
