@@ -2,12 +2,11 @@
 subject drawings (japanese.json / nouveau.json) + scene.json / manifest_entry.json / meta.json
 fixtures, ready for the real Phase 4 plate composers (see run_japanese.py, run_nouveau.py).
 
-Usage: py -3.12 build_subject.py [id ...]     (default: build every maker/*.json)
+Usage: py -3.12 build_subject.py [id ...]     (default: build every external maker/*.json)
 
-Reads source images from the session-state work folder (outside the repo - see SESSION_WORK),
-never from the repo. Writes only JSON (no pixels) under explore/ws2_subject/out/<id>/, which is
-committed; a quick phase3-style preview PNG per style is written to the session-state folder for
-human review (not committed - see REPORT.md "where evidence lives").
+Reads maker inputs and source images from the session-state work folder (outside the repo -
+see SESSION_WORK), never from the repo. Writes fixtures and quick-preview PNGs to that same
+external folder.
 """
 import json
 import math
@@ -25,11 +24,11 @@ import designline as dl  # noqa: E402
 import families as fam  # noqa: E402
 from mask import box_grabcut  # noqa: E402
 
-MAKER_DIR = os.path.join(HERE, "maker")
-OUT_DIR = os.path.join(HERE, "out")
-SESSION_WORK = os.path.join(
+SESSION_WORK = os.environ.get("DCT_WS2_WORK", os.path.join(
     os.path.expanduser("~"), ".copilot", "session-state",
-    "e40be9fd-c696-426e-a477-f79e6332f3ef", "files", "ws2_work")
+    "e40be9fd-c696-426e-a477-f79e6332f3ef", "files", "ws2_work"))
+MAKER_DIR = os.environ.get("DCT_WS2_MAKER", os.path.join(SESSION_WORK, "maker"))
+OUT_DIR = os.environ.get("DCT_WS2_OUT", os.path.join(SESSION_WORK, "out"))
 
 # species-representative colour defaults (not pixel-sampled - documented assumption, see REPORT.md)
 SPECIES_HEX = {
@@ -189,6 +188,9 @@ def preview_png(built):
 def main():
     ids = sys.argv[1:]
     makers = []
+    if not os.path.isdir(MAKER_DIR):
+        raise FileNotFoundError(f"maker directory not found at {MAKER_DIR}; set DCT_WS2_MAKER or DCT_WS2_WORK")
+    os.makedirs(OUT_DIR, exist_ok=True)
     for fn in sorted(os.listdir(MAKER_DIR)):
         if not fn.endswith(".json"):
             continue

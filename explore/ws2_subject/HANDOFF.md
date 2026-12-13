@@ -2,7 +2,7 @@
 
 **This review has not happened.** No composer-rendered plate exists for this workstream (see
 `REPORT.md` section 7): `run_japanese.py`/`run_nouveau.py` were not written in the time-boxed
-session, so there is nothing styled to blind-review yet, only the curve-fixture JSON under
+session, so there is nothing styled to blind-review yet, only external curve-fixture JSON under
 `out/<id>/` and a non-styled quick-preview PNG (outline sanity check, session-state only, not
 the deliverable). This file records what the review should be once the composer runners exist,
 using Phase 4's own scales, so the next session can run it without re-deriving the method.
@@ -14,6 +14,7 @@ using Phase 4's own scales, so the next session can run it without re-deriving t
    (`explore/phase4/plates/japanese/code/auto.py` / the nouveau equivalent) and render an
    actual styled plate PNG per id, per style, to session-state (never into the repo).
 2. A contact sheet per id: source photo beside the composed plate(s), session-state only.
+   Keep every source, maker fixture, derived curve and rendered plate outside the repository.
 
 ## Scale to use once plates exist
 

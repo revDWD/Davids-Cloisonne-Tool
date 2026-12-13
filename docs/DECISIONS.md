@@ -50,3 +50,9 @@ validated card product.
 | DCT20 | **Product discovery before architecture.** Neither subject route (designed templates or AI redraw, `DCT_PHASE3.md` 5b) is chosen yet: four pictures are too few. Phase 4 runs the automated approach on a broad test set (wildlife, nature scenes, botanical, artwork) in all three styles, and looks for patterns. Which subjects, media and styles work, and which fail? The question is "what does this system naturally excel at?" | Owner, 2026-12-11 |
 | DCT21 | Server inference is **not** reopened (DCT9 stands) | Owner, 2026-12-11 |
 | DCT22 | Four to seven feature clicks per picture are acceptable **during research**, as maker input, if they help us learn. This does not change DCT17 for the product | Owner, 2026-12-11 |
+
+### Diagnostic follow-up to phase 4 (2026-12-13)
+
+| # | Decision | Notes |
+|---|---|---|
+| DCT23 | **DCT16 and DCT19 are relaxed for one segmentation diagnostic only:** run SlimSAM, SAM 2.1 Large and BiRefNet on the same Phase 4 inputs to separate a subject-finding failure from a subject-drawing failure. This does not change DCT9 (browser only) or make server inference a product direction; a server-only model remains diagnostic only | Evidence: Phase 4 has 24/71 subject failures, but mask leakage and poor family/pose drawing are currently mixed together (`DCT_DISCOVERY.md`). Continue into browser-sized variants only if at least 6/24 recover with recognisability and appeal >=3 and there are no new failures. Reverse this relaxation if the gate fails: stop segmentation emphasis and return to designed-subject recovery; the diagnostic cannot become an open-ended photo-tracing programme without a new decision |

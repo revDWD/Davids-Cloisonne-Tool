@@ -25,17 +25,15 @@ explore/ws2_subject/
     families.py   - the actual rules: head_radius(), nose_patch(), pointed_ear_insets()
                     (canid), round_ear_insets() (ursid + ungulate ear), muzzle_blaze()
                     (ursid), antler_beams() (ungulate)
-  maker/*.json    - 5 hand-placed click files (eye/nose/ear_tip*/antler_tip*), one per
-                    cohort image; licence + source recorded in each
-  build_subject.py - pipeline: maker.json + source image -> mask -> draw_subject() (Phase 3,
-                     unmodified) -> family_curves() (this workstream) -> fixture JSON
-  out/<id>/{minimalist,japanese,nouveau}.json, scene.json, manifest_entry.json, meta.json
-                  - committed deliverable: curve data only, no pixels
+  build_subject.py - pipeline: external maker.json + source image -> mask -> draw_subject()
+                     (Phase 3, unmodified) -> family_curves() (this workstream) -> fixture JSON
 ```
 
-Source images, GrabCut masks and quick preview PNGs live outside the repo in the session
-workspace (`~/.copilot/session-state/<session>/files/ws2_work/`), per the no-images-in-repo
-rule; `.gitignore` additionally blocks `explore/**/*.png|jpg|jpeg|webp` repo-wide as a backstop.
+Maker clicks, source images, derived curve fixtures, GrabCut masks and quick preview PNGs live
+outside the repo in the session workspace (`~/.copilot/session-state/<session>/files/ws2_work/`),
+per the project rule that third-party pictures and their outputs stay outside the repository.
+Set `DCT_WS2_WORK` (or `DCT_WS2_MAKER` and `DCT_WS2_OUT`) to use another external folder.
+`.gitignore` also blocks `explore/**/*.png|jpg|jpeg|webp` as a backstop.
 
 ## 3. Cohort (one shared source set for this workstream)
 
@@ -47,8 +45,8 @@ rule; `.gitignore` additionally blocks `explore/**/*.png|jpg|jpeg|webp` repo-wid
 | ungulate_antler_stag | ungulate | frontal | CC BY-SA 3.0 red deer stag (Wikimedia `RedDeerStag.jpg`), facing camera |
 | ungulate_antler_elk | ungulate | profile_down (grazing) | CC0/CC-BY elk/wapiti, head down |
 
-Licence and exact source string are recorded per image in `maker/<id>.json["licence"/"source"]`
-and copied into each `out/<id>/meta.json`.
+Licence and exact source strings were recorded in the external maker files and copied into each
+external output fixture; they are intentionally not committed.
 
 ## 4. Family rules implemented (the actual contribution)
 
@@ -94,7 +92,7 @@ sibling workstream) was not inspected or edited.
    `designline.part_cuts`: a mask that includes thin antler protrusions produces a
    self-crossing silhouette polygon after smoothing. **Fix**: never include antlers in the
    segmentation box; draw them purely as click-based `antler_beams()` lines, independent of
-   mask coverage (documented per-image in each ungulate `maker/*.json["note_box"]`). This is
+   mask coverage (documented per-image in each external ungulate maker JSON's `note_box`). This is
    also the more defensible design: Phase 4 already found antlers "collapse into the smoothed
    blob" when left to mask-only reasoning.
 2. **Stag image orientation bug**: the real source is a 947x1400 portrait crop; an earlier
@@ -109,7 +107,7 @@ sibling workstream) was not inspected or edited.
 
 ## 7. Verified state at time-box
 
-Ran `py -3.12 build_subject.py` (no arguments = all 5 maker files) after every fix above;
+Ran `py -3.12 build_subject.py` (no arguments = all 5 external maker files) after every fix above;
 exit code 0, no exceptions, for all 5 images in one run:
 
 ```
@@ -144,7 +142,7 @@ a styled composer render) for all 5 images, all 3 styles each:
 
 **Not done, and why this is the honest state, not a hidden gap:**
 
-- `run_japanese.py` / `run_nouveau.py` (the scripts that would load `out/<id>/*.json` through
+- `run_japanese.py` / `run_nouveau.py` (the scripts that would load external `out/<id>/*.json` through
   the *real* Phase 4 composers and produce an actual styled plate) were designed (contract
   read from `explore/phase4/plates/japanese/code/auto.py` and `subject.py`, see prior session
   history) but **not written or run**. The fixture JSON's shape matches that contract by
