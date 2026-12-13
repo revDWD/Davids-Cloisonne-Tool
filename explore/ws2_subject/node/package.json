@@ -1,0 +1,10 @@
+﻿{
+  "name": "ws2-harness",
+  "private": true,
+  "type": "module",
+  "description": "WS2-owned local copy of the stats-only slice of explore/gallery/render/run.mjs (no Playwright/Chromium dependency), used only because explore/gallery/render itself has no node_modules in this environment. Writes <name>.json, <name>_wires.json, <name>_labels.png - exactly what the real Phase4 composers' harness()/run_harness() read back. No composition logic lives here.",
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "tsx": "^4.19.0"
+  }
+}

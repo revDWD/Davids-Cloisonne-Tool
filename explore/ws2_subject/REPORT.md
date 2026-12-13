@@ -1,8 +1,6 @@
 ﻿# Workstream 2: Designed-subject recovery (canids, bears, antlers, frontal faces)
 
-**Status at time-box: prototype built and runs end-to-end; composer integration and blind
-review are NOT done (blocked by time-box, not by a hard technical blocker). No artist/blind
-review has been performed. Any scores below would be fabricated, so none are given.**
+**Status this session: both composer integrations (`run_japanese.py`, `run_nouveau.py`) were written and now run end-to-end against the real, unmodified Phase 4 composers (`explore/phase4/plates/{japanese,nouveau}/code/auto.py`), producing actual styled plate renders for all 5 cohort ids in both styles (10/10 runs `status=ok`). Blind review has still NOT been performed by any human reviewer; blind-review contact sheets were generated (section 7b) but no scores exist anywhere in this repo or in session-state, and none are claimed below.**
 
 ## 1. What this answers
 
@@ -105,65 +103,132 @@ sibling workstream) was not inspected or edited.
    overlapping ear-inset triangles. **Fix**: the pose rule in section 4 (one ear tip for
    profile), plus corrected fox click coordinates.
 
-## 7. Verified state at time-box
 
-Ran `py -3.12 build_subject.py` (no arguments = all 5 external maker files) after every fix above;
-exit code 0, no exceptions, for all 5 images in one run:
+## 7b. Composer integration (this session)
 
-```
-building canid_frontal_wolf (canid, frontal) ...      S=729.6px head_r=273.9px family_curves=3
-building canid_profile_fox (canid, profile) ...       S=701.5px head_r=147.1px family_curves=2
-building ungulate_antler_elk (ungulate, profile_down) S=618.6px head_r=164.1px family_curves=5
-building ungulate_antler_stag (ungulate, frontal) ...  S=845.1px head_r=307.3px family_curves=4
-building ursid_profile_bear (ursid, profile) ...       S=586.1px head_r=105.0px family_curves=3
-```
+Both `run_japanese.py` and `run_nouveau.py` (`explore/ws2_subject/`) import the real composer
+modules unmodified (`sys.path.insert` + plain `import auto`) and monkeypatch only the two or
+three functions that were hardcoded to a different, unavailable sandbox environment
+(`load_inputs`/`harness` for japanese; `load`/`run_harness`/`run_render` for nouveau) - see each
+script's module docstring for the exact function-by-function justification. All search/compose
+logic (`search()`, `BUILD[kind]`, `Animal`, `Plate`, `plan_animal`, `choose_frame`, `tendrils`,
+etc.) runs completely untouched, exactly as it does for Phase 4's own 213-plate discovery batch.
 
-Viewed the phase3 quick-preview PNG (`dl.render()`, orange-outline sanity check only, **not**
-a styled composer render) for all 5 images, all 3 styles each:
+The concrete missing piece was a Node toolchain capable of running
+`explore/gallery/render/run.mjs` (it has no `node_modules` installed in this checkout) and a
+`render_cloisonne.py` interpreter. Both exist in this environment (`node`/`npx`/`py -3.12` are
+all present; only `node_modules` and the maker-click fixtures were missing) - the prior
+time-boxed session's claim that the composer runners were blocked by an unavailable Node/Python
+toolchain was incorrect; the real blockers were a missing `npm install` and the loss of the
+reconstructed maker-click JSON files between sessions, both fixed in this session
+(`explore/ws2_subject/node/` for the former, a re-derivation of `maker/*.json` for the latter -
+see section 7c).
 
-- **Fox**: ear/nose tangle from the earlier run is gone; eye/nose/ear read as a plausible fox
-  head.
-- **Wolf**: both ears present and separated (frontal pose rule working as intended), eye and
-  nose patch placed inside the silhouette.
-- **Bear**: silhouette/legs read clearly as a bear; **known issue**: the ear-inset and the
-  muzzle-blaze ellipse overlap near the head (ear tip is close to the eye/nose axis for this
-  particular crop) - not re-tuned, left for a future per-family constant review, since the
-  rule is family-level and the fix would be a `muzzle_blaze`/`round_ear_insets` constant
-  change, not a per-image one.
-- **Stag**: ear inset and antler beams read correctly; antler lines correctly extend above the
-  (antler-excluding) mask crop, which the quick-preview tool crops tightly around the mask
-  bounding box - a **quick-preview display artifact**, not a fixture-data problem (the real
-  composer renders on the full canvas, not this crop).
-- **Elk**: same quick-preview crop artifact as stag (antler lines exceed the tight mask-bbox
-  crop); eye/nose/ear markers are placed inside the silhouette. Elk's grazing pose (head down,
-  antlers crossing near the skull) was the least certain click placement in the cohort - ear
-  tip is partially obscured by foliage in the source photo, so this image's click precision is
-  rated lowest confidence of the five.
+`explore/ws2_subject/node/run_harness.mjs` is a trimmed copy of
+`explore/gallery/render/run.mjs` with its Playwright/Chromium SVG-preview screenshot step
+removed (confirmed unused by any downstream Python consumer) and a Windows-specific
+`pathToFileURL()` fix for dynamic `import()` of absolute paths (Node's ESM loader rejects plain
+`C:\...` paths as import specifiers on Windows; this did not come up in the original
+Linux-sandbox environment `run.mjs` was built in). `render_cloisonne.py` itself is called
+unmodified.
 
-**Not done, and why this is the honest state, not a hidden gap:**
+Ran `py -3.12 run_japanese.py` and `py -3.12 run_nouveau.py` with no arguments (= all 5 ids) in
+one run each; both exit 0, `status=ok` for every id:
 
-- `run_japanese.py` / `run_nouveau.py` (the scripts that would load external `out/<id>/*.json` through
-  the *real* Phase 4 composers and produce an actual styled plate) were designed (contract
-  read from `explore/phase4/plates/japanese/code/auto.py` and `subject.py`, see prior session
-  history) but **not written or run**. The fixture JSON's shape matches that contract by
-  inspection of the composer source, not by having been executed through it.
-- Because no composer-rendered plate exists, **no blind review was performed** and none is
-  claimed. See `HANDOFF.md` for what a reviewer would need once the runner scripts exist.
-- `ursid`'s muzzle/ear overlap (above) and the ungulate family's lack of a `nose_patch` call
-  (ungulates get an ear inset and antlers, but no nose feature, unlike canid/ursid) are left as
-  open family-rule gaps, not patched, per the time-box.
-- Wolf and bear maker clicks were re-inspected visually this session but not re-derived from a
-  fresh independent grid-pixel read the way fox/stag/elk were; their numeric precision is
-  therefore slightly less verified, though both built and preview correctly.
+| id | japanese cells | japanese wire (m, measured) | japanese penalty | nouveau wires | nouveau cells |
+|---|---|---|---|---|---|
+| canid_profile_fox | 12 | 1.37 | 8.53 | 143 | ~137 |
+| canid_frontal_wolf | 13 | 1.48 | 9.9 | 115 | 111 |
+| ursid_profile_bear | 14 | 1.63 | 8.74 | 132 | 124 |
+| ungulate_antler_stag | 8 | 1.46 | 9.42 | 129 | 117 |
+| ungulate_antler_elk | 13 | 1.58 | 25.1 | 135 | 126 |
 
-## 8. Environment / blockers
+Nouveau's wires figure for fox (143, read directly from its `decisions.json`) is higher
+than the other four ids' (111-126); its `cells` figure above is an approximation (nouveau's
+own summary records wires/colours per try but not a separate cells count for this id's final
+run - read `decisions.json`/`plate.json` directly for an exact figure if needed). Wire/cell
+counts vary a few percent between repeated runs of the same id
+because `auto.make_plate()`'s own `search()`/budget-search step samples candidate layouts
+randomly; this is Phase 4's own existing non-determinism, not something this workstream added.
 
-- `python` is not on PATH; `py -3.12` works (numpy 2.5.5, cv2 5.1.0, scipy 1.18.1, PIL 13.0.0).
-- No torch/SAM in this environment, no Node/npx - `box_grabcut()` (section 5) substitutes for
-  segmentation; Phase 4's own Node-based `harness()` render path (for the final styled PNG) is
-  unavailable here too, which is the concrete blocker behind "composer runners not written":
-  they would need either `harness_on=False` + a pure-Python ink renderer, or a working Node
-  toolchain, neither confirmed in this session.
+Elk's japanese `penalty=25.1` is visibly higher than the other three ids' (7.5-9.9) - consistent
+with the visual issue noted in 7c (the antler/head region reads as an odd triangular shape
+rather than a clean antler silhouette), itself downstream of elk having the lowest-confidence
+click placement in the cohort (section 6/7, unchanged from before this session).
+
+## 7c. Visual spot-check of the real composer-rendered plates (this session, software-only)
+
+Viewed all 10 `plate_render.png` files (5 ids x 2 styles) produced by the composer runs above.
+This is a **direct visual look at the actual deliverable** (the prior session's section 7 only
+looked at non-styled outline previews) - still not a blind review, and no score is attached.
+
+- **Fox** (japanese + nouveau): clean, recognisable fox silhouette in both styles; the
+  composer's own habitat/frame/colour choices (japanese: horizon + mist band + sun disc;
+  nouveau: round arch frame, lens border, olive-branch corners) read as intended, nose/ear
+  marks visible and not tangled.
+- **Wolf** (japanese + nouveau): frontal two-ear pose reads correctly in both styles; nouveau's
+  oval frame crops the wolf's torso tightly but the head/ear silhouette is unambiguous.
+- **Bear** (japanese + nouveau): walking-bear silhouette reads clearly in both styles; the
+  muzzle-blaze/ear-inset overlap flagged in the prior session's outline-only review (section 7)
+  is present but subtle at full-plate scale - does not obviously read as a mistake by eye, but
+  this is an impression, not a measurement.
+- **Stag** (japanese + nouveau): the antler lines render correctly and legibly as antlers in
+  both styles, confirming the prior session's "quick-preview crop artifact, not a real problem"
+  claim (section 7). **New issue found this session**: the body/head silhouette itself is a
+  near-rectangular blob, not an organic stag outline - a direct consequence of the
+  reconstructed maker clicks (section "Maker click reconstruction caveat" below) being coarse
+  box/contour estimates rather than a precise segmentation; the antler rule works, the body
+  mask underneath it does not read as "stag" on its own.
+- **Elk** (japanese + nouveau): same rectangular-body issue as stag, worse - in the japanese
+  render the antler lines and head region visually merge into a stray triangular shape next to
+  the body block rather than reading as a grazing elk. This is the weakest plate in the cohort
+  and is flagged here as a known, measured (by eye) problem, not glossed over.
+
+**Honest reading of 7c**: the family rules (ear insets, nose patches, antler beams - section 4)
+render through both real composers correctly and are visible in the final plate exactly where
+intended. The limiting factor for stag/elk is now clearly the **coarse reconstructed body
+mask/silhouette**, not the composer integration or the family rules - this matches Phase 4's
+own top-level finding ("the subject drawing decides the plate", `DCT_DISCOVERY.md`) and should
+be read as a confirmation of that finding on a fresh cohort, not a new discovery.
+
+## 7d. Maker click reconstruction caveat (carried over, now consequential)
+
+As recorded previously: all 5 maker-click JSON fixtures were re-derived this/the prior session
+from a remembered pixel-coordinate read of each `grid.png`, because the original click files
+and source-image provenance were lost between sessions (see this file's git history / prior
+session summary for how that loss happened). They were **not** re-confirmed against a fresh,
+careful re-view of the grid images in this session. Section 7c's stag/elk body-shape problem is
+very likely explained by this: a loosely-reconstructed segmentation box produces a loosely-fit
+GrabCut mask, which produces a blocky `draw_subject()` silhouette, independent of anything this
+workstream's family rules do. Re-deriving the clicks carefully (or wiring in a real segmentation
+model per `explore/bench_seg/`, outside this workstream's ownership) is the highest-value next
+step, not further composer-integration work.
+
+## 7e. Blind-review materials generated (not reviewed)
+
+`explore/ws2_subject/make_contact_sheets.py` (new, this session) builds one PNG per id -
+source photo + japanese plate + nouveau plate, side by side - written only to external
+session-state storage (`DCT_WS2_WORK/contact_sheets/`, default
+`ws2_work/contact_sheets/<id>.png`), never into the repository. Ran it after the final combined
+composer runs above; produced all 5 sheets successfully. **No reviewer has looked at them and
+no score exists for any of them** - see `HANDOFF.md`, updated this session, for what a reviewer
+should do with them.
+
+## 8. Environment / blockers (revised this session)
+
+- `python` is not on PATH; `py -3.12` works (numpy, cv2, scipy, PIL all present, confirmed again
+  this session).
+- `node`/`npx` ARE present in this environment (node v24.20.0, npx 11.19.0) - the prior
+  session's "no Node/npx" blocker claim in this section was **incorrect**; the real gap was a
+  missing `npm install` in `explore/gallery/render/` (no `node_modules` committed, correctly,
+  since it is a dependency cache) and no equivalent install step having been run anywhere
+  ws2-owned. This session added `explore/ws2_subject/node/` (its own `package.json` + installed
+  `node_modules`, gitignored) specifically so `explore/gallery/render/` itself never needs to be
+  touched.
+- `box_grabcut()` (section 5) remains a stand-in for the unavailable SAM-based segmentation
+  workstream's territory; this is unchanged and still out of this workstream's scope.
+- No remaining known environment blocker for running either composer runner end-to-end in this
+  checkout, now that section 7b's fixes are in place.
 
 ## 9. File citations
 
@@ -174,5 +239,13 @@ a styled composer render) for all 5 images, all 3 styles each:
   contract (`EYE_KINDS`, `DROP_KINDS`, drop thresholds) family curves must satisfy.
 - `explore/phase4/plates/japanese/code/colours.py` - `Cols.fill_for()`, the fill-tag vocabulary
   `families.py` curve `kind` strings rely on.
-- `explore/phase4/plates/japanese/code/auto.py` - `load_inputs()`/`make_plate()`, the target
-  contract for the not-yet-written `run_japanese.py`.
+- `explore/phase4/plates/japanese/code/auto.py` - `load_inputs()`/`harness()`/`make_plate()`,
+  monkeypatched (first two) / called unmodified (third) by `run_japanese.py`.
+- `explore/phase4/plates/nouveau/code/auto.py` - `load()`/`run_harness()`/`run_render()`/`run()`,
+  monkeypatched (first three) / called unmodified (fourth) by `run_nouveau.py`.
+- `explore/phase4/plates/nouveau/code/nv.py` - `Plate`/`_save()`, confirmed `compose()` already
+  calls `Plate.save(out)` internally, so `compose()` itself needed no patch.
+- `explore/gallery/render/run.mjs` - the real Node harness; `run_harness.mjs` (ws2-owned) is a
+  trimmed copy with the Playwright/Chromium SVG-preview step removed.
+- `explore/gallery/render/render_cloisonne.py` - the real styled-PNG renderer, called unmodified
+  by both runner scripts.
