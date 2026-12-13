@@ -1,4 +1,4 @@
-﻿"""Bridge to the shared downstream engine harness (explore/harness/run.mjs): the same
+"""Bridge to the shared downstream engine harness (explore/harness/run.mjs): the same
 Node + Playwright harness other DCT workstreams use, loading the actual product engine
 (web/src/engine/outline.ts, web/src/core/graph.ts), not a reimplementation. Styles
 (Minimalist/Japanese/Nouveau) are not implemented in web/ yet (docs/DCT_DISCOVERY.md,
@@ -54,5 +54,3 @@ def run_harness(ink_png_path, out_dir, name, size_mm="305", timeout_s=120):
     if "error" in stats:
         return stats, f"engine error: {stats['error']}"
     return stats, None
-
-

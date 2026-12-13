@@ -1,4 +1,4 @@
-﻿"""Re-fetch HF-datasets-backed phase4 source pictures by recorded provenance in
+"""Re-fetch HF-datasets-backed phase4 source pictures by recorded provenance in
 explore/phase4/testset/manifest.json "source". Generalises the original fetch_hf.py
 (which only handled 4 hardcoded ids) to any id backed by:
   - lucabaggi/animal-wildlife (Kaggle Animal Image Dataset 90), by "label X, row N"
@@ -136,7 +136,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-
-

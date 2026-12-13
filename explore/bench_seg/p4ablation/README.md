@@ -1,4 +1,4 @@
-﻿# DCT23 Workstream 1 — segmentation-ablation runner
+# DCT23 Workstream 1 — segmentation-ablation runner
 
 Reusable code for the Workstream 1 diagnostic in `docs/DCT_SEGMENTATION_ABLATION.md` / DCT23
 (`docs/DECISIONS.md`): does swapping the subject-segmentation step for the 24 ids phase4 marked
@@ -88,4 +88,3 @@ Per (id, arm), including model load on first use per process: timing remains pro
 adding Phase 4's three-prompt candidate search. A full `--ids available` run currently means
 63 ids x 3 arms = 189 engine calls; the precise wall time is written into each result. Budget
 accordingly, or shard by `--ids id1,id2,...`.
-

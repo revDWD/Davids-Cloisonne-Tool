@@ -1,4 +1,4 @@
-﻿// WS2-owned harness: ink mask -> PokeCloisonne/DCT engine -> stats JSON + wires JSON + label-map PNG.
+// WS2-owned harness: ink mask -> PokeCloisonne/DCT engine -> stats JSON + wires JSON + label-map PNG.
 // This is a trimmed copy of explore/gallery/render/run.mjs (same repo, not modified) with the
 // Playwright/Chromium SVG-preview step removed: the real Phase4 composers (japanese/nouveau
 // auto.py) only read back <name>.json and <name>_wires.json/<name>_labels.png, never the preview
@@ -100,4 +100,3 @@ if (args.ink) {
   const r = inkFromInkPng(readPng(args.ink), args.size, maxPx);
   await job({ name: args.name ?? "plate", ...r, out, level: args.level });
 } else console.log("usage: node run_harness.mjs --ink ink.png --size WxH --level mm --name n --out dir");
-

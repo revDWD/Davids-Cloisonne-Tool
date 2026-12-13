@@ -1,4 +1,4 @@
-﻿"""Segmentation arms for DCT23 Workstream 1: identical maker.json box/click prompts into
+"""Segmentation arms for DCT23 Workstream 1: identical maker.json box/click prompts into
 three interchangeable segmenters, SlimSAM/current (arm A), SAM 2.1 Large (arm B), and
 BiRefNet (arm C, no-prompt salient-object — see note below). Each arm returns a boolean
 mask at the input image's native resolution plus a small info dict (never fabricated:
@@ -222,4 +222,3 @@ def segment(arm_name, image_rgb, box, clicks):
     Returns (mask: bool HxW ndarray, info: dict)."""
     arm = get_arm(arm_name)
     return arm.segment(image_rgb, box, clicks)
-
